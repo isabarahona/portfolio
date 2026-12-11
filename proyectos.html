@@ -6,7 +6,216 @@
 <title>Proyectos | Isa Barahona</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+<style><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyectos | Isa Barahona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  background: #050505;
+  color: #f5f5f5;
+  font-family: 'Raleway', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.page {
+  min-height: 100vh;
+  padding: 28px 2.5% 22px;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 400;
+}
+nav { display: flex; gap: 30px; }
+nav a { color: inherit; text-decoration: none; }
+nav a:hover { opacity: .55; }
+.gallery-area {
+  margin-top: 30px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.projects-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.projects-track::-webkit-scrollbar { display: none; }
+.project {
+  flex: 0 0 25.5vw;
+  min-width: 0;
+  text-align: center;
+}
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #202020;
+  border: 1px solid #303030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 9px;
+  letter-spacing: .12em;
+  transition: background .25s ease;
+}
+.project:hover .image-placeholder { background: #292929; }
+.project-name {
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.project-count {
+  margin-top: 3px;
+  font-size: 9px;
+  color: #aaa;
+}
+.gallery-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: auto;
+  padding: 18px 1px 14px 0;
+}
+.arrow {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  color: #f5f5f5;
+  background: transparent;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.arrow:hover { background: #f5f5f5; color: #050505; }
+.section-title {
+  border-top: 1px solid #454545;
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 112px;
+}
+.section-number {
+  font-size: clamp(48px, 8vw, 76px);
+  line-height: .85;
+  font-weight: 200;
+  letter-spacing: -.06em;
+}
+.section-name {
+  font-size: clamp(48px, 9.5vw, 100px);
+  line-height: .8;
+  font-weight: 200;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+}
+@media (min-width: 1100px) {
+  .project { flex-basis: 25.5vw; }
+}
+@media (max-width: 900px) {
+  .project { flex-basis: 34vw; }
+}
+@media (max-width: 600px) {
+  .page { padding: 22px 5% 20px; }
+  header { font-size: 9px; }
+  nav { gap: 12px; }
+  .gallery-area { margin-top: 42px; }
+  .project { flex-basis: 72vw; }
+  .project-name { font-size: 9px; }
+  .section-title { min-height: 90px; }
+  .section-number { font-size: 48px; }
+  .section-name { font-size: clamp(42px, 12vw, 68px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-track { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <a href="./index.html" style="color:inherit;text-decoration:none;">ISA BARAHONA</a>
+    <nav>
+      <a href="#" aria-label="Instagram">INSTAGRAM</a>
+      <a href="./proyectos.html" aria-current="page">PROYECTOS</a>
+      <a href="mailto:TUEMAIL">CONTACT</a>
+    </nav>
+  </header>
+
+  <section class="gallery-area" aria-label="Galería de proyectos">
+    <div class="projects-track" id="projectsTrack">
+      <article class="project">
+        <div class="image-placeholder" aria-label="Espacio reservado para imágenes">IMAGE PLACEHOLDER</div>
+        <h2 class="project-name">PROYECTO 01</h2>
+        <p class="project-count">00 IMÁGENES</p>
+      </article>
+      <article class="project">
+        <div class="image-placeholder" aria-label="Espacio reservado para imágenes">IMAGE PLACEHOLDER</div>
+        <h2 class="project-name">PROYECTO 02</h2>
+        <p class="project-count">00 IMÁGENES</p>
+      </article>
+      <article class="project">
+        <div class="image-placeholder" aria-label="Espacio reservado para imágenes">IMAGE PLACEHOLDER</div>
+        <h2 class="project-name">PROYECTO 03</h2>
+        <p class="project-count">00 IMÁGENES</p>
+      </article>
+      <article class="project">
+        <div class="image-placeholder" aria-label="Espacio reservado para imágenes">IMAGE PLACEHOLDER</div>
+        <h2 class="project-name">PROYECTO 04</h2>
+        <p class="project-count">00 IMÁGENES</p>
+      </article>
+      <article class="project">
+        <div class="image-placeholder" aria-label="Espacio reservado para imágenes">IMAGE PLACEHOLDER</div>
+        <h2 class="project-name">PROYECTO 05</h2>
+        <p class="project-count">00 IMÁGENES</p>
+      </article>
+    </div>
+
+    <div class="gallery-controls" aria-label="Controles de la galería">
+      <button class="arrow" type="button" id="previousProject" aria-label="Desplazar a la izquierda">←</button>
+      <button class="arrow" type="button" id="nextProject" aria-label="Desplazar a la derecha">→</button>
+    </div>
+  </section>
+
+  <footer class="section-title">
+    <span class="section-number">01</span>
+    <span class="section-name">PROYECTOS</span>
+  </footer>
+</main>
+<script>
+const track = document.getElementById('projectsTrack');
+document.getElementById('previousProject').addEventListener('click', () => {
+  track.scrollBy({ left: -track.clientWidth * 0.75, behavior: 'smooth' });
+});
+document.getElementById('nextProject').addEventListener('click', () => {
+  track.scrollBy({ left: track.clientWidth * 0.75, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root { color-scheme: dark; }
 body {
