@@ -1,28 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Isa Barahona | Portfolio</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   background: white;
   color: #111;
   font-family: 'Raleway', sans-serif;
   min-height: 100vh;
 }
-
 .portada {
   min-height: 100vh;
   padding: 28px 4%;
@@ -30,28 +21,15 @@ body {
   flex-direction: column;
   justify-content: space-between;
 }
-
 header, footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-
-header {
-  font-size: 11px;
-  font-weight: 400;
-}
-
-nav {
-  display: flex;
-  gap: 30px;
-}
-
-nav a {
-  color: inherit;
-  text-decoration: none;
-}
-
+header { font-size: 11px; font-weight: 400; }
+nav { display: flex; gap: 30px; }
+nav a { color: inherit; text-decoration: none; }
+nav a:hover { opacity: .55; }
 .centro {
   position: relative;
   width: 100%;
@@ -61,14 +39,12 @@ nav a {
   justify-content: center;
   padding: 50px 0;
 }
-
 .fotos {
   position: relative;
   width: 180px;
   height: 150px;
   margin-bottom: -65px;
 }
-
 .foto {
   position: absolute;
   width: 150px;
@@ -78,22 +54,9 @@ nav a {
   top: 15px;
   left: 15px;
 }
-
-.foto:nth-child(1) {
-  transform: rotate(-9deg) translate(-12px, -8px);
-  background: #e5e5e5;
-}
-
-.foto:nth-child(2) {
-  transform: rotate(7deg) translate(12px, -5px);
-  background: #eaeaea;
-}
-
-.foto:nth-child(3) {
-  transform: rotate(-2deg);
-  background: #f2f2f2;
-}
-
+.foto:nth-child(1) { transform: rotate(-9deg) translate(-12px, -8px); background: #e5e5e5; }
+.foto:nth-child(2) { transform: rotate(7deg) translate(12px, -5px); background: #eaeaea; }
+.foto:nth-child(3) { transform: rotate(-2deg); background: #f2f2f2; }
 h1 {
   position: relative;
   z-index: 2;
@@ -103,26 +66,10 @@ h1 {
   font-weight: 200;
   letter-spacing: -.075em;
 }
-
-.linea1 {
-  display: block;
-  text-align: left;
-}
-
-.linea2 {
-  display: block;
-  text-align: right;
-}
-
-footer {
-  font-size: 10px;
-  font-weight: 400;
-}
-
-footer div:nth-child(2) {
-  text-align: center;
-}
-
+.linea1 { display: block; text-align: left; }
+.linea2 { display: block; text-align: right; }
+footer { font-size: 10px; font-weight: 400; }
+footer div:nth-child(2) { text-align: center; }
 @media(max-width: 600px) {
   .portada { padding: 22px 5%; }
   header { font-size: 9px; }
@@ -132,38 +79,34 @@ footer div:nth-child(2) {
 }
 </style>
 </head>
-
 <body>
 <main class="portada">
+  <header>
+    <span>ISA BARAHONA</span>
+    <nav>
+      <a href="#" aria-label="Instagram">INSTAGRAM</a>
+      <a href="./proyectos.html">PROYECTOS</a>
+      <a href="mailto:TUEMAIL">CONTACT</a>
+    </nav>
+  </header>
 
-<header>
-  <span>ISA BARAHONA</span>
-  <nav>
-    <a href="#">INSTAGRAM</a>
-    <a href="#gallery">GALLERY</a>
-    <a href="mailto:TUEMAIL">CONTACT</a>
-  </nav>
-</header>
+  <section class="centro">
+    <div class="fotos" aria-hidden="true">
+      <div class="foto"></div>
+      <div class="foto"></div>
+      <div class="foto"></div>
+    </div>
+    <h1>
+      <span class="linea1">HOLA, SOY</span>
+      <span class="linea2">ISA BARAHONA</span>
+    </h1>
+  </section>
 
-<section class="centro">
-  <div class="fotos">
-    <div class="foto"></div>
-    <div class="foto"></div>
-    <div class="foto"></div>
-  </div>
-
-  <h1>
-    <span class="linea1">HOLA, SOY</span>
-    <span class="linea2">ISA BARAHONA</span>
-  </h1>
-</section>
-
-<footer>
-  <div>ISA BARAHONA</div>
-  <div>ART DIRECTOR<br>BASED IN MADRID</div>
-  <div>©2026</div>
-</footer>
-
+  <footer>
+    <div>ISA BARAHONA</div>
+    <div>ART DIRECTOR<br>BASED IN MADRID</div>
+    <div>©2026</div>
+  </footer>
 </main>
 </body>
 </html>
