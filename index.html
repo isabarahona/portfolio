@@ -56,6 +56,8 @@ nav a:hover {
   opacity: .55;
 }
 
+/* ZONA CENTRAL */
+
 .centro {
   position: relative;
   width: 100%;
@@ -63,76 +65,79 @@ nav a:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 35px 0;
+  padding: 50px 0;
 }
 
-/* IMÁGENES */
+/* FOTOGRAFÍAS */
 
 .fotos {
   position: relative;
-  width: 420px;
-  max-width: 100%;
-  height: 220px;
-  margin-bottom: -10px;
+  width: 310px;
+  height: 260px;
+  margin-bottom: -85px;
 }
 
 .foto {
   position: absolute;
-  width: 190px;
-  height: 190px;
+  width: 250px;
+  height: 250px;
   object-fit: cover;
-  border: 1px solid #ccc;
-  background: #eee;
-}
-
-.foto:nth-child(1) {
-  top: 12px;
-  left: 30px;
-  transform: rotate(-9deg);
-  z-index: 1;
-}
-
-.foto:nth-child(2) {
   top: 0;
-  left: 115px;
-  transform: rotate(7deg);
-  z-index: 3;
+  left: 30px;
+  border: 1px solid #ddd;
 }
 
-.foto:nth-child(3) {
-  top: 15px;
-  left: 200px;
-  transform: rotate(-4deg);
+/* Imagen del fondo */
+.foto:nth-child(1) {
+  z-index: 1;
+  transform: rotate(-8deg) translate(-18px, 5px);
+}
+
+/* Imagen intermedia */
+.foto:nth-child(2) {
   z-index: 2;
+  transform: rotate(7deg) translate(15px, -5px);
 }
 
-/* TITULAR: Y E I ALINEADAS */
+/* Imagen delantera */
+.foto:nth-child(3) {
+  z-index: 3;
+  transform: rotate(-2deg) translate(0, -12px);
+}
+
+/* TITULAR */
 
 h1 {
   position: relative;
   z-index: 4;
   width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   font-size: clamp(55px, 11vw, 150px);
   line-height: .85;
   font-weight: 200;
   letter-spacing: -.075em;
 }
 
+/* El final de SOY y el comienzo de ISA
+   comparten el mismo eje vertical */
+
 .linea1 {
-  grid-column: 1;
-  justify-self: end;
+  display: block;
+  width: max-content;
+  position: relative;
+  left: 50%;
+  transform: translateX(-100%);
   text-align: right;
-  white-space: nowrap;
 }
 
 .linea2 {
-  grid-column: 2;
-  justify-self: start;
+  display: block;
+  width: max-content;
+  position: relative;
+  left: 50%;
   text-align: left;
-  white-space: nowrap;
 }
+
+/* PIE DE PÁGINA */
 
 footer {
   font-size: 10px;
@@ -142,6 +147,8 @@ footer {
 footer div:nth-child(2) {
   text-align: center;
 }
+
+/* ADAPTACIÓN A MÓVIL */
 
 @media(max-width: 600px) {
   .portada {
@@ -156,34 +163,20 @@ footer div:nth-child(2) {
     gap: 12px;
   }
 
-  .centro {
-    padding: 30px 0;
-  }
-
   .fotos {
-    width: 300px;
-    height: 165px;
+    width: 230px;
+    height: 205px;
+    margin-bottom: -65px;
   }
 
   .foto {
-    width: 140px;
-    height: 140px;
-  }
-
-  .foto:nth-child(1) {
-    left: 15px;
-  }
-
-  .foto:nth-child(2) {
-    left: 80px;
-  }
-
-  .foto:nth-child(3) {
-    left: 145px;
+    width: 185px;
+    height: 185px;
+    left: 22px;
   }
 
   h1 {
-    font-size: 12vw;
+    font-size: 11vw;
   }
 
   footer {
@@ -201,9 +194,9 @@ footer div:nth-child(2) {
     <span>ISA BARAHONA</span>
 
     <nav>
-      <a href="./index.html">INICIO</a>
+      <a href="#" aria-label="Instagram">INSTAGRAM</a>
       <a href="./proyectos.html">PROYECTOS</a>
-      <a href="./sobre-mi.html">SOBRE MÍ</a>
+      <a href="mailto:TUEMAIL">CONTACT</a>
     </nav>
   </header>
 
@@ -211,9 +204,26 @@ footer div:nth-child(2) {
 
     <div class="fotos" aria-hidden="true">
 
-      <img class="foto" src="./MAHOU_5285.png" alt="">
-      <img class="foto" src="./COPA_ESPUMA_2.png" alt="">
-      <img class="foto" src="./02-visual-parte-2-gif.jpg" alt="">
+      <!-- Imagen trasera -->
+      <img
+        class="foto"
+        src="MAHOU_5285.png"
+        alt=""
+      >
+
+      <!-- Imagen intermedia -->
+      <img
+        class="foto"
+        src="COPA_ESPUMA_2.png"
+        alt=""
+      >
+
+      <!-- Imagen delantera -->
+      <img
+        class="foto"
+        src="02-visual-parte-2-gif.jpg"
+        alt=""
+      >
 
     </div>
 
