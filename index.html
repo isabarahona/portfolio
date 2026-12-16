@@ -9,242 +9,192 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./cabecera.css">
 
 <style>
 
 /* CONFIGURACIÓN GENERAL */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  max-width: 100%;
-  min-height: 100%;
-  overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background: #fff;
-  color: #111;
-  font-family: 'Raleway', sans-serif;
-  font-weight: 300;
+    background: #ffffff;
+    color: #111111;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
-
-/* ESTRUCTURA DE LA PORTADA */
 
 .portada {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 28px 2.5% 22px;
-  display: flex;
-  flex-direction: column;
+    min-height: 100vh;
+    padding: 28px 2.5% 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-/* CABECERA: MISMA POSICIÓN QUE PROYECTOS */
+/* CABECERA — RALEWAY LIGHT */
 
 header {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  font-size: 11px;
-  font-weight: 400;
-  flex-shrink: 0;
-}
-
-header > a {
-  color: inherit;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-nav a {
-  color: inherit;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-nav a:hover {
-  opacity: .55;
+    font-weight: 300;
 }
 
 /* ZONA CENTRAL */
 
 .centro {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(28px, 4vh, 48px);
-  padding: 35px 0;
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 0;
 }
 
-/* COMPOSICIÓN DE LAS TRES FOTOGRAFÍAS */
+/* FOTOGRAFÍAS */
 
 .fotos {
-  position: relative;
-  width: clamp(145px, 17vw, 220px);
-  aspect-ratio: 4 / 5;
-  flex-shrink: 0;
-  isolation: isolate;
+    position: relative;
+    width: 310px;
+    height: 260px;
+    margin-bottom: -85px;
 }
+
+/* ENLACES DE LAS FOTOGRAFÍAS */
 
 .foto {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border: 1px solid #ddd;
+    position: absolute;
+    display: block;
+    width: 250px;
+    height: 250px;
+    top: 0;
+    left: 30px;
+    border: 1px solid #dddddd;
+    cursor: pointer;
+    transition: filter .25s ease;
 }
 
-/* FOTOGRAFÍA TRASERA */
+.foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto:hover {
+    filter: brightness(.9);
+}
+
+/* POSICIÓN TRASERA */
 
 .foto:nth-child(1) {
-  z-index: 1;
-  transform: rotate(-8deg) translate(-12px, 4px);
+    z-index: 1;
+    transform: rotate(-8deg) translate(-18px, 5px);
 }
 
-/* FOTOGRAFÍA INTERMEDIA */
+/* POSICIÓN INTERMEDIA */
 
 .foto:nth-child(2) {
-  z-index: 2;
-  transform: rotate(7deg) translate(12px, -4px);
+    z-index: 2;
+    transform: rotate(7deg) translate(15px, -5px);
 }
 
-/* FOTOGRAFÍA DELANTERA */
+/* POSICIÓN DELANTERA */
 
 .foto:nth-child(3) {
-  z-index: 3;
-  transform: rotate(-2deg);
+    z-index: 3;
+    transform: rotate(-2deg) translate(0, -12px);
 }
 
-/* TITULAR CENTRAL — RALEWAY LIGHT */
+/* TITULAR — RALEWAY LIGHT */
 
 h1 {
-  position: relative;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: max-content max-content;
-  grid-template-rows: auto auto;
-  width: max-content;
-  max-width: 100%;
-  justify-content: center;
-  font-family: 'Raleway', sans-serif;
-  font-size: clamp(26px, 7vw, 132px);
-  line-height: .85;
-  font-weight: 300;
-  letter-spacing: -.075em;
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    font-size: clamp(55px, 11vw, 150px);
+    line-height: .85;
+    font-weight: 300;
+    letter-spacing: -.075em;
+    pointer-events: none;
 }
 
-/* PRIMERA LÍNEA: HOLA, SOY */
+/* ALINEACIÓN DEL TITULAR */
 
 .linea1 {
-  display: block;
-  grid-column: 1;
-  grid-row: 1;
-  text-align: right;
-  white-space: nowrap;
+    display: block;
+    width: max-content;
+    position: relative;
+    left: 50%;
+    transform: translateX(-100%);
+    text-align: right;
 }
 
-/* SEGUNDA LÍNEA: ISA BARAHONA */
-
 .linea2 {
-  display: block;
-  grid-column: 2;
-  grid-row: 2;
-  text-align: left;
-  white-space: nowrap;
+    display: block;
+    width: max-content;
+    position: relative;
+    left: 50%;
+    text-align: left;
 }
 
 /* PIE DE PÁGINA */
 
 footer {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 10px;
-  font-weight: 400;
-  flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 300;
 }
 
 footer div:nth-child(2) {
-  text-align: center;
+    text-align: center;
 }
 
 /* ADAPTACIÓN A MÓVILES */
 
 @media (max-width: 600px) {
 
-  .portada {
-    padding: 22px 5% 20px;
-  }
+    .portada {
+        padding: 22px 5% 20px;
+    }
 
-  header {
-    font-size: 9px;
-    gap: 10px;
-  }
+    .fotos {
+        width: 230px;
+        height: 205px;
+        margin-bottom: -65px;
+    }
 
-  nav {
-    gap: 12px;
-  }
+    .foto {
+        width: 185px;
+        height: 185px;
+        left: 22px;
+    }
 
-  .centro {
-    gap: 32px;
-    padding: 25px 0;
-  }
+    h1 {
+        font-size: 11vw;
+    }
 
-  .fotos {
-    width: clamp(135px, 38vw, 175px);
-  }
+    footer {
+        font-size: 8px;
+    }
 
-  h1 {
-    font-size: clamp(23px, 7vw, 42px);
-  }
-
-  footer {
-    font-size: 8px;
-  }
 }
 
-/* PANTALLAS MUY ESTRECHAS */
+@media (prefers-reduced-motion: reduce) {
 
-@media (max-width: 360px) {
+    .foto {
+        transition: none;
+    }
 
-  header {
-    font-size: 8px;
-  }
-
-  nav {
-    gap: 8px;
-  }
-
-  h1 {
-    font-size: 6.7vw;
-  }
-
-  footer {
-    font-size: 7px;
-  }
 }
 
 </style>
@@ -254,73 +204,145 @@ footer div:nth-child(2) {
 
 <main class="portada">
 
-  <!-- CABECERA -->
+    <!-- CABECERA COMÚN -->
 
-  <header>
+    <header>
 
-    <a href="./index.html">ISA BARAHONA</a>
+        <a href="./index.html">ISA BARAHONA</a>
 
-    <nav>
-      <a href="#" aria-label="Instagram">INSTAGRAM</a>
-      <a href="./proyectos.html">PROYECTOS</a>
-      <a href="mailto:TUEMAIL">CONTACT</a>
-    </nav>
+        <nav>
+            <a href="./index.html" aria-current="page">INICIO</a>
+            <a href="./proyectos.html">PROYECTOS</a>
+            <a href="./sobremi.html">SOBRE MÍ</a>
+        </nav>
 
-  </header>
+    </header>
 
-  <!-- CONTENIDO CENTRAL -->
+    <!-- ZONA CENTRAL -->
 
-  <section class="centro">
+    <section class="centro">
 
-    <!-- IMÁGENES SUPERPUESTAS -->
+        <div class="fotos" id="fotos">
 
-    <div class="fotos" aria-hidden="true">
+            <!-- PROYECTO 02 — MAHOU HUNTERS -->
 
-      <img
-        class="foto"
-        src="MAHOU_5285.png"
-        alt=""
-      >
+            <a class="foto" href="./proyecto02.html">
 
-      <img
-        class="foto"
-        src="COPA_ESPUMA_2.png"
-        alt=""
-      >
+                <img
+                    src="./MAHOU_5285.png"
+                    alt="Mahou Hunters"
+                >
 
-      <img
-        class="foto"
-        src="02-visual-parte-2-gif.jpg"
-        alt=""
-      >
+            </a>
 
-    </div>
+            <!-- PROYECTO 03 — TOOLKIT -->
 
-    <!-- TITULAR -->
+            <a class="foto" href="./proyecto03.html">
 
-    <h1>
-      <span class="linea1">HOLA, SOY</span>
-      <span class="linea2">ISA BARAHONA</span>
-    </h1>
+                <img
+                    src="./COPA_ESPUMA_2.png"
+                    alt="Toolkit"
+                >
 
-  </section>
+            </a>
 
-  <!-- PIE DE PÁGINA -->
+            <!-- PROYECTO 01 — SEEKING THE SPANISH SUNSHINE -->
 
-  <footer>
+            <a class="foto" href="./proyecto01.html">
 
-    <div>ISA BARAHONA</div>
+                <img
+                    src="./02-visual-parte-2-gif.jpg"
+                    alt="Seeking the Spanish Sunshine"
+                >
 
-    <div>
-      ART DIRECTOR<br>
-      BASED IN MADRID
-    </div>
+            </a>
 
-    <div>©2026</div>
+        </div>
 
-  </footer>
+        <!-- TITULAR PRINCIPAL -->
+
+        <h1>
+            <span class="linea1">HOLA, SOY</span>
+            <span class="linea2">ISA BARAHONA</span>
+        </h1>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <div>ISA BARAHONA</div>
+
+        <div>
+            ART DIRECTOR<br>
+            BASED IN MADRID
+        </div>
+
+        <div>©2026</div>
+
+    </footer>
 
 </main>
+
+<!-- ORDEN ALEATORIO DE LAS IMÁGENES -->
+
+<script>
+
+const contenedor = document.getElementById('fotos');
+const fotografias = Array.from(contenedor.children);
+
+/* Todas las combinaciones posibles */
+
+const combinaciones = [
+    [0, 1, 2],
+    [0, 2, 1],
+    [1, 0, 2],
+    [1, 2, 0],
+    [2, 0, 1],
+    [2, 1, 0]
+];
+
+/* Recuperar la combinación anterior */
+
+let anterior = null;
+
+try {
+    anterior = localStorage.getItem('ordenPortfolio');
+} catch (error) {
+    anterior = null;
+}
+
+/* Evitar repetir la última combinación */
+
+const disponibles = combinaciones.filter(
+    orden => orden.join(',') !== anterior
+);
+
+/* Elegir una combinación aleatoria */
+
+const nuevoOrden = disponibles[
+    Math.floor(Math.random() * disponibles.length)
+];
+
+/* Reordenar las fotografías y sus enlaces */
+
+nuevoOrden.forEach(indice => {
+    contenedor.appendChild(fotografias[indice]);
+});
+
+/* Guardar el orden para la próxima visita */
+
+try {
+    localStorage.setItem(
+        'ordenPortfolio',
+        nuevoOrden.join(',')
+    );
+} catch (error) {
+    // El orden seguirá siendo aleatorio.
+}
+
+</script>
 
 </body>
 </html>
