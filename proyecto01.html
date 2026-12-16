@@ -9,9 +9,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./cabecera.css">
 
 <style>
+
+/* CONFIGURACIÓN GENERAL */
 
 :root {
     --amarillo: #FFD000;
@@ -35,47 +39,27 @@ body {
     overflow-x: hidden;
 }
 
+/* MÁRGENES UNIFICADOS */
+
 .page {
     min-height: 100vh;
     padding: 28px 2.5% 40px;
 }
 
-/* MENÚ SUPERIOR */
+/* CABECERA COMÚN — RALEWAY LIGHT */
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    font-weight: 400;
+    font-weight: 300;
 }
 
-header a {
-    color: inherit;
-    text-decoration: none;
-}
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    color: inherit;
-    text-decoration: none;
-}
-
-nav a:hover {
-    opacity: .55;
-}
-
-/* NÚMERO Y TÍTULO */
+/* NÚMERO Y TÍTULO DEL PROYECTO */
 
 .project-title {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     margin-top: 32px;
+    min-height: 7.68vw;
     padding-bottom: 18px;
     margin-bottom: 2.7%;
     border-bottom: 1px solid #454545;
@@ -99,7 +83,8 @@ h1 {
 /* IMAGEN DE CABECERA */
 
 .hero {
-    width: 100%;
+    width: 98%;
+    margin: 0 auto;
     aspect-ratio: 3.68 / 1;
     overflow: hidden;
 }
@@ -109,44 +94,51 @@ h1 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 50%;
+
+    /* ENCUADRE DESPLAZADO HACIA ABAJO */
+
+    object-position: 50% 75%;
 }
 
 /* TEXTO DESCRIPTIVO */
 
 .description {
     margin: 3.5% 1.8% 0;
-    font-family: 'Raleway', sans-serif;
     font-size: clamp(14px, 1.55vw, 28px);
     font-weight: 300;
     line-height: 1.2;
     letter-spacing: -.025em;
 }
 
+/* DESTACADOS AMARILLOS */
+
 .description strong {
     color: var(--amarillo);
     font-weight: 800;
 }
 
-.artist {
+/* TEXTO NEGRO SOBRE RECUADRO AMARILLO */
+
+.highlight {
     display: inline;
     background: var(--amarillo);
-    color: #000000;
+    color: #050505;
     font-weight: 800;
     padding: 1px 4px;
 }
 
+/* FRASE FINAL CENTRADA */
+
 .closing {
     text-align: center;
     margin-top: 2%;
-    font-weight: 300;
 }
 
 /* VÍDEO CENTRAL */
 
 .video-container {
     width: 82%;
-    margin: 3.3% auto 4%;
+    margin: 4% auto 4.5%;
 }
 
 .video-container video {
@@ -163,14 +155,18 @@ h1 {
     display: grid;
     grid-template-columns: 2.24fr 1fr 2.24fr;
     gap: 1.1%;
+    width: 100%;
+    height: 25.3vw;
+    margin: 0 auto 2%;
 }
 
 .gallery-item {
-    height: 25.3vw;
+    min-width: 0;
+    height: 100%;
     overflow: hidden;
 }
 
-.gallery img {
+.gallery-item img {
     display: block;
     width: 100%;
     height: 100%;
@@ -186,16 +182,9 @@ h1 {
         padding: 22px 5% 20px;
     }
 
-    header {
-        font-size: 9px;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
     .project-title {
         margin-top: 35px;
+        min-height: auto;
         padding-bottom: 12px;
         margin-bottom: 20px;
     }
@@ -209,6 +198,7 @@ h1 {
     }
 
     .hero {
+        width: 100%;
         aspect-ratio: 3.68 / 1;
     }
 
@@ -224,15 +214,12 @@ h1 {
 
     .video-container {
         width: 100%;
-        margin: 25px auto;
+        margin: 28px auto;
     }
 
     .gallery {
-        gap: 5px;
-    }
-
-    .gallery-item {
         height: 30vw;
+        gap: 5px;
     }
 
 }
@@ -244,18 +231,16 @@ h1 {
 
 <main class="page">
 
-    <!-- MENÚ SUPERIOR -->
+    <!-- CABECERA UNIFICADA -->
 
     <header>
 
-        <a href="./index.html">
-            ISA BARAHONA
-        </a>
+        <a href="./index.html">ISA BARAHONA</a>
 
         <nav>
-            <a href="#" aria-label="Instagram">INSTAGRAM</a>
+            <a href="./index.html">INICIO</a>
             <a href="./proyectos.html">PROYECTOS</a>
-            <a href="mailto:TUEMAIL">CONTACT</a>
+            <a href="./sobremi.html">SOBRE MÍ</a>
         </nav>
 
     </header>
@@ -273,13 +258,13 @@ h1 {
 
     </section>
 
-    <!-- IMAGEN PRINCIPAL -->
+    <!-- IMAGEN DE CABECERA -->
 
     <section class="hero">
 
         <img
             src="./CABECERA_MURAL.jpg"
-            alt="Mural de San Miguel en Shoreditch, Londres"
+            alt="Mural de Seeking the Spanish Sunshine"
         >
 
     </section>
@@ -289,12 +274,7 @@ h1 {
     <section class="description">
 
         <p>
-            Cuando llega el invierno a Londres, el sol desaparece demasiado pronto.
-            Así que <strong>decidimos llevar un poquito de España hasta allí.</strong>
-            Junto a San Miguel y el artista
-            <span class="artist">Asís Percales</span>,
-            iluminamos las calles de Shoreditch con un mural que regalaba a la ciudad
-            <strong>90 minutos extra de sol español.</strong>
+            Cuando llega el invierno a Londres, el sol desaparece demasiado pronto. Así que <strong>decidimos llevar un poquito de España hasta allí.</strong> Junto a San Miguel y el artista <span class="highlight">Asís Percales</span>, iluminamos las calles de Shoreditch con un mural que regalaba a la ciudad <strong>90 minutos extra de sol español.</strong>
         </p>
 
         <p class="closing">
@@ -303,7 +283,7 @@ h1 {
 
     </section>
 
-    <!-- VÍDEO -->
+    <!-- VÍDEO CENTRAL -->
 
     <section class="video-container">
 
@@ -320,20 +300,38 @@ h1 {
 
     </section>
 
-    <!-- FOTOGRAFÍAS INFERIORES -->
+    <!-- GALERÍA INFERIOR -->
 
-    <section class="gallery">
+    <section class="gallery" aria-label="Seeking the Spanish Sunshine">
 
         <div class="gallery-item">
-            <img src="./MURAL_1.jpg" alt="Asís Percales">
+
+            <img
+                src="./MURAL_1.jpg"
+                alt="Mural de San Miguel en Londres"
+                loading="lazy"
+            >
+
         </div>
 
         <div class="gallery-item">
-            <img src="./MURAL_2.jpg" alt="Visitantes del mural">
+
+            <img
+                src="./MURAL_2.jpg"
+                alt="Detalle del mural"
+                loading="lazy"
+            >
+
         </div>
 
         <div class="gallery-item">
-            <img src="./MURAL_3.jpg" alt="Proceso de creación del mural">
+
+            <img
+                src="./MURAL_3.jpg"
+                alt="Campaña Seeking the Spanish Sunshine"
+                loading="lazy"
+            >
+
         </div>
 
     </section>
@@ -342,3 +340,4 @@ h1 {
 
 </body>
 </html>
+
