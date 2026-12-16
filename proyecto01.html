@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Seeking the Spanish Sunshine — Isa Barahona</title>
+
+<style>
+
+:root {
+    --amarillo: #FFD000;
+    --blanco: #FFFFFF;
+    --negro: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+}
+
+/* MENÚ SUPERIOR */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 2.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #000000;
+    z-index: 1000;
+    font-size: 11px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+header a:hover {
+    opacity: 0.6;
+}
+
+/* CONTENEDOR GENERAL */
+
+main {
+    width: 100%;
+    padding: 65px 2.5% 40px;
+}
+
+/* NÚMERO Y TÍTULO */
+
+.project-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 18px;
+    margin-bottom: 35px;
+    border-bottom: 1px solid #444444;
+}
+
+.project-number {
+    font-size: clamp(28px, 3.5vw, 65px);
+    font-weight: 300;
+    line-height: 1;
+}
+
+h1 {
+    font-size: clamp(24px, 4vw, 80px);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+    text-align: right;
+}
+
+/* IMAGEN PRINCIPAL */
+
+.hero {
+    width: 100%;
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3.68 / 1;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* TEXTO DEL PROYECTO */
+
+.description {
+    margin: 3.5% 1.8% 0;
+    font-size: clamp(14px, 1.55vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+}
+
+.description strong {
+    color: var(--amarillo);
+    font-weight: 800;
+}
+
+.artist {
+    display: inline;
+    background: var(--amarillo);
+    color: black;
+    font-weight: 800;
+    padding: 0 4px;
+}
+
+.closing {
+    text-align: center;
+    margin-top: 2%;
+}
+
+/* VÍDEO CENTRAL */
+
+.video-container {
+    width: 82%;
+    margin: 3.3% auto 4%;
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.03 / 1;
+    object-fit: contain;
+    background: black;
+}
+
+/* GALERÍA INFERIOR */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 2.24fr 1fr 2.24fr;
+    gap: 1.1%;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-item {
+    height: 25.3vw;
+    overflow: hidden;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 20px 4%;
+        font-size: 9px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    main {
+        padding: 65px 4% 25px;
+    }
+
+    .project-title {
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: 6vw;
+    }
+
+    .project-number {
+        font-size: 6vw;
+    }
+
+    .hero img {
+        aspect-ratio: 2.5 / 1;
+    }
+
+    .description {
+        margin: 25px 0 0;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .closing {
+        margin-top: 20px;
+    }
+
+    .video-container {
+        width: 100%;
+        margin: 25px auto;
+    }
+
+    .gallery {
+        gap: 5px;
+    }
+
+    .gallery-item {
+        height: 30vw;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html">ISA BARAHONA</a>
+
+    <nav>
+        <a href="index.html">INICIO</a>
+        <a href="proyectos.html">PROYECTOS</a>
+        <a href="sobremi.html">SOBRE MÍ</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="project-title">
+
+        <span class="project-number">01</span>
+
+        <h1>
+            SEEKING<br>
+            THE SPANISH SUNSHINE
+        </h1>
+
+    </section>
+
+    <section class="hero">
+
+        <img
+            src="CABECERA_MURAL.jpg"
+            alt="Mural de San Miguel en Londres"
+        >
+
+    </section>
+
+    <section class="description">
+
+        <p>
+            Cuando llega el invierno a Londres, el sol desaparece demasiado pronto.
+            Así que <strong>decidimos llevar un poquito de España hasta allí.</strong>
+            Junto a San Miguel y el artista
+            <span class="artist">Asís Percales</span>,
+            iluminamos las calles de Shoreditch con un mural que regalaba a la ciudad
+            <strong>90 minutos extra de sol español.</strong>
+        </p>
+
+        <p class="closing">
+            Porque si el verano no viene a Londres, lo llevamos nosotros.
+        </p>
+
+    </section>
+
+    <section class="video-container">
+
+        <video controls playsinline preload="metadata">
+            <source
+                src="SEEKING%20THE%20SPANISH%20SUNSHINE.mp4"
+                type="video/mp4"
+            >
+        </video>
+
+    </section>
+
+    <section class="gallery">
+
+        <div class="gallery-item">
+            <img src="MURAL_1.jpg" alt="Asís Percales">
+        </div>
+
+        <div class="gallery-item">
+            <img src="MURAL_2.jpg" alt="Visitantes del mural">
+        </div>
+
+        <div class="gallery-item">
+            <img src="MURAL_3.jpg" alt="Proceso de creación del mural">
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
