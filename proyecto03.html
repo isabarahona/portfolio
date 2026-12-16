@@ -165,49 +165,184 @@ h1 {
     height: auto;
 }
 
-/* ADAPTACIÓN A MÓVILES */
+/* ================================= */
+/* VERSIÓN MÓVIL                     */
+/* ================================= */
 
 @media (max-width: 600px) {
 
     :root {
-        --gap: 5px;
+        --gap: 8px;
     }
+
+    /* MÁRGENES COMUNES */
 
     .page {
-        padding: 22px 5% 20px;
+        padding: 16px 5% 20px;
+        min-height: 100svh;
     }
+
+    /* NÚMERO Y TÍTULO */
 
     .project-title {
-        margin-top: 35px;
+        margin-top: 28px;
         min-height: auto;
-        padding-bottom: 12px;
-        margin-bottom: 20px;
-    }
-
-    h1 {
-        font-size: 7vw;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+        gap: 12px;
     }
 
     .project-number {
-        font-size: 6vw;
+        font-size: 32px;
+        flex-shrink: 0;
     }
+
+    h1 {
+        font-size: clamp(24px, 7vw, 42px);
+        line-height: 1;
+        letter-spacing: -.045em;
+    }
+
+    /* CABECERA SIN RECORTAR EL LOGOTIPO */
 
     .hero {
         width: 100%;
+        aspect-ratio: 3.6 / 1;
     }
 
+    .hero img {
+        object-fit: contain;
+        object-position: center;
+    }
+
+    /* TEXTO DESCRIPTIVO */
+
     .description {
-        margin: 25px 0 0;
-        font-size: 14px;
+        margin: 26px 0 0;
+        font-size: 16px;
         line-height: 1.4;
+        letter-spacing: -.02em;
+    }
+
+    .description p {
+        text-wrap: pretty;
+    }
+
+    .highlight {
+        white-space: nowrap;
     }
 
     .closing {
-        margin-top: 20px;
+        margin-top: 22px;
+        text-align: center;
+        text-wrap: balance;
     }
 
+    /* GALERÍA EDITORIAL MÓVIL */
+
     .gallery {
-        margin-top: 28px;
+        margin: 30px auto 0;
+        gap: var(--gap);
+    }
+
+    .gallery-row {
+        gap: var(--gap);
+    }
+
+    .gallery-item {
+        min-width: 0;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* FILA 1: ABRIDOR Y GRIFO JUNTOS */
+
+    .gallery-row:nth-child(1) {
+        display: grid;
+        grid-template-columns:
+            minmax(0, .805176fr)
+            minmax(0, .558020fr);
+        align-items: start;
+    }
+
+    .gallery-row:nth-child(1)
+    .gallery-item:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .gallery-row:nth-child(1)
+    .gallery-item:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* BARRIL A ANCHO COMPLETO */
+
+    .gallery-row:nth-child(1)
+    .gallery-item:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    /* FILA 2: CAJA Y COJÍN JUNTOS */
+
+    .gallery-row:nth-child(2) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* POSAVASOS A ANCHO COMPLETO */
+
+    .gallery-row:nth-child(2)
+    .gallery-item:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+
+    /* FILA 3: COPA Y DELANTAL */
+
+    .gallery-row:nth-child(3) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* FILA 4: LUMINOSO Y CUBITERA */
+
+    .gallery-row:nth-child(4) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* FILA 5: CUBITERAS Y CUBRETUMBONAS */
+
+    .gallery-row:nth-child(5) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* MÓVILES PEQUEÑOS */
+
+@media (max-width: 380px) {
+
+    .project-number {
+        font-size: 28px;
+    }
+
+    h1 {
+        font-size: 6.8vw;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    :root {
+        --gap: 6px;
     }
 
 }
