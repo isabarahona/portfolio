@@ -1,4 +1,151 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Isa Barahona | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./cabecera.css">
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: #ffffff;
+    color: #111111;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+}
+
+/* MÁRGENES UNIFICADOS */
+
+.portada {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 28px 2.5% 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABECERA */
+
+header {
+    font-weight: 300;
+}
+
+/* CONTENIDO CENTRAL */
+
+.centro {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(28px, 4vh, 48px);
+    padding: 35px 0;
+}
+
+/* FOTOGRAFÍAS */
+
+.fotos {
+    position: relative;
+    width: clamp(145px, 17vw, 220px);
+    aspect-ratio: 4 / 5;
+    flex-shrink: 0;
+    isolation: isolate;
+}
+
+.foto {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    border: 1px solid #dddddd;
+    cursor: pointer;
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto:nth-child(1) {
+    z-index: 1;
+    transform: rotate(-8deg) translate(-12px, 4px);
+}
+
+.foto:nth-child(2) {
+    z-index: 2;
+    transform: rotate(7deg) translate(12px, -4px);
+}
+
+.foto:nth-child(3) {
+    z-index: 3;
+    transform: rotate(-2deg);
+}
+
+/* TEXTO PRINCIPAL */
+
+h1 {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: max-content max-content;
+    grid-template-rows: auto auto;
+    width: max-content;
+    max-width: 100%;
+    justify-content: center;
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(26px, 7vw, 132px);
+    line-height: .85;
+    font-weight: 300;
+    letter-spacing: -.075em;
+}
+
+.linea1 {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.linea2 {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+    white-space: nowrap;
+}
+
 /* ESPACIO PARA LA VACA */
 
 .paseo-vaca {
@@ -11,7 +158,7 @@
     pointer-events: none;
 }
 
-/* TAMAÑO Y ANIMACIÓN */
+/* TAMAÑO Y ANIMACIÓN DE LA VACA */
 
 .vaca {
     position: absolute;
@@ -27,8 +174,6 @@
 /* RECORRIDO CON TRES PARADAS */
 
 @keyframes paseo {
-
-    /* ENTRADA */
 
     0% {
         left: 0;
@@ -64,3 +209,259 @@
     }
 
 }
+
+/* TEXTOS INFERIORES */
+
+footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 300;
+    flex-shrink: 0;
+}
+
+footer div:nth-child(2) {
+    text-align: center;
+}
+
+/* AJUSTES DE MÓVIL EXISTENTES */
+
+@media (max-width: 600px) {
+
+    .portada {
+        padding: 22px 5% 20px;
+    }
+
+    .centro {
+        gap: 32px;
+        padding: 25px 0;
+    }
+
+    .fotos {
+        width: clamp(135px, 38vw, 175px);
+    }
+
+    h1 {
+        font-size: clamp(23px, 7vw, 42px);
+    }
+
+    .paseo-vaca {
+        height: 55px;
+        margin-top: -10px;
+    }
+
+    .vaca {
+        width: 75px;
+        animation-name: paseo-movil;
+        animation-duration: 25s;
+    }
+
+    footer {
+        font-size: 8px;
+    }
+
+}
+
+@keyframes paseo-movil {
+
+    0% {
+        left: -75px;
+    }
+
+    33%, 64% {
+        left: calc(50% - 37.5px);
+    }
+
+    100% {
+        left: 100%;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    h1 {
+        font-size: 6.7vw;
+    }
+
+    footer {
+        font-size: 7px;
+    }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vaca {
+        animation: none;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="portada">
+
+    <!-- CABECERA UNIFICADA -->
+
+    <header>
+
+        <a href="./index.html">ISA BARAHONA</a>
+
+        <nav>
+
+            <a href="./index.html" aria-current="page">INICIO</a>
+
+            <a href="./proyectos.html">PROYECTOS</a>
+
+            <a href="./sobremi.html">SOBRE MÍ</a>
+
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO CENTRAL -->
+
+    <section class="centro">
+
+        <!-- FOTOGRAFÍAS DE PROYECTOS -->
+
+        <div class="fotos" id="fotos">
+
+            <a class="foto" href="./proyecto02.html">
+
+                <img
+                    src="./MAHOU_5285.png"
+                    alt="Mahou Hunters"
+                >
+
+            </a>
+
+            <a class="foto" href="./proyecto03.html">
+
+                <img
+                    src="./COPA_ESPUMA_2.png"
+                    alt="Toolkit San Miguel"
+                >
+
+            </a>
+
+            <a class="foto" href="./proyecto01.html">
+
+                <img
+                    src="./02-visual-parte-2-gif.jpg"
+                    alt="Seeking the Spanish Sunshine"
+                >
+
+            </a>
+
+        </div>
+
+        <!-- NOMBRE -->
+
+        <h1>
+
+            <span class="linea1">HOLA, SOY</span>
+
+            <span class="linea2">ISA BARAHONA</span>
+
+        </h1>
+
+        <!-- VACA ANIMADA -->
+
+        <div class="paseo-vaca" aria-hidden="true">
+
+            <img
+                class="vaca"
+                src="./vaca.svg"
+                alt=""
+                draggable="false"
+            >
+
+        </div>
+
+    </section>
+
+    <!-- TEXTOS INFERIORES -->
+
+    <footer>
+
+        <div>ISA BARAHONA</div>
+
+        <div>
+            ART DIRECTOR<br>
+            BASED IN MADRID
+        </div>
+
+        <div>©2026</div>
+
+    </footer>
+
+</main>
+
+<!-- ORDEN ALEATORIO DE LAS FOTOGRAFÍAS -->
+
+<script>
+
+const contenedor = document.getElementById('fotos');
+
+const fotografias = Array.from(contenedor.children);
+
+const combinaciones = [
+    [0, 1, 2],
+    [0, 2, 1],
+    [1, 0, 2],
+    [1, 2, 0],
+    [2, 0, 1],
+    [2, 1, 0]
+];
+
+let anterior = null;
+
+try {
+
+    anterior = localStorage.getItem('ordenPortfolio');
+
+} catch (error) {
+
+    anterior = null;
+
+}
+
+const disponibles = combinaciones.filter(
+    orden => orden.join(',') !== anterior
+);
+
+const nuevoOrden = disponibles[
+    Math.floor(Math.random() * disponibles.length)
+];
+
+nuevoOrden.forEach(indice => {
+
+    contenedor.appendChild(fotografias[indice]);
+
+});
+
+try {
+
+    localStorage.setItem(
+        'ordenPortfolio',
+        nuevoOrden.join(',')
+    );
+
+} catch (error) {}
+
+</script>
+
+</body>
+</html>
