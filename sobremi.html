@@ -38,50 +38,36 @@ body {
 .page {
     width: 100%;
     min-height: 100vh;
-    padding: 28px 2.5% 40px;
+    min-height: 100svh;
+    padding: 28px 2.5% 22px;
+    display: flex;
+    flex-direction: column;
 }
 
-/* CABECERA COMÚN */
+/* CABECERA */
 
 header {
     font-weight: 300;
 }
 
-/* TÍTULO DE LA PÁGINA */
+/* CONTENIDO CENTRAL */
 
-.section-title {
+.about-area {
+    flex: 1;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 32px;
-    min-height: 7.68vw;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #888888;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 0 45px;
 }
 
-.section-number {
-    font-size: clamp(28px, 3.5vw, 65px);
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -.04em;
-}
-
-h1 {
-    font-size: clamp(28px, 5.7vw, 110px);
-    font-weight: 300;
-    letter-spacing: -.035em;
-    line-height: .96;
-    text-align: right;
-}
-
-/* COMPOSICIÓN PRINCIPAL */
+/* COMPOSICIÓN DE FOTO Y TEXTO */
 
 .about {
     display: grid;
     grid-template-columns: 28% minmax(0, 1fr);
-    align-items: start;
     column-gap: 3.8%;
-    margin: 5% 1.8% 0;
+    align-items: stretch;
+    width: 96.4%;
 }
 
 /* FOTOGRAFÍA */
@@ -90,6 +76,7 @@ h1 {
     width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
+    align-self: start;
 }
 
 .portrait img {
@@ -100,11 +87,14 @@ h1 {
     object-position: center;
 }
 
-/* BLOQUE DE TEXTO */
+/* COLUMNA DERECHA */
 
 .about-text {
+    position: relative;
     width: 100%;
     max-width: 82%;
+    display: flex;
+    flex-direction: column;
 }
 
 /* NOMBRE */
@@ -126,21 +116,27 @@ h1 {
     letter-spacing: -.025em;
 }
 
+.description p {
+    text-wrap: pretty;
+}
+
 .description p + p {
     margin-top: 2.2vw;
 }
-
-/* TEXTO EN NEGRITA */
 
 .description strong {
     font-weight: 800;
 }
 
-/* TEXTO SUBRAYADO */
-
 .description u {
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+}
+
+/* EVITAR PALABRAS SUELTAS */
+
+.no-break {
+    white-space: nowrap;
 }
 
 /* DESTACADO NEGRO INCLINADO */
@@ -168,15 +164,15 @@ h1 {
 
 .paseo-vaca {
     position: relative;
-    width: 100vw;
+    width: 100%;
     height: 80px;
-    margin-top: 20px;
-    margin-left: -2.5vw;
+    margin-top: auto;
     overflow: hidden;
     pointer-events: none;
+    flex-shrink: 0;
 }
 
-/* TAMAÑO Y ANIMACIÓN DE LA VACA */
+/* VACA ANIMADA */
 
 .vaca {
     position: absolute;
@@ -185,11 +181,11 @@ h1 {
     height: auto;
     bottom: 0;
     left: 0;
-    animation: paseo 75s linear infinite;
+    animation: paseo 50s linear infinite;
     user-select: none;
 }
 
-/* RECORRIDO CON TRES PARADAS */
+/* RECORRIDO CON DOS PARADAS */
 
 @keyframes paseo {
 
@@ -202,22 +198,15 @@ h1 {
 
     /* PRIMERA PARADA */
 
-    11%, 21.333% {
-        left: 15%;
+    16.5%, 32% {
+        left: 30%;
         transform: translateX(-50%);
     }
 
     /* SEGUNDA PARADA */
 
-    44.333%, 54.666% {
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    /* TERCERA PARADA */
-
-    77.666%, 88% {
-        left: 85%;
+    66.5%, 82% {
+        left: 70%;
         transform: translateX(-50%);
     }
 
@@ -228,6 +217,35 @@ h1 {
         transform: translateX(0);
     }
 
+}
+
+/* TÍTULO INFERIOR */
+/* MISMAS MEDIDAS QUE PROYECTOS */
+
+.section-title {
+    border-top: 1px solid #888888;
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: 112px;
+    flex-shrink: 0;
+}
+
+.section-number {
+    font-size: clamp(48px, 8vw, 76px);
+    line-height: .85;
+    font-weight: 300;
+    letter-spacing: -.06em;
+}
+
+.section-name {
+    font-size: clamp(48px, 9.5vw, 100px);
+    line-height: .8;
+    font-weight: 300;
+    letter-spacing: -.075em;
+    text-transform: uppercase;
 }
 
 /* ACCESIBILIDAD */
@@ -270,67 +288,71 @@ h1 {
 
     </header>
 
-    <!-- TÍTULO DE LA PÁGINA -->
+    <!-- CONTENIDO CENTRAL -->
 
-    <section class="section-title">
+    <div class="about-area">
 
-        <span class="section-number">03</span>
+        <section class="about">
 
-        <h1>SOBRE MÍ</h1>
+            <!-- FOTOGRAFÍA -->
 
-    </section>
+            <div class="portrait">
 
-    <!-- SOBRE MÍ -->
-
-    <section class="about">
-
-        <!-- FOTOGRAFÍA -->
-
-        <div class="portrait">
-
-            <img
-                src="./ISA%20BARAHONA.png"
-                alt="Retrato de Isa Barahona"
-            >
-
-        </div>
-
-        <!-- TEXTO -->
-
-        <div class="about-text">
-
-            <h2 class="about-name">
-                ISA BARAHONA
-            </h2>
-
-            <div class="description">
-
-                <p>
-                    Esa soy yo, una chica <strong>muy apañá y muy de pueblo</strong>, de las de toda la vida. De esas que en el pueblo llaman moderna y en la ciudad, paleta. Una cuestión de posicionamiento, supongo.
-                </p>
-
-                <p>
-                    Mientras tanto, sigo jugando a <u>ser creativa</u>, con la esperanza de que algún día las ideas me den para tener <span class="highlight">mis propias vacas</span> pastando en el pueblo. Y si no, siempre me quedará hacerlas con IA.
-                </p>
+                <img
+                    src="./ISA%20BARAHONA.png"
+                    alt="Retrato de Isa Barahona"
+                >
 
             </div>
 
-        </div>
+            <!-- TEXTO -->
 
-    </section>
+            <div class="about-text">
 
-    <!-- VACA ANIMADA -->
+                <h2 class="about-name">
+                    ISA BARAHONA
+                </h2>
 
-    <div class="paseo-vaca" aria-hidden="true">
+                <div class="description">
 
-        <img
-            class="vaca"
-            src="./vaca.svg"
-            alt=""
-            draggable="false"
-        >
+                    <p>
+                        Esa soy yo, una chica <strong>muy apañá y muy de pueblo</strong>, de las de toda la vida. <span class="no-break">De esas</span> que en el pueblo llaman moderna y en la ciudad, paleta. Una cuestión de posicionamiento, supongo.
+                    </p>
+
+                    <p>
+                        Mientras tanto, sigo jugando a <u>ser creativa</u>, con la esperanza de que algún día las ideas me den para tener <span class="highlight">mis propias vacas</span> pastando en el pueblo. Y si no, siempre me quedará hacerlas <span class="no-break">con IA.</span>
+                    </p>
+
+                </div>
+
+                <!-- VACA ANIMADA -->
+
+                <div class="paseo-vaca" aria-hidden="true">
+
+                    <img
+                        class="vaca"
+                        src="./vaca.svg"
+                        alt=""
+                        draggable="false"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
 
     </div>
+
+    <!-- TÍTULO INFERIOR -->
+
+    <footer class="section-title">
+
+        <span class="section-number">03</span>
+
+        <h1 class="section-name">SOBRE MÍ</h1>
+
+    </footer>
 
 </main>
 
