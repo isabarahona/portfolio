@@ -172,7 +172,7 @@ header {
     flex-shrink: 0;
 }
 
-/* VACA ANIMADA */
+/* VACA EN ORDENADOR */
 
 .vaca {
     position: absolute;
@@ -185,11 +185,10 @@ header {
     user-select: none;
 }
 
-/* RECORRIDO CON DOS PARADAS */
+/* RECORRIDO DE ORDENADOR */
+/* DOS PARADAS */
 
 @keyframes paseo {
-
-    /* ENTRADA */
 
     0% {
         left: 0;
@@ -220,7 +219,6 @@ header {
 }
 
 /* TÍTULO INFERIOR */
-/* MISMAS MEDIDAS QUE PROYECTOS */
 
 .section-title {
     border-top: 1px solid #888888;
@@ -261,13 +259,13 @@ header {
         min-height: 100svh;
     }
 
-    /* CONTENIDO CENTRAL */
+    /* CONTENIDO MÁS CERCA DE LA CABECERA */
 
     .about-area {
         flex: 1;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
-        padding: 25px 0 18px;
+        padding: 16px 0 18px;
     }
 
     /* FOTO ENCIMA DEL TEXTO */
@@ -280,10 +278,10 @@ header {
         align-items: start;
     }
 
-    /* FOTOGRAFÍA CENTRADA */
+    /* FOTOGRAFÍA MÁS GRANDE */
 
     .portrait {
-        width: clamp(150px, 48vw, 230px);
+        width: clamp(180px, 65vw, 320px);
         aspect-ratio: 1 / 1;
         justify-self: center;
     }
@@ -325,7 +323,7 @@ header {
         padding: 0 5px;
     }
 
-    /* VACA DEBAJO DEL TEXTO */
+    /* ESPACIO PARA LA VACA */
 
     .paseo-vaca {
         width: 100%;
@@ -333,13 +331,17 @@ header {
         margin-top: 8px;
     }
 
+    /* VACA EN MÓVIL */
+    /* DOS PARADAS */
+
     .vaca {
         width: 75px;
-        animation-duration: 50s;
+        left: 0;
+        animation: paseo-movil 50s linear infinite;
+        will-change: transform;
     }
 
     /* TÍTULO INFERIOR */
-    /* MISMAS MEDIDAS QUE PROYECTOS */
 
     .section-title {
         min-height: 76px;
@@ -358,6 +360,37 @@ header {
 
 }
 
+/* RECORRIDO EXCLUSIVO DE MÓVIL */
+/* DOS PARADAS */
+
+@keyframes paseo-movil {
+
+    /* ENTRADA POR LA IZQUIERDA */
+
+    0% {
+        transform: translateX(-100%);
+    }
+
+    /* PRIMERA PARADA */
+
+    16.5%, 32% {
+        transform: translateX(calc(27vw - 50%));
+    }
+
+    /* SEGUNDA PARADA */
+
+    66.5%, 82% {
+        transform: translateX(calc(63vw - 50%));
+    }
+
+    /* SALIDA POR LA DERECHA */
+
+    100% {
+        transform: translateX(90vw);
+    }
+
+}
+
 /* MÓVILES PEQUEÑOS */
 
 @media (max-width: 380px) {
@@ -367,7 +400,7 @@ header {
     }
 
     .portrait {
-        width: 45vw;
+        width: 62vw;
     }
 
     .about-name {
@@ -398,11 +431,11 @@ header {
 @media (max-width: 600px) and (max-height: 700px) {
 
     .about-area {
-        padding: 18px 0 12px;
+        padding: 12px 0 12px;
     }
 
     .portrait {
-        width: clamp(120px, 38vw, 170px);
+        width: clamp(150px, 55vw, 250px);
     }
 
     .about {
