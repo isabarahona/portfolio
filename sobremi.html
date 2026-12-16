@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sobre mí | Isa Barahona</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./cabecera.css">
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    color: #111111;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* MÁRGENES UNIFICADOS */
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 28px 2.5% 40px;
+}
+
+/* CABECERA COMÚN */
+
+header {
+    font-weight: 300;
+}
+
+/* TÍTULO DE LA PÁGINA */
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 32px;
+    min-height: 7.68vw;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #888888;
+}
+
+.section-number {
+    font-size: clamp(28px, 3.5vw, 65px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -.04em;
+}
+
+h1 {
+    font-size: clamp(28px, 5.7vw, 110px);
+    font-weight: 300;
+    letter-spacing: -.035em;
+    line-height: .96;
+    text-align: right;
+}
+
+/* COMPOSICIÓN PRINCIPAL */
+
+.about {
+    display: grid;
+    grid-template-columns: 28% minmax(0, 1fr);
+    align-items: start;
+    column-gap: 3.8%;
+    margin: 5% 1.8% 0;
+}
+
+/* FOTOGRAFÍA */
+
+.portrait {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* BLOQUE DE TEXTO */
+
+.about-text {
+    width: 100%;
+    max-width: 82%;
+}
+
+/* NOMBRE */
+
+.about-name {
+    font-size: clamp(28px, 4.7vw, 90px);
+    font-weight: 300;
+    line-height: .96;
+    letter-spacing: -.045em;
+    margin-bottom: 2.4vw;
+}
+
+/* TEXTO DESCRIPTIVO */
+
+.description {
+    font-size: clamp(14px, 1.55vw, 28px);
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+}
+
+.description p + p {
+    margin-top: 2.2vw;
+}
+
+/* TEXTO EN NEGRITA */
+
+.description strong {
+    font-weight: 800;
+}
+
+/* TEXTO SUBRAYADO */
+
+.description u {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* DESTACADO NEGRO INCLINADO */
+
+.highlight {
+    position: relative;
+    display: inline-block;
+    color: #ffffff;
+    font-weight: 800;
+    padding: 0 7px;
+    white-space: nowrap;
+    isolation: isolate;
+}
+
+.highlight::before {
+    content: "";
+    position: absolute;
+    inset: 0 -2px;
+    background: #000000;
+    transform: skewX(-23deg);
+    z-index: -1;
+}
+
+/* ESPACIO PARA LA VACA */
+
+.paseo-vaca {
+    position: relative;
+    width: 100vw;
+    height: 80px;
+    margin-top: 20px;
+    margin-left: -2.5vw;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* TAMAÑO Y ANIMACIÓN DE LA VACA */
+
+.vaca {
+    position: absolute;
+    display: block;
+    width: 110px;
+    height: auto;
+    bottom: 0;
+    left: 0;
+    animation: paseo 75s linear infinite;
+    user-select: none;
+}
+
+/* RECORRIDO CON TRES PARADAS */
+
+@keyframes paseo {
+
+    /* ENTRADA */
+
+    0% {
+        left: 0;
+        transform: translateX(-100%);
+    }
+
+    /* PRIMERA PARADA */
+
+    11%, 21.333% {
+        left: 15%;
+        transform: translateX(-50%);
+    }
+
+    /* SEGUNDA PARADA */
+
+    44.333%, 54.666% {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* TERCERA PARADA */
+
+    77.666%, 88% {
+        left: 85%;
+        transform: translateX(-50%);
+    }
+
+    /* SALIDA */
+
+    100% {
+        left: 100%;
+        transform: translateX(0);
+    }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vaca {
+        animation: none;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="page">
+
+    <!-- CABECERA UNIFICADA -->
+
+    <header>
+
+        <a href="./index.html">ISA BARAHONA</a>
+
+        <nav>
+
+            <a href="./index.html">INICIO</a>
+
+            <a href="./proyectos.html">PROYECTOS</a>
+
+            <a href="./sobremi.html" aria-current="page">
+                SOBRE MÍ
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- TÍTULO DE LA PÁGINA -->
+
+    <section class="section-title">
+
+        <span class="section-number">03</span>
+
+        <h1>SOBRE MÍ</h1>
+
+    </section>
+
+    <!-- SOBRE MÍ -->
+
+    <section class="about">
+
+        <!-- FOTOGRAFÍA -->
+
+        <div class="portrait">
+
+            <img
+                src="./ISA%20BARAHONA.png"
+                alt="Retrato de Isa Barahona"
+            >
+
+        </div>
+
+        <!-- TEXTO -->
+
+        <div class="about-text">
+
+            <h2 class="about-name">
+                ISA BARAHONA
+            </h2>
+
+            <div class="description">
+
+                <p>
+                    Esa soy yo, una chica <strong>muy apañá y muy de pueblo</strong>, de las de toda la vida. De esas que en el pueblo llaman moderna y en la ciudad, paleta. Una cuestión de posicionamiento, supongo.
+                </p>
+
+                <p>
+                    Mientras tanto, sigo jugando a <u>ser creativa</u>, con la esperanza de que algún día las ideas me den para tener <span class="highlight">mis propias vacas</span> pastando en el pueblo. Y si no, siempre me quedará hacerlas con IA.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- VACA ANIMADA -->
+
+    <div class="paseo-vaca" aria-hidden="true">
+
+        <img
+            class="vaca"
+            src="./vaca.svg"
+            alt=""
+            draggable="false"
+        >
+
+    </div>
+
+</main>
+
+</body>
+</html>
