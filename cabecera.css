@@ -1,5 +1,5 @@
 
-/* CABECERA COMÚN DE TODO EL PORTFOLIO */
+/* CABECERA COMÚN */
 
 header {
     width: 100%;
@@ -9,7 +9,7 @@ header {
     gap: 20px;
     font-family: 'Raleway', sans-serif;
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 300;
     line-height: 1.2;
     flex-shrink: 0;
 }
@@ -36,27 +36,35 @@ header a:hover {
     opacity: .55;
 }
 
-/* ADAPTACIÓN A MÓVILES */
+/* VERSIÓN MÓVIL */
 
 @media (max-width: 600px) {
 
     header {
-        font-size: 9px;
+        font-size: 10px;
         gap: 10px;
+        min-height: 44px;
     }
 
     header nav {
         gap: 12px;
     }
 
+    header a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
 }
 
-/* PANTALLAS MUY ESTRECHAS */
+/* MÓVILES PEQUEÑOS */
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
 
     header {
-        font-size: 8px;
+        font-size: 9px;
+        gap: 8px;
     }
 
     header nav {
