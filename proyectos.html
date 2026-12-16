@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -36,7 +37,7 @@ body {
     overflow-x: hidden;
 }
 
-/* ESTRUCTURA GENERAL */
+/* MÁRGENES UNIFICADOS */
 
 .page {
     min-height: 100vh;
@@ -45,13 +46,13 @@ body {
     flex-direction: column;
 }
 
-/* CABECERA COMÚN — RALEWAY LIGHT */
+/* CABECERA */
 
 header {
     font-weight: 300;
 }
 
-/* GALERÍA DE PROYECTOS */
+/* ZONA DE PROYECTOS */
 
 .gallery-area {
     margin-top: 30px;
@@ -61,6 +62,8 @@ header {
     display: flex;
     flex-direction: column;
 }
+
+/* CARRUSEL */
 
 .projects-track {
     display: flex;
@@ -75,13 +78,13 @@ header {
     display: none;
 }
 
+/* PROYECTOS */
+
 .project {
     flex: 0 0 25.5vw;
     min-width: 0;
     text-align: center;
 }
-
-/* ENLACES A LOS PROYECTOS */
 
 .project-link {
     display: block;
@@ -90,7 +93,7 @@ header {
     cursor: pointer;
 }
 
-/* IMÁGENES DE PORTADA */
+/* IMÁGENES */
 
 .project-image {
     width: 100%;
@@ -105,7 +108,7 @@ header {
     opacity: .8;
 }
 
-/* NOMBRES DE LOS PROYECTOS */
+/* NOMBRES DE PROYECTOS */
 
 .project-name {
     margin-top: 12px;
@@ -116,7 +119,7 @@ header {
     text-transform: uppercase;
 }
 
-/* FLECHAS DE NAVEGACIÓN */
+/* CONTROLES DEL CARRUSEL */
 
 .gallery-controls {
     display: flex;
@@ -126,10 +129,12 @@ header {
     padding: 18px 1px 14px 0;
 }
 
+/* FLECHAS */
+
 .arrow {
     width: 34px;
     height: 34px;
-    border: 1px solid #555;
+    border: 1px solid #555555;
     border-radius: 50%;
     color: #f5f5f5;
     background: transparent;
@@ -144,7 +149,7 @@ header {
     color: #050505;
 }
 
-/* TITULAR INFERIOR */
+/* TÍTULO INFERIOR */
 
 .section-title {
     border-top: 1px solid #454545;
@@ -171,7 +176,7 @@ header {
     text-transform: uppercase;
 }
 
-/* ADAPTACIÓN A PANTALLAS */
+/* PANTALLAS GRANDES */
 
 @media (min-width: 1100px) {
 
@@ -180,6 +185,8 @@ header {
     }
 
 }
+
+/* TABLETS */
 
 @media (max-width: 900px) {
 
@@ -202,16 +209,16 @@ header {
         padding: 16px 5% 20px;
     }
 
-    /* GALERÍA CENTRADA */
+    /* ZONA CENTRAL */
 
     .gallery-area {
         margin-top: 0;
         flex: 1;
         justify-content: center;
-        padding: 25px 0;
+        padding: 25px 0 0;
     }
 
-    /* DESPLAZAMIENTO HORIZONTAL */
+    /* CARRUSEL DESLIZABLE */
 
     .projects-track {
         gap: 12px;
@@ -220,9 +227,10 @@ header {
         padding-bottom: 8px;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
+        margin-top: auto;
     }
 
-    /* TAMAÑO DE LAS PORTADAS */
+    /* TAMAÑO DE LOS PROYECTOS */
 
     .project {
         flex: 0 0 76vw;
@@ -233,26 +241,30 @@ header {
         aspect-ratio: 1 / 1;
     }
 
-    /* NOMBRES DE PROYECTOS */
-
     .project-name {
         font-size: 10px;
         margin-top: 14px;
         line-height: 1.4;
     }
 
-    /* FLECHAS */
+    /* FLECHAS JUSTO ENCIMA DE LA LÍNEA */
 
     .gallery-controls {
-        margin-top: 22px;
-        padding: 0;
-        gap: 10px;
+        margin-top: auto;
+        padding: 18px 0 10px;
+        gap: 8px;
+        flex-shrink: 0;
     }
 
+    /* FLECHAS MÁS PEQUEÑAS */
+
     .arrow {
-        width: 44px;
-        height: 44px;
-        font-size: 19px;
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     /* TÍTULO INFERIOR */
@@ -296,12 +308,12 @@ header {
 
 }
 
-/* MÓVILES DE POCA ALTURA */
+/* PANTALLAS DE POCA ALTURA */
 
 @media (max-width: 600px) and (max-height: 700px) {
 
     .gallery-area {
-        padding: 15px 0;
+        padding: 15px 0 0;
     }
 
     .project {
@@ -309,7 +321,8 @@ header {
     }
 
     .gallery-controls {
-        margin-top: 12px;
+        margin-top: auto;
+        padding: 12px 0 10px;
     }
 
     .section-title {
@@ -326,36 +339,45 @@ header {
         scroll-behavior: auto;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         transition-duration: .01ms !important;
     }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
 <main class="page">
 
-    <!-- CABECERA COMÚN -->
+    <!-- CABECERA UNIFICADA -->
 
     <header>
 
         <a href="./index.html">ISA BARAHONA</a>
 
         <nav>
+
             <a href="./index.html">INICIO</a>
-            <a href="./proyectos.html" aria-current="page">PROYECTOS</a>
+
+            <a href="./proyectos.html" aria-current="page">
+                PROYECTOS
+            </a>
+
             <a href="./sobremi.html">SOBRE MÍ</a>
+
         </nav>
 
     </header>
 
     <!-- GALERÍA DE PROYECTOS -->
 
-    <section class="gallery-area" aria-label="Galería de proyectos">
+    <section class="gallery-area">
 
         <div class="projects-track" id="projectsTrack">
 
@@ -363,7 +385,7 @@ header {
 
             <article class="project">
 
-                <a href="./proyecto01.html" class="project-link">
+                <a class="project-link" href="./proyecto01.html">
 
                     <img
                         class="project-image"
@@ -383,7 +405,7 @@ header {
 
             <article class="project">
 
-                <a href="./proyecto02.html" class="project-link">
+                <a class="project-link" href="./proyecto02.html">
 
                     <img
                         class="project-image"
@@ -403,12 +425,12 @@ header {
 
             <article class="project">
 
-                <a href="./proyecto03.html" class="project-link">
+                <a class="project-link" href="./proyecto03.html">
 
                     <img
                         class="project-image"
                         src="./COPA_ESPUMA_2.png"
-                        alt="Toolkit"
+                        alt="Toolkit San Miguel"
                     >
 
                     <h2 class="project-name">
@@ -423,7 +445,7 @@ header {
 
             <article class="project">
 
-                <a href="./proyecto04.html" class="project-link">
+                <a class="project-link" href="./proyecto04.html">
 
                     <img
                         class="project-image"
@@ -441,60 +463,73 @@ header {
 
         </div>
 
-        <!-- FLECHAS DE DESPLAZAMIENTO -->
+        <!-- FLECHAS DEL CARRUSEL -->
 
-        <div class="gallery-controls" aria-label="Controles de la galería">
+        <div class="gallery-controls">
 
             <button
                 class="arrow"
-                type="button"
                 id="previousProject"
-                aria-label="Desplazar a la izquierda"
-            >←</button>
+                type="button"
+                aria-label="Proyecto anterior"
+            >
+                &#8592;
+            </button>
 
             <button
                 class="arrow"
-                type="button"
                 id="nextProject"
-                aria-label="Desplazar a la derecha"
-            >→</button>
+                type="button"
+                aria-label="Proyecto siguiente"
+            >
+                &#8594;
+            </button>
 
         </div>
 
     </section>
 
-    <!-- TITULAR INFERIOR -->
+    <!-- TÍTULO INFERIOR -->
 
     <footer class="section-title">
 
         <span class="section-number">01</span>
 
-        <span class="section-name">PROYECTOS</span>
+        <h1 class="section-name">PROYECTOS</h1>
 
     </footer>
 
 </main>
 
+<!-- FUNCIONAMIENTO DEL CARRUSEL -->
+
 <script>
 
 const track = document.getElementById('projectsTrack');
+
+const previousButton = document.getElementById('previousProject');
+
+const nextButton = document.getElementById('nextProject');
 
 function getScrollDistance() {
 
     if (window.innerWidth <= 600) {
 
         const project = track.querySelector('.project');
-        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+        const gap = parseFloat(
+            getComputedStyle(track).columnGap
+        ) || 0;
 
         return project.getBoundingClientRect().width + gap;
 
     }
 
-    return track.clientWidth * 0.75;
+    return track.clientWidth * .75;
 
 }
 
-document.getElementById('previousProject').addEventListener('click', () => {
+previousButton.addEventListener('click', () => {
 
     track.scrollBy({
         left: -getScrollDistance(),
@@ -503,7 +538,7 @@ document.getElementById('previousProject').addEventListener('click', () => {
 
 });
 
-document.getElementById('nextProject').addEventListener('click', () => {
+nextButton.addEventListener('click', () => {
 
     track.scrollBy({
         left: getScrollDistance(),
