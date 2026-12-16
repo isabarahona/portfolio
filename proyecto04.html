@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Real Madrid Beer | Isa Barahona</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+:root {
+    --lila: #B5A3BF;
+    --blanco: #f5f5f5;
+    --negro: #050505;
+    color-scheme: dark;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 28px 2.5% 40px;
+}
+
+/* MENÚ SUPERIOR — IGUAL QUE EL RESTO DE PÁGINAS */
+
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 11px;
+    font-weight: 400;
+    flex-shrink: 0;
+}
+
+header > a {
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    opacity: .55;
+}
+
+/* NÚMERO Y TÍTULO DEL PROYECTO */
+
+.project-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 32px;
+    min-height: 7.68vw;
+    padding-bottom: 18px;
+    margin-bottom: 2.7%;
+    border-bottom: 1px solid #454545;
+}
+
+.project-number {
+    font-size: clamp(28px, 3.5vw, 65px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -.04em;
+}
+
+h1 {
+    font-size: clamp(24px, 5.7vw, 110px);
+    font-weight: 300;
+    letter-spacing: -.035em;
+    line-height: .96;
+    text-align: right;
+}
+
+/* IMAGEN DE CABECERA */
+
+.hero {
+    width: 98%;
+    margin: 0 auto;
+    aspect-ratio: 3.6 / 1;
+    overflow: hidden;
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* TEXTO DESCRIPTIVO — RALEWAY LIGHT */
+
+.description {
+    margin: 3.5% 1.8% 0;
+    font-size: clamp(14px, 1.55vw, 28px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+}
+
+/* PRIMERA FRASE CENTRADA */
+
+.intro {
+    text-align: center;
+    margin-bottom: 2%;
+}
+
+/* DESTACADOS EN LILA — RALEWAY EXTRABOLD */
+
+.description strong {
+    color: var(--lila);
+    font-weight: 800;
+}
+
+/* TEXTO BLANCO SOBRE RECUADRO LILA */
+
+.highlight {
+    display: inline;
+    background: var(--lila);
+    color: #ffffff;
+    font-weight: 800;
+    padding: 1px 4px;
+}
+
+/* VÍDEO CENTRAL */
+
+.video-container {
+    width: 82%;
+    margin: 4% auto 4.5%;
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.03 / 1;
+    object-fit: contain;
+    background: #000000;
+}
+
+/* GALERÍA INFERIOR */
+
+.gallery {
+    width: 90%;
+    margin: 0 auto 2%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* DOS IMÁGENES SUPERIORES */
+
+.gallery-item {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #101010;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* TERCERA IMAGEN — ANCHO COMPLETO */
+
+.gallery-item:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 22px 5% 20px;
+    }
+
+    header {
+        font-size: 9px;
+        gap: 10px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .project-title {
+        margin-top: 35px;
+        min-height: auto;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: 5.5vw;
+    }
+
+    .project-number {
+        font-size: 6vw;
+    }
+
+    .hero {
+        width: 100%;
+        aspect-ratio: 3.6 / 1;
+    }
+
+    .description {
+        margin: 25px 0 0;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .intro {
+        margin-bottom: 18px;
+    }
+
+    .video-container {
+        width: 100%;
+        margin: 28px auto;
+    }
+
+    .gallery {
+        width: 100%;
+        gap: 5px;
+    }
+
+}
+
+/* PANTALLAS MUY ESTRECHAS */
+
+@media (max-width: 360px) {
+
+    header {
+        font-size: 8px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+    <!-- MENÚ SUPERIOR -->
+
+    <header>
+
+        <a href="./index.html">
+            ISA BARAHONA
+        </a>
+
+        <nav>
+            <a href="#" aria-label="Instagram">INSTAGRAM</a>
+            <a href="./proyectos.html">PROYECTOS</a>
+            <a href="mailto:TUEMAIL">CONTACT</a>
+        </nav>
+
+    </header>
+
+    <!-- TÍTULO DEL PROYECTO -->
+
+    <section class="project-title">
+
+        <span class="project-number">04</span>
+
+        <h1>THE REAL MADRID BEER</h1>
+
+    </section>
+
+    <!-- IMAGEN DE CABECERA -->
+
+    <section class="hero">
+
+        <img
+            src="./MahouPlaza_09_0674.jpg"
+            alt="The Real Madrid Beer"
+        >
+
+    </section>
+
+    <!-- TEXTO DESCRIPTIVO -->
+
+    <section class="description">
+
+        <p class="intro">
+            Madrid tiene dos grandes pasiones, <span class="highlight">el fútbol y la cerveza.</span> Y ambas hablan el mismo idioma.
+        </p>
+
+        <p>
+            Unimos a Mahou y al Real Madrid como <strong>grandes iconos de la ciudad</strong> que estaban destinados a encontrarse. Dos referentes que comparten un mismo origen, el orgullo y una pasión capaz de llegar a cualquier rincón del mundo. Porque cuando compartes raíces y estrellas, está claro que <strong>perteneces al mismo equipo.</strong>
+        </p>
+
+    </section>
+
+    <!-- VÍDEO CENTRAL -->
+
+    <section class="video-container">
+
+        <video controls playsinline preload="metadata">
+
+            <source
+                src="./VIDEO_BEER_25MB.mp4"
+                type="video/mp4"
+            >
+
+            Tu navegador no permite reproducir este vídeo.
+
+        </video>
+
+    </section>
+
+    <!-- GALERÍA DE IMÁGENES -->
+
+    <section class="gallery" aria-label="Campaña The Real Madrid Beer">
+
+        <!-- IMAGEN SUPERIOR IZQUIERDA -->
+
+        <div class="gallery-item">
+
+            <img
+                src="./03-visual.avif"
+                alt="Campaña exterior The Real Madrid Beer"
+                loading="lazy"
+            >
+
+        </div>
+
+        <!-- IMAGEN SUPERIOR DERECHA -->
+
+        <div class="gallery-item">
+
+            <img
+                src="./02-visual.avif"
+                alt="Publicidad exterior de Mahou y Real Madrid"
+                loading="lazy"
+            >
+
+        </div>
+
+        <!-- IMAGEN INFERIOR A ANCHO COMPLETO -->
+
+        <div class="gallery-item">
+
+            <img
+                src="./01-visual.JPG"
+                alt="Gran formato The Real Madrid Beer"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
