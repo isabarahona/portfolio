@@ -5,14 +5,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Seeking the Spanish Sunshine — Isa Barahona</title>
+<title>Seeking the Spanish Sunshine | Isa Barahona</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;800&display=swap" rel="stylesheet">
 
 <style>
 
 :root {
     --amarillo: #FFD000;
-    --blanco: #FFFFFF;
-    --negro: #000000;
+    --blanco: #f5f5f5;
+    --negro: #050505;
+    color-scheme: dark;
 }
 
 * {
@@ -24,45 +29,44 @@
 body {
     background: var(--negro);
     color: var(--blanco);
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 400;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 28px 2.5% 40px;
 }
 
 /* MENÚ SUPERIOR */
 
 header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 25px 2.5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #000000;
-    z-index: 1000;
     font-size: 11px;
+    font-weight: 400;
 }
 
 header a {
-    color: white;
+    color: inherit;
     text-decoration: none;
 }
 
 nav {
     display: flex;
-    gap: 25px;
+    gap: 30px;
 }
 
-header a:hover {
-    opacity: 0.6;
+nav a {
+    color: inherit;
+    text-decoration: none;
 }
 
-/* CONTENEDOR GENERAL */
-
-main {
-    width: 100%;
-    padding: 65px 2.5% 40px;
+nav a:hover {
+    opacity: .55;
 }
 
 /* NÚMERO Y TÍTULO */
@@ -71,47 +75,52 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
+    margin-top: 32px;
     padding-bottom: 18px;
-    margin-bottom: 35px;
-    border-bottom: 1px solid #444444;
+    margin-bottom: 2.7%;
+    border-bottom: 1px solid #454545;
 }
 
 .project-number {
     font-size: clamp(28px, 3.5vw, 65px);
     font-weight: 300;
     line-height: 1;
+    letter-spacing: -.04em;
 }
 
 h1 {
     font-size: clamp(24px, 4vw, 80px);
     font-weight: 300;
-    letter-spacing: -0.035em;
-    line-height: 0.96;
+    letter-spacing: -.035em;
+    line-height: .96;
     text-align: right;
 }
 
-/* IMAGEN PRINCIPAL */
+/* IMAGEN DE CABECERA */
 
 .hero {
     width: 100%;
+    aspect-ratio: 3.68 / 1;
+    overflow: hidden;
 }
 
 .hero img {
     display: block;
     width: 100%;
-    aspect-ratio: 3.68 / 1;
+    height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: 50% 50%;
 }
 
-/* TEXTO DEL PROYECTO */
+/* TEXTO DESCRIPTIVO */
 
 .description {
     margin: 3.5% 1.8% 0;
+    font-family: 'Raleway', sans-serif;
     font-size: clamp(14px, 1.55vw, 28px);
+    font-weight: 300;
     line-height: 1.2;
-    letter-spacing: -0.025em;
-    font-weight: 400;
+    letter-spacing: -.025em;
 }
 
 .description strong {
@@ -122,14 +131,15 @@ h1 {
 .artist {
     display: inline;
     background: var(--amarillo);
-    color: black;
+    color: #000000;
     font-weight: 800;
-    padding: 0 4px;
+    padding: 1px 4px;
 }
 
 .closing {
     text-align: center;
     margin-top: 2%;
+    font-weight: 300;
 }
 
 /* VÍDEO CENTRAL */
@@ -144,7 +154,7 @@ h1 {
     width: 100%;
     aspect-ratio: 2.03 / 1;
     object-fit: contain;
-    background: black;
+    background: #000000;
 }
 
 /* GALERÍA INFERIOR */
@@ -155,24 +165,28 @@ h1 {
     gap: 1.1%;
 }
 
-.gallery img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
 .gallery-item {
     height: 25.3vw;
     overflow: hidden;
 }
 
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
 /* ADAPTACIÓN A MÓVILES */
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
+
+    .page {
+        padding: 22px 5% 20px;
+    }
 
     header {
-        padding: 20px 4%;
         font-size: 9px;
     }
 
@@ -180,25 +194,22 @@ h1 {
         gap: 12px;
     }
 
-    main {
-        padding: 65px 4% 25px;
-    }
-
     .project-title {
+        margin-top: 35px;
         padding-bottom: 12px;
         margin-bottom: 20px;
     }
 
     h1 {
-        font-size: 6vw;
+        font-size: 5.5vw;
     }
 
     .project-number {
         font-size: 6vw;
     }
 
-    .hero img {
-        aspect-ratio: 2.5 / 1;
+    .hero {
+        aspect-ratio: 3.68 / 1;
     }
 
     .description {
@@ -231,19 +242,25 @@ h1 {
 
 <body>
 
-<header>
+<main class="page">
 
-    <a href="index.html">ISA BARAHONA</a>
+    <!-- MENÚ SUPERIOR -->
 
-    <nav>
-        <a href="index.html">INICIO</a>
-        <a href="proyectos.html">PROYECTOS</a>
-        <a href="sobremi.html">SOBRE MÍ</a>
-    </nav>
+    <header>
 
-</header>
+        <a href="./index.html">
+            ISA BARAHONA
+        </a>
 
-<main>
+        <nav>
+            <a href="#" aria-label="Instagram">INSTAGRAM</a>
+            <a href="./proyectos.html">PROYECTOS</a>
+            <a href="mailto:TUEMAIL">CONTACT</a>
+        </nav>
+
+    </header>
+
+    <!-- TÍTULO DEL PROYECTO -->
 
     <section class="project-title">
 
@@ -256,14 +273,18 @@ h1 {
 
     </section>
 
+    <!-- IMAGEN PRINCIPAL -->
+
     <section class="hero">
 
         <img
-            src="CABECERA_MURAL.jpg"
-            alt="Mural de San Miguel en Londres"
+            src="./CABECERA_MURAL.jpg"
+            alt="Mural de San Miguel en Shoreditch, Londres"
         >
 
     </section>
+
+    <!-- TEXTO DESCRIPTIVO -->
 
     <section class="description">
 
@@ -282,29 +303,37 @@ h1 {
 
     </section>
 
+    <!-- VÍDEO -->
+
     <section class="video-container">
 
         <video controls playsinline preload="metadata">
+
             <source
-                src="SEEKING%20THE%20SPANISH%20SUNSHINE.mp4"
+                src="./SEEKING%20%20THE%20SPANISH%20SUNSHINE.mp4"
                 type="video/mp4"
             >
+
+            Tu navegador no permite reproducir este vídeo.
+
         </video>
 
     </section>
 
+    <!-- FOTOGRAFÍAS INFERIORES -->
+
     <section class="gallery">
 
         <div class="gallery-item">
-            <img src="MURAL_1.jpg" alt="Asís Percales">
+            <img src="./MURAL_1.jpg" alt="Asís Percales">
         </div>
 
         <div class="gallery-item">
-            <img src="MURAL_2.jpg" alt="Visitantes del mural">
+            <img src="./MURAL_2.jpg" alt="Visitantes del mural">
         </div>
 
         <div class="gallery-item">
-            <img src="MURAL_3.jpg" alt="Proceso de creación del mural">
+            <img src="./MURAL_3.jpg" alt="Proceso de creación del mural">
         </div>
 
     </section>
