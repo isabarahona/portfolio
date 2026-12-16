@@ -189,36 +189,131 @@ header {
 
 }
 
-/* ADAPTACIÓN A MÓVILES */
+/* ================================= */
+/* VERSIÓN MÓVIL                     */
+/* ================================= */
 
 @media (max-width: 600px) {
 
+    /* MÁRGENES COMUNES */
+
     .page {
-        padding: 22px 5% 20px;
+        min-height: 100svh;
+        padding: 16px 5% 20px;
     }
+
+    /* GALERÍA CENTRADA */
 
     .gallery-area {
-        margin-top: 42px;
+        margin-top: 0;
+        flex: 1;
+        justify-content: center;
+        padding: 25px 0;
     }
 
+    /* DESPLAZAMIENTO HORIZONTAL */
+
+    .projects-track {
+        gap: 12px;
+        margin-right: -5vw;
+        padding-right: 5vw;
+        padding-bottom: 8px;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+    }
+
+    /* TAMAÑO DE LAS PORTADAS */
+
     .project {
-        flex-basis: 72vw;
+        flex: 0 0 76vw;
+        scroll-snap-align: start;
+    }
+
+    .project-image {
+        aspect-ratio: 1 / 1;
+    }
+
+    /* NOMBRES DE PROYECTOS */
+
+    .project-name {
+        font-size: 10px;
+        margin-top: 14px;
+        line-height: 1.4;
+    }
+
+    /* FLECHAS */
+
+    .gallery-controls {
+        margin-top: 22px;
+        padding: 0;
+        gap: 10px;
+    }
+
+    .arrow {
+        width: 44px;
+        height: 44px;
+        font-size: 19px;
+    }
+
+    /* TÍTULO INFERIOR */
+
+    .section-title {
+        min-height: 76px;
+        padding-top: 12px;
+        flex-shrink: 0;
+    }
+
+    .section-number {
+        font-size: 42px;
+    }
+
+    .section-name {
+        font-size: clamp(32px, 11vw, 66px);
+        white-space: nowrap;
+    }
+
+}
+
+/* MÓVILES PEQUEÑOS */
+
+@media (max-width: 380px) {
+
+    .project {
+        flex-basis: 74vw;
     }
 
     .project-name {
         font-size: 9px;
     }
 
-    .section-title {
-        min-height: 90px;
-    }
-
     .section-number {
-        font-size: 48px;
+        font-size: 38px;
     }
 
     .section-name {
-        font-size: clamp(42px, 12vw, 68px);
+        font-size: 10.8vw;
+    }
+
+}
+
+/* MÓVILES DE POCA ALTURA */
+
+@media (max-width: 600px) and (max-height: 700px) {
+
+    .gallery-area {
+        padding: 15px 0;
+    }
+
+    .project {
+        flex-basis: min(76vw, 42svh);
+    }
+
+    .gallery-controls {
+        margin-top: 12px;
+    }
+
+    .section-title {
+        min-height: 65px;
     }
 
 }
@@ -264,7 +359,7 @@ header {
 
         <div class="projects-track" id="projectsTrack">
 
-            <!-- PROYECTO 01 — SEEKING THE SPANISH SUNSHINE -->
+            <!-- PROYECTO 01 -->
 
             <article class="project">
 
@@ -284,7 +379,7 @@ header {
 
             </article>
 
-            <!-- PROYECTO 02 — MAHOU HUNTERS -->
+            <!-- PROYECTO 02 -->
 
             <article class="project">
 
@@ -304,7 +399,7 @@ header {
 
             </article>
 
-            <!-- PROYECTO 03 — TOOLKIT -->
+            <!-- PROYECTO 03 -->
 
             <article class="project">
 
@@ -324,7 +419,7 @@ header {
 
             </article>
 
-            <!-- PROYECTO 04 — THE REAL MADRID BEER -->
+            <!-- PROYECTO 04 -->
 
             <article class="project">
 
@@ -384,10 +479,25 @@ header {
 
 const track = document.getElementById('projectsTrack');
 
+function getScrollDistance() {
+
+    if (window.innerWidth <= 600) {
+
+        const project = track.querySelector('.project');
+        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+        return project.getBoundingClientRect().width + gap;
+
+    }
+
+    return track.clientWidth * 0.75;
+
+}
+
 document.getElementById('previousProject').addEventListener('click', () => {
 
     track.scrollBy({
-        left: -track.clientWidth * 0.75,
+        left: -getScrollDistance(),
         behavior: 'smooth'
     });
 
@@ -396,7 +506,7 @@ document.getElementById('previousProject').addEventListener('click', () => {
 document.getElementById('nextProject').addEventListener('click', () => {
 
     track.scrollBy({
-        left: track.clientWidth * 0.75,
+        left: getScrollDistance(),
         behavior: 'smooth'
     });
 
