@@ -43,7 +43,7 @@ body {
   flex-direction: column;
 }
 
-/* CABECERA */
+/* CABECERA — IGUAL QUE EL RESTO DE PÁGINAS */
 
 header {
   width: 100%;
@@ -108,12 +108,16 @@ nav a:hover {
   text-align: center;
 }
 
+/* ENLACES A LOS PROYECTOS */
+
 .project-link {
   display: block;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
 }
+
+/* IMÁGENES DE PORTADA */
 
 .project-image {
   width: 100%;
@@ -179,16 +183,12 @@ nav a:hover {
   min-height: 112px;
 }
 
-/* NÚMERO — RALEWAY LIGHT */
-
 .section-number {
   font-size: clamp(48px, 8vw, 76px);
   line-height: .85;
   font-weight: 300;
   letter-spacing: -.06em;
 }
-
-/* PROYECTOS — RALEWAY LIGHT */
 
 .section-name {
   font-size: clamp(48px, 9.5vw, 100px);
@@ -316,7 +316,7 @@ nav a:hover {
 
     <div class="projects-track" id="projectsTrack">
 
-      <!-- PROYECTO 1 -->
+      <!-- PROYECTO 01 — SEEKING THE SPANISH SUNSHINE -->
 
       <article class="project">
 
@@ -336,57 +336,69 @@ nav a:hover {
 
       </article>
 
-      <!-- PROYECTO 2 -->
+      <!-- PROYECTO 02 — MAHOU HUNTERS -->
 
       <article class="project">
 
-        <img
-          class="project-image"
-          src="./COPA_ESPUMA_2.png"
-          alt="Toolkit"
-        >
+        <a href="./proyecto02.html" class="project-link">
 
-        <h2 class="project-name">
-          TOOLKIT
-        </h2>
+          <img
+            class="project-image"
+            src="./MAHOU_5285.png"
+            alt="Mahou Hunters"
+          >
+
+          <h2 class="project-name">
+            MAHOU HUNTERS
+          </h2>
+
+        </a>
 
       </article>
 
-      <!-- PROYECTO 3 -->
+      <!-- PROYECTO 03 — TOOLKIT -->
 
       <article class="project">
 
-        <img
-          class="project-image"
-          src="./MAHOU_5285.png"
-          alt="Mahou Hunters"
-        >
+        <a href="./proyecto03.html" class="project-link">
 
-        <h2 class="project-name">
-          MAHOU HUNTERS
-        </h2>
+          <img
+            class="project-image"
+            src="./COPA_ESPUMA_2.png"
+            alt="Toolkit"
+          >
+
+          <h2 class="project-name">
+            TOOLKIT
+          </h2>
+
+        </a>
 
       </article>
 
-      <!-- PROYECTO 4 -->
+      <!-- PROYECTO 04 — THE REAL MADRID BEER -->
 
       <article class="project">
 
-        <img
-          class="project-image"
-          src="./PORTADA_BEER.png"
-          alt="The Real Madrid Beer"
-        >
+        <a href="./proyecto04.html" class="project-link">
 
-        <h2 class="project-name">
-          THE REAL MADRID BEER
-        </h2>
+          <img
+            class="project-image"
+            src="./PORTADA_BEER.png"
+            alt="The Real Madrid Beer"
+          >
+
+          <h2 class="project-name">
+            THE REAL MADRID BEER
+          </h2>
+
+        </a>
 
       </article>
 
     </div>
 
-    <!-- FLECHAS -->
+    <!-- FLECHAS DE DESPLAZAMIENTO -->
 
     <div class="gallery-controls" aria-label="Controles de la galería">
 
