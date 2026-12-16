@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="./cabecera.css">
+
 <style>
 
 /* CONFIGURACIÓN GENERAL */
@@ -19,6 +21,7 @@
     --verde: #739C86;
     --blanco: #f5f5f5;
     --negro: #050505;
+    --gap: 8px;
     color-scheme: dark;
 }
 
@@ -37,47 +40,20 @@ body {
     overflow-x: hidden;
 }
 
+/* MÁRGENES UNIFICADOS */
+
 .page {
     min-height: 100vh;
     padding: 28px 2.5% 40px;
 }
 
-/* CABECERA — IGUAL QUE EL RESTO DE PÁGINAS */
+/* CABECERA COMÚN */
 
 header {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    font-size: 11px;
-    font-weight: 400;
-    flex-shrink: 0;
+    font-weight: 300;
 }
 
-header > a {
-    color: inherit;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-nav a {
-    color: inherit;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-nav a:hover {
-    opacity: .55;
-}
-
-/* NÚMERO Y TÍTULO DEL PROYECTO */
+/* TÍTULO DEL PROYECTO */
 
 .project-title {
     display: flex;
@@ -105,7 +81,7 @@ h1 {
     text-align: right;
 }
 
-/* IMAGEN PRINCIPAL */
+/* IMAGEN DE CABECERA */
 
 .hero {
     width: 98%;
@@ -132,14 +108,10 @@ h1 {
     letter-spacing: -.025em;
 }
 
-/* DESTACADOS EN VERDE */
-
 .description strong {
     color: var(--verde);
     font-weight: 800;
 }
-
-/* TEXTO BLANCO SOBRE RECUADRO VERDE */
 
 .highlight {
     display: inline;
@@ -149,160 +121,60 @@ h1 {
     padding: 1px 4px;
 }
 
-/* TEXTO SUBRAYADO */
-
 .description u {
     text-decoration-color: var(--verde);
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
 }
 
-/* FRASE FINAL CENTRADA */
-
 .closing {
     text-align: center;
     margin-top: 2%;
 }
 
-/* GALERÍA EDITORIAL ASIMÉTRICA */
+/* GALERÍA EDITORIAL */
 
 .gallery {
-    position: relative;
     width: 100%;
-    aspect-ratio: 600 / 810;
-    margin-top: 4%;
+    margin: 4% auto 2%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
 }
 
-/* CONFIGURACIÓN DE LAS IMÁGENES */
+/* FILAS DE IMÁGENES */
+
+.gallery-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    width: 100%;
+}
+
+/* PROPORCIONES ORIGINALES */
 
 .gallery-item {
-    position: absolute;
+    flex: var(--ratio) 1 0px;
+    min-width: 0;
     overflow: hidden;
-    background: #101010;
 }
 
 .gallery-item img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-/* IMAGEN 1 — ABRIDOR */
-
-.item-1 {
-    left: 0;
-    top: 0;
-    width: 33.3333%;
-    height: 17.284%;
-}
-
-/* IMAGEN 2 — BARRIL */
-
-.item-2 {
-    left: 0;
-    top: 18.0247%;
-    width: 33.3333%;
-    height: 33.3333%;
-}
-
-/* IMAGEN 3 — COPA */
-
-.item-3 {
-    left: 34.3333%;
-    top: 0;
-    width: 23.3333%;
-    height: 24.6914%;
-}
-
-/* IMAGEN 4 — CAJA */
-
-.item-4 {
-    left: 58.6667%;
-    top: 0;
-    width: 41.3333%;
-    height: 24.6914%;
-}
-
-/* IMAGEN 5 — COJÍN */
-
-.item-5 {
-    left: 34.3333%;
-    top: 25.4321%;
-    width: 41.3333%;
-    height: 20.9877%;
-}
-
-/* IMAGEN 6 — CUBITERA */
-
-.item-6 {
-    left: 76.6667%;
-    top: 25.4321%;
-    width: 23.3333%;
-    height: 25.9259%;
-}
-
-/* IMAGEN 7 — POSAVASOS */
-
-.item-7 {
-    left: 34.3333%;
-    top: 47.1605%;
-    width: 41.3333%;
-    height: 18.5185%;
-}
-
-/* IMAGEN 8 — DELANTAL */
-
-.item-8 {
-    left: 0;
-    top: 52.0988%;
-    width: 33.3333%;
-    height: 30.8642%;
-}
-
-/* IMAGEN 9 — CUBITERA SURF */
-
-.item-9 {
-    left: 76.6667%;
-    top: 52.0988%;
-    width: 23.3333%;
-    height: 30.8642%;
-}
-
-/* IMAGEN 10 — LUMINOSO */
-
-.item-10 {
-    left: 34.3333%;
-    top: 66.4198%;
-    width: 41.3333%;
-    height: 16.5432%;
-}
-
-/* IMAGEN 11 — CUBRETUMBONAS */
-
-.item-11 {
-    left: 0;
-    top: 83.7037%;
-    width: 100%;
-    height: 16.2963%;
+    height: auto;
 }
 
 /* ADAPTACIÓN A MÓVILES */
 
 @media (max-width: 600px) {
 
+    :root {
+        --gap: 5px;
+    }
+
     .page {
         padding: 22px 5% 20px;
-    }
-
-    header {
-        font-size: 9px;
-        gap: 10px;
-    }
-
-    nav {
-        gap: 12px;
     }
 
     .project-title {
@@ -322,7 +194,6 @@ h1 {
 
     .hero {
         width: 100%;
-        aspect-ratio: 3.6 / 1;
     }
 
     .description {
@@ -336,47 +207,7 @@ h1 {
     }
 
     .gallery {
-        position: static;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-        aspect-ratio: auto;
         margin-top: 28px;
-    }
-
-    .gallery-item {
-        position: static;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-    }
-
-    .item-2,
-    .item-3,
-    .item-8,
-    .item-9 {
-        aspect-ratio: 3 / 4;
-    }
-
-    .item-4,
-    .item-10,
-    .item-11 {
-        grid-column: span 2;
-        aspect-ratio: 16 / 9;
-    }
-
-}
-
-/* PANTALLAS MUY ESTRECHAS */
-
-@media (max-width: 360px) {
-
-    header {
-        font-size: 8px;
-    }
-
-    nav {
-        gap: 8px;
     }
 
 }
@@ -388,23 +219,21 @@ h1 {
 
 <main class="page">
 
-    <!-- MENÚ SUPERIOR -->
+    <!-- CABECERA UNIFICADA -->
 
     <header>
 
-        <a href="./index.html">
-            ISA BARAHONA
-        </a>
+        <a href="./index.html">ISA BARAHONA</a>
 
         <nav>
-            <a href="#" aria-label="Instagram">INSTAGRAM</a>
+            <a href="./index.html">INICIO</a>
             <a href="./proyectos.html">PROYECTOS</a>
-            <a href="mailto:TUEMAIL">CONTACT</a>
+            <a href="./sobremi.html">SOBRE MÍ</a>
         </nav>
 
     </header>
 
-    <!-- TÍTULO DEL PROYECTO -->
+    <!-- TÍTULO -->
 
     <section class="project-title">
 
@@ -420,7 +249,7 @@ h1 {
 
         <img
             src="./LOGO_2.png"
-            alt="San Miguel — Toolkit"
+            alt="Toolkit San Miguel"
         >
 
     </section>
@@ -439,118 +268,182 @@ h1 {
 
     </section>
 
-    <!-- GALERÍA DE IMÁGENES -->
+    <!-- GALERÍA DE PRODUCTOS -->
 
     <section class="gallery" aria-label="Toolkit de San Miguel">
 
-        <!-- ABRIDOR -->
+        <!-- FILA 1: METAL, VERDE Y CERVEZA -->
 
-        <div class="gallery-item item-1">
-            <img
-                src="./ABRIDOR_3.png"
-                alt="Abridor San Miguel"
-                loading="lazy"
-            >
+        <div class="gallery-row">
+
+            <div class="gallery-item" style="--ratio: 0.805176">
+
+                <img
+                    src="./ABRIDOR_3.png"
+                    alt="Abridor San Miguel"
+                    width="1649"
+                    height="2048"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="gallery-item" style="--ratio: 1.241965">
+
+                <img
+                    src="./BARRIL_1.1.png"
+                    alt="Barril San Miguel"
+                    width="2048"
+                    height="1649"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="gallery-item" style="--ratio: 0.558020">
+
+                <img
+                    src="./GRIFO.png"
+                    alt="Grifo San Miguel Especial"
+                    width="654"
+                    height="1172"
+                    loading="lazy"
+                >
+
+            </div>
+
         </div>
 
-        <!-- BARRIL -->
+        <!-- FILA 2: MATERIALES Y TEXTURAS -->
 
-        <div class="gallery-item item-2">
-            <img
-                src="./BARRIL_1.1.png"
-                alt="Barril San Miguel"
-                loading="lazy"
-            >
+        <div class="gallery-row">
+
+            <div class="gallery-item" style="--ratio: 0.670410">
+
+                <img
+                    src="./CAJA_2.2.png"
+                    alt="Caja San Miguel"
+                    width="1373"
+                    height="2048"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="gallery-item" style="--ratio: 0.670410">
+
+                <img
+                    src="./COJIN_1.2.png"
+                    alt="Cojín San Miguel"
+                    width="1373"
+                    height="2048"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="gallery-item" style="--ratio: 0.746582">
+
+                <img
+                    src="./POSAVASOS_2.png"
+                    alt="Posavasos San Miguel"
+                    width="1529"
+                    height="2048"
+                    loading="lazy"
+                >
+
+            </div>
+
         </div>
 
-        <!-- COPA -->
+        <!-- FILA 3: EXPERIENCIA DE MARCA -->
 
-        <div class="gallery-item item-3">
-            <img
-                src="./COPA_ESPUMA_1.png"
-                alt="Copa San Miguel"
-                loading="lazy"
-            >
+        <div class="gallery-row">
+
+            <div class="gallery-item" style="--ratio: 1.491624">
+
+                <img
+                    src="./COPA_ESPUMA_1.png"
+                    alt="Copa de cerveza San Miguel"
+                    width="2048"
+                    height="1373"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="gallery-item" style="--ratio: 1.491624">
+
+                <img
+                    src="./DELANTAL_2.png"
+                    alt="Delantal San Miguel"
+                    width="2048"
+                    height="1373"
+                    loading="lazy"
+                >
+
+            </div>
+
         </div>
 
-        <!-- CAJA -->
+        <!-- FILA 4: VISIBILIDAD Y HOSTELERÍA -->
 
-        <div class="gallery-item item-4">
-            <img
-                src="./CAJA_2.2.png"
-                alt="Caja San Miguel"
-                loading="lazy"
-            >
+        <div class="gallery-row">
+
+            <div class="gallery-item" style="--ratio: 0.670410">
+
+                <img
+                    src="./LUMINOSO.png"
+                    alt="Luminoso San Miguel"
+                    width="1373"
+                    height="2048"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="gallery-item" style="--ratio: 1.791776">
+
+                <img
+                    src="./CUBITERA_4.png"
+                    alt="Cubitera metálica San Miguel"
+                    width="2048"
+                    height="1143"
+                    loading="lazy"
+                >
+
+            </div>
+
         </div>
 
-        <!-- COJÍN -->
+        <!-- FILA 5: VERANO E INVIERNO -->
 
-        <div class="gallery-item item-5">
-            <img
-                src="./COJIN_1.2.png"
-                alt="Cojín San Miguel"
-                loading="lazy"
-            >
-        </div>
+        <div class="gallery-row">
 
-        <!-- CUBITERA -->
+            <div class="gallery-item" style="--ratio: 1.791776">
 
-        <div class="gallery-item item-6">
-            <img
-                src="./CUBITERA_4.png"
-                alt="Cubitera San Miguel"
-                loading="lazy"
-            >
-        </div>
+                <img
+                    src="./CUBITERA_SURF.png"
+                    alt="Cubitera de terraza San Miguel"
+                    width="2048"
+                    height="1143"
+                    loading="lazy"
+                >
 
-        <!-- POSAVASOS -->
+            </div>
 
-        <div class="gallery-item item-7">
-            <img
-                src="./POSAVASOS_2.png"
-                alt="Posavasos San Miguel"
-                loading="lazy"
-            >
-        </div>
+            <div class="gallery-item" style="--ratio: 1.791776">
 
-        <!-- DELANTAL -->
+                <img
+                    src="./CUBRETUMBONAS_2.png"
+                    alt="Cubretumbonas San Miguel"
+                    width="2048"
+                    height="1143"
+                    loading="lazy"
+                >
 
-        <div class="gallery-item item-8">
-            <img
-                src="./DELANTAL_2.png"
-                alt="Delantal San Miguel"
-                loading="lazy"
-            >
-        </div>
+            </div>
 
-        <!-- CUBITERA SURF -->
-
-        <div class="gallery-item item-9">
-            <img
-                src="./CUBITERA_SURF.png"
-                alt="Cubitera Surf San Miguel"
-                loading="lazy"
-            >
-        </div>
-
-        <!-- LUMINOSO -->
-
-        <div class="gallery-item item-10">
-            <img
-                src="./LUMINOSO.png"
-                alt="Luminoso San Miguel"
-                loading="lazy"
-            >
-        </div>
-
-        <!-- CUBRETUMBONAS -->
-
-        <div class="gallery-item item-11">
-            <img
-                src="./CUBRETUMBONAS_2.png"
-                alt="Cubretumbonas San Miguel"
-                loading="lazy"
-            >
         </div>
 
     </section>
