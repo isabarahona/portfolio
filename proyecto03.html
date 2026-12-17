@@ -142,8 +142,6 @@ h1 {
     gap: var(--gap);
 }
 
-/* FILAS DE IMÁGENES */
-
 .gallery-row {
     display: flex;
     align-items: flex-start;
@@ -151,18 +149,64 @@ h1 {
     width: 100%;
 }
 
-/* PROPORCIONES ORIGINALES */
+/* TARJETAS CON EFECTO DE GIRO */
 
 .gallery-item {
     flex: var(--ratio) 1 0px;
     min-width: 0;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform .75s cubic-bezier(.4, 0, .2, 1);
+}
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-front {
+    transform: rotateY(0deg);
+}
+
+.flip-back {
+    transform: rotateY(180deg);
 }
 
 .gallery-item img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* GIRO EN ORDENADOR */
+
+@media (min-width: 601px) and (hover: hover) {
+
+    .gallery-item:hover .flip-inner {
+        transform: rotateY(180deg);
+    }
+
+}
+
+/* GIRO AUTOMÁTICO EN MÓVIL */
+
+.gallery-item.is-flipped .flip-inner {
+    transform: rotateY(180deg);
 }
 
 /* ================================= */
@@ -215,20 +259,28 @@ h1 {
         object-position: center;
     }
 
-    /* TEXTO DESCRIPTIVO */
+    /* TEXTO DESCRIPTIVO CENTRADO */
 
     .description {
         margin: 26px 0 0;
         font-size: 16px;
         line-height: 1.4;
         letter-spacing: -.02em;
+        text-align: center;
     }
 
     .description p {
+        text-align: center;
         text-wrap: pretty;
     }
 
     .highlight {
+        white-space: nowrap;
+    }
+
+    /* EVITAR VIUDAS */
+
+    .no-break {
         white-space: nowrap;
     }
 
@@ -251,11 +303,14 @@ h1 {
 
     .gallery-item {
         min-width: 0;
+        width: 100%;
+        cursor: default;
     }
 
-    .gallery-item img {
+    .flip-inner {
         width: 100%;
-        height: auto;
+        aspect-ratio: var(--ratio);
+        transition: transform .85s cubic-bezier(.4, 0, .2, 1);
     }
 
     /* FILA 1: ABRIDOR Y GRIFO JUNTOS */
@@ -347,6 +402,16 @@ h1 {
 
 }
 
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flip-inner {
+        transition: none;
+    }
+
+}
+
 </style>
 </head>
 
@@ -394,11 +459,11 @@ h1 {
     <section class="description">
 
         <p>
-            Creamos un <strong>toolkit de elementos de hostelería</strong> para San Miguel, diseñados con <span class="highlight">ayuda de IA</span> para transformar cada punto de venta en un espacio donde la marca destaque. Desde pequeños detalles hasta elementos de mayor presencia, cada pieza está pensada para aportar una <u>imagen cuidada, coherente y premium.</u>
+            Creamos un <strong>toolkit de elementos de hostelería</strong> para San Miguel, diseñados con <span class="highlight">ayuda de IA</span> para transformar cada punto de venta en un espacio donde la marca destaque. Desde pequeños detalles hasta elementos de mayor presencia, cada pieza está pensada para aportar una <u>imagen cuidada, <span class="no-break">coherente y premium.</span></u>
         </p>
 
         <p class="closing">
-            Haciendo que <strong>San Miguel gane protagonismo allí donde se disfruta.</strong>
+            Haciendo que <strong>San Miguel gane protagonismo allí <span class="no-break">donde se disfruta.</span></strong>
         </p>
 
     </section>
@@ -407,175 +472,391 @@ h1 {
 
     <section class="gallery" aria-label="Toolkit de San Miguel">
 
-        <!-- FILA 1: METAL, VERDE Y CERVEZA -->
+        <!-- FILA 1 -->
 
         <div class="gallery-row">
+
+            <!-- ABRIDOR -->
 
             <div class="gallery-item" style="--ratio: 0.805176">
 
-                <img
-                    src="./ABRIDOR_3.png"
-                    alt="Abridor San Miguel"
-                    width="1649"
-                    height="2048"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./ABRIDOR_3.png"
+                            alt="Abridor San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./ABRIDOR_2.png"
+                            alt="Detalle del abridor San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
+
+            <!-- BARRIL -->
 
             <div class="gallery-item" style="--ratio: 1.241965">
 
-                <img
-                    src="./BARRIL_1.1.png"
-                    alt="Barril San Miguel"
-                    width="2048"
-                    height="1649"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./BARRIL_1.1.png"
+                            alt="Barril San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./BARRIL_1.png"
+                            alt="Barril San Miguel en terraza"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
+
+            <!-- GRIFO -->
 
             <div class="gallery-item" style="--ratio: 0.558020">
 
-                <img
-                    src="./GRIFO.png"
-                    alt="Grifo San Miguel Especial"
-                    width="654"
-                    height="1172"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./GRIFO.png"
+                            alt="Grifo San Miguel Especial"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./GRIFO_PREMIUM"
+                            alt="Grifo premium San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-        <!-- FILA 2: MATERIALES Y TEXTURAS -->
+        <!-- FILA 2 -->
 
         <div class="gallery-row">
 
-            <div class="gallery-item" style="--ratio: 0.670410">
-
-                <img
-                    src="./CAJA_2.2.png"
-                    alt="Caja San Miguel"
-                    width="1373"
-                    height="2048"
-                    loading="lazy"
-                >
-
-            </div>
+            <!-- CAJA -->
 
             <div class="gallery-item" style="--ratio: 0.670410">
 
-                <img
-                    src="./COJIN_1.2.png"
-                    alt="Cojín San Miguel"
-                    width="1373"
-                    height="2048"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./CAJA_2.2.png"
+                            alt="Caja San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./CAJA_2.png"
+                            alt="Caja San Miguel en terraza"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
+
+            <!-- COJÍN -->
+
+            <div class="gallery-item" style="--ratio: 0.670410">
+
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./COJIN_1.2.png"
+                            alt="Cojín San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./COJIN_1.png"
+                            alt="Cojines San Miguel en terraza"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- POSAVASOS -->
 
             <div class="gallery-item" style="--ratio: 0.746582">
 
-                <img
-                    src="./POSAVASOS_2.png"
-                    alt="Posavasos San Miguel"
-                    width="1529"
-                    height="2048"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./POSAVASOS_2.png"
+                            alt="Posavasos San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./POSAVASOS_1.png"
+                            alt="Detalle del posavasos San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-        <!-- FILA 3: EXPERIENCIA DE MARCA -->
+        <!-- FILA 3 -->
 
         <div class="gallery-row">
 
+            <!-- COPA -->
+
             <div class="gallery-item" style="--ratio: 1.491624">
 
-                <img
-                    src="./COPA_ESPUMA_1.png"
-                    alt="Copa de cerveza San Miguel"
-                    width="2048"
-                    height="1373"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./COPA_ESPUMA_1.png"
+                            alt="Copa de cerveza San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./COPA_ESPUMA_3.png"
+                            alt="Copa San Miguel en terraza"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
 
+            <!-- DELANTAL -->
+
             <div class="gallery-item" style="--ratio: 1.491624">
 
-                <img
-                    src="./DELANTAL_2.png"
-                    alt="Delantal San Miguel"
-                    width="2048"
-                    height="1373"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./DELANTAL_2.png"
+                            alt="Delantal San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./DELANTAL.png"
+                            alt="Delantal verde San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-        <!-- FILA 4: VISIBILIDAD Y HOSTELERÍA -->
+        <!-- FILA 4 -->
 
         <div class="gallery-row">
+
+            <!-- LUMINOSO -->
 
             <div class="gallery-item" style="--ratio: 0.670410">
 
-                <img
-                    src="./LUMINOSO.png"
-                    alt="Luminoso San Miguel"
-                    width="1373"
-                    height="2048"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./LUMINOSO.png"
+                            alt="Luminoso San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./LUMINOSO%20CLOSE%20UP.png"
+                            alt="Detalle del luminoso San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
 
+            <!-- CUBITERA -->
+
             <div class="gallery-item" style="--ratio: 1.791776">
 
-                <img
-                    src="./CUBITERA_4.png"
-                    alt="Cubitera metálica San Miguel"
-                    width="2048"
-                    height="1143"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./CUBITERA_4.png"
+                            alt="Cubitera San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./CUBITERA.png"
+                            alt="Detalle de la cubitera San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-        <!-- FILA 5: VERANO E INVIERNO -->
+        <!-- FILA 5 -->
 
         <div class="gallery-row">
 
+            <!-- CUBITERA SURF -->
+
             <div class="gallery-item" style="--ratio: 1.791776">
 
-                <img
-                    src="./CUBITERA_SURF.png"
-                    alt="Cubitera de terraza San Miguel"
-                    width="2048"
-                    height="1143"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./CUBITERA_SURF.png"
+                            alt="Cubitera de terraza San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./CUBITERA_SURF_2.png"
+                            alt="Cubitera San Miguel en la playa"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
 
+            <!-- CUBRETUMBONAS -->
+
             <div class="gallery-item" style="--ratio: 1.791776">
 
-                <img
-                    src="./CUBRETUMBONAS_2.png"
-                    alt="Cubretumbonas San Miguel"
-                    width="2048"
-                    height="1143"
-                    loading="lazy"
-                >
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./CUBRETUMBONAS_2.png"
+                            alt="Cubretumbonas San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./CUBRETUMBONAS_2.2.png"
+                            alt="Detalle del cubretumbonas San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -584,6 +865,112 @@ h1 {
     </section>
 
 </main>
+
+<script>
+
+/* GIRO AUTOMÁTICO DURANTE EL SCROLL EN MÓVIL */
+
+const tarjetas = document.querySelectorAll('.gallery-item');
+
+const pantallaMovil = window.matchMedia('(max-width: 600px)');
+
+const movimientoReducido = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+);
+
+let pendiente = false;
+
+function actualizarGiros() {
+
+    if (!pantallaMovil.matches) {
+
+        tarjetas.forEach(tarjeta => {
+            tarjeta.classList.remove('is-flipped');
+        });
+
+        pendiente = false;
+        return;
+
+    }
+
+    const alturaPantalla = window.innerHeight;
+
+    const puntoDeGiro = alturaPantalla * 0.48;
+
+    tarjetas.forEach(tarjeta => {
+
+        const posicion = tarjeta.getBoundingClientRect();
+
+        const centroTarjeta =
+            posicion.top + posicion.height / 2;
+
+        const imagenTrasera =
+            tarjeta.querySelector('.flip-back img');
+
+        const imagenDisponible =
+            imagenTrasera.complete &&
+            imagenTrasera.naturalWidth > 0;
+
+        if (
+            centroTarjeta <= puntoDeGiro &&
+            imagenDisponible
+        ) {
+
+            tarjeta.classList.add('is-flipped');
+
+        } else {
+
+            tarjeta.classList.remove('is-flipped');
+
+        }
+
+    });
+
+    pendiente = false;
+
+}
+
+function gestionarScroll() {
+
+    if (!pendiente) {
+
+        pendiente = true;
+
+        window.requestAnimationFrame(actualizarGiros);
+
+    }
+
+}
+
+window.addEventListener(
+    'scroll',
+    gestionarScroll,
+    { passive: true }
+);
+
+window.addEventListener(
+    'resize',
+    gestionarScroll
+);
+
+window.addEventListener(
+    'load',
+    actualizarGiros
+);
+
+/* ACTUALIZAR CUANDO CARGUEN LAS IMÁGENES */
+
+document.querySelectorAll('.flip-back img').forEach(imagen => {
+
+    imagen.addEventListener('load', gestionarScroll);
+
+});
+
+/* COMPROBACIÓN INICIAL */
+
+actualizarGiros();
+
+</script>
 
 </body>
 </html>
