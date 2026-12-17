@@ -197,37 +197,43 @@ h1 {
     height: auto;
     bottom: 0;
     left: 0;
-    animation: paseo 75s linear infinite;
+    animation: paseo-ordenador 75s linear infinite;
+    will-change: transform;
     user-select: none;
 }
 
-/* RECORRIDO DE ORDENADOR: TRES PARADAS */
+/* TRES PARADAS EN ORDENADOR */
 
-@keyframes paseo {
+@keyframes paseo-ordenador {
+
+    /* ENTRADA */
 
     0% {
-        left: 0;
-        transform: translateX(-100%);
+        transform: translate3d(-100%, 0, 0);
     }
 
-    11%, 21.333% {
-        left: 15%;
-        transform: translateX(-50%);
+    /* PRIMERA PARADA */
+
+    11%, 21.333333% {
+        transform: translate3d(calc(15vw - 50%), 0, 0);
     }
 
-    44.333%, 54.666% {
-        left: 50%;
-        transform: translateX(-50%);
+    /* SEGUNDA PARADA */
+
+    44.333333%, 54.666667% {
+        transform: translate3d(calc(50vw - 50%), 0, 0);
     }
 
-    77.666%, 88% {
-        left: 85%;
-        transform: translateX(-50%);
+    /* TERCERA PARADA */
+
+    77.666667%, 88% {
+        transform: translate3d(calc(85vw - 50%), 0, 0);
     }
+
+    /* SALIDA */
 
     100% {
-        left: 100%;
-        transform: translateX(0);
+        transform: translate3d(100vw, 0, 0);
     }
 
 }
@@ -294,10 +300,12 @@ footer div:nth-child(2) {
         margin-top: 3px;
     }
 
+    /* VACA EN MÓVIL: DOS PARADAS */
+
     .vaca {
         width: 75px;
         left: 0;
-        animation: paseo-movil 25s linear infinite;
+        animation: paseo-movil 50s linear infinite;
         will-change: transform;
     }
 
@@ -326,20 +334,32 @@ footer div:nth-child(2) {
 
 }
 
-/* RECORRIDO MÓVIL: UNA PARADA CENTRAL */
+/* DOS PARADAS EN MÓVIL */
 
 @keyframes paseo-movil {
 
+    /* ENTRADA */
+
     0% {
-        transform: translateX(-100%);
+        transform: translate3d(-100%, 0, 0);
     }
 
-    33%, 64% {
-        transform: translateX(calc(50vw - 37.5px));
+    /* PRIMERA PARADA */
+
+    16.5%, 32% {
+        transform: translate3d(calc(30vw - 50%), 0, 0);
     }
+
+    /* SEGUNDA PARADA */
+
+    66.5%, 82% {
+        transform: translate3d(calc(70vw - 50%), 0, 0);
+    }
+
+    /* SALIDA */
 
     100% {
-        transform: translateX(100vw);
+        transform: translate3d(100vw, 0, 0);
     }
 
 }
@@ -379,6 +399,12 @@ footer div:nth-child(2) {
         height: 50px;
     }
 
+}
+
+/* ESPERAR A QUE CARGUE EL SVG */
+
+.vaca:not(.lista) {
+    animation-play-state: paused;
 }
 
 /* ACCESIBILIDAD */
@@ -484,7 +510,7 @@ footer div:nth-child(2) {
             <span class="linea2">ISA BARAHONA</span>
         </h1>
 
-        <!-- NUEVA VACA ANIMADA -->
+        <!-- VACA ANIMADA -->
 
         <div class="paseo-vaca" aria-hidden="true">
 
@@ -493,6 +519,7 @@ footer div:nth-child(2) {
                 src="./vaca.svg?v=7"
                 alt=""
                 draggable="false"
+                onload="this.classList.add('lista')"
             >
 
         </div>
