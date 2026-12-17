@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -133,13 +132,9 @@ header {
     transform: rotate(-2deg);
 }
 
-/* SOLO LA FOTOGRAFÍA SUPERIOR ES INTERACTIVA */
-
 .foto:not(:last-child) {
     pointer-events: none;
 }
-
-/* FOTOGRAFÍA MIENTRAS SE ARRASTRA */
 
 .foto.arrastrando {
     cursor: grabbing;
@@ -206,8 +201,7 @@ h1 {
     user-select: none;
 }
 
-/* RECORRIDO DE ORDENADOR */
-/* TRES PARADAS */
+/* RECORRIDO DE ORDENADOR: TRES PARADAS */
 
 @keyframes paseo {
 
@@ -216,28 +210,20 @@ h1 {
         transform: translateX(-100%);
     }
 
-    /* PRIMERA PARADA */
-
     11%, 21.333% {
         left: 15%;
         transform: translateX(-50%);
     }
-
-    /* SEGUNDA PARADA */
 
     44.333%, 54.666% {
         left: 50%;
         transform: translateX(-50%);
     }
 
-    /* TERCERA PARADA */
-
     77.666%, 88% {
         left: 85%;
         transform: translateX(-50%);
     }
-
-    /* SALIDA */
 
     100% {
         left: 100%;
@@ -268,27 +254,19 @@ footer div:nth-child(2) {
 
 @media (max-width: 600px) {
 
-    /* MÁRGENES COMUNES */
-
     .portada {
         padding: 16px 5% 20px;
         min-height: 100svh;
     }
-
-    /* CONTENIDO CENTRAL */
 
     .centro {
         gap: 35px;
         padding: 30px 0;
     }
 
-    /* FOTOGRAFÍAS */
-
     .fotos {
         width: clamp(165px, 51vw, 230px);
     }
-
-    /* NOMBRE */
 
     h1 {
         display: flex;
@@ -310,15 +288,11 @@ footer div:nth-child(2) {
         text-align: right;
     }
 
-    /* ESPACIO PARA LA VACA */
-
     .paseo-vaca {
         width: 100vw;
         height: 55px;
         margin-top: 3px;
     }
-
-    /* VACA EN MÓVIL */
 
     .vaca {
         width: 75px;
@@ -326,8 +300,6 @@ footer div:nth-child(2) {
         animation: paseo-movil 25s linear infinite;
         will-change: transform;
     }
-
-    /* TEXTOS INFERIORES */
 
     footer {
         position: relative;
@@ -338,8 +310,6 @@ footer div:nth-child(2) {
         font-size: 8px;
         line-height: 1.25;
     }
-
-    /* ART DIRECTOR CENTRADO */
 
     footer div:nth-child(2) {
         position: absolute;
@@ -356,8 +326,7 @@ footer div:nth-child(2) {
 
 }
 
-/* RECORRIDO EXCLUSIVO DE MÓVIL */
-/* UNA PARADA CENTRAL */
+/* RECORRIDO MÓVIL: UNA PARADA CENTRAL */
 
 @keyframes paseo-movil {
 
@@ -429,7 +398,6 @@ footer div:nth-child(2) {
 }
 
 </style>
-
 </head>
 
 <body>
@@ -443,19 +411,9 @@ footer div:nth-child(2) {
         <a href="./index.html">ISA BARAHONA</a>
 
         <nav>
-
-            <a href="./index.html" aria-current="page">
-                INICIO
-            </a>
-
-            <a href="./proyectos.html">
-                PROYECTOS
-            </a>
-
-            <a href="./sobremi.html">
-                SOBRE MÍ
-            </a>
-
+            <a href="./index.html" aria-current="page">INICIO</a>
+            <a href="./proyectos.html">PROYECTOS</a>
+            <a href="./sobremi.html">SOBRE MÍ</a>
         </nav>
 
     </header>
@@ -464,12 +422,10 @@ footer div:nth-child(2) {
 
     <section class="centro">
 
-        <!-- BARAJA INTERACTIVA DE PROYECTOS -->
+        <!-- BARAJA INTERACTIVA -->
 
         <div class="fotos" id="fotos"
              aria-label="Fotografías de proyectos. Desliza para ver más.">
-
-            <!-- PROYECTO 02 -->
 
             <a class="foto"
                href="./proyecto02.html"
@@ -483,8 +439,6 @@ footer div:nth-child(2) {
 
             </a>
 
-            <!-- PROYECTO 03 -->
-
             <a class="foto"
                href="./proyecto03.html"
                draggable="false">
@@ -497,8 +451,6 @@ footer div:nth-child(2) {
 
             </a>
 
-            <!-- PROYECTO 01 -->
-
             <a class="foto"
                href="./proyecto01.html"
                draggable="false">
@@ -510,8 +462,6 @@ footer div:nth-child(2) {
                 >
 
             </a>
-
-            <!-- PROYECTO 04 -->
 
             <a class="foto"
                href="./proyecto04.html"
@@ -530,20 +480,17 @@ footer div:nth-child(2) {
         <!-- NOMBRE -->
 
         <h1>
-
             <span class="linea1">HOLA, SOY</span>
-
             <span class="linea2">ISA BARAHONA</span>
-
         </h1>
 
-        <!-- VACA ANIMADA -->
+        <!-- NUEVA VACA ANIMADA -->
 
         <div class="paseo-vaca" aria-hidden="true">
 
             <img
                 class="vaca"
-                src="./vaca.svg"
+                src="./vaca.svg?v=7"
                 alt=""
                 draggable="false"
             >
@@ -571,9 +518,7 @@ footer div:nth-child(2) {
 
 <script>
 
-/* ================================= */
-/* ORDEN ALEATORIO DE LAS 4 FOTOS    */
-/* ================================= */
+/* ORDEN ALEATORIO DE LAS CUATRO FOTOGRAFÍAS */
 
 const contenedor = document.getElementById('fotos');
 
@@ -602,23 +547,17 @@ function mezclarFotografias() {
 let anterior = null;
 
 try {
-
     anterior = localStorage.getItem('ordenPortfolio');
-
 } catch (error) {}
 
 let nuevoOrden;
 
 do {
-
     nuevoOrden = mezclarFotografias();
-
 } while (nuevoOrden.join(',') === anterior);
 
 nuevoOrden.forEach(indice => {
-
     contenedor.appendChild(fotografias[indice]);
-
 });
 
 try {
@@ -630,10 +569,7 @@ try {
 
 } catch (error) {}
 
-
-/* ================================= */
-/* BARAJA INTERACTIVA                */
-/* ================================= */
+/* BARAJA INTERACTIVA */
 
 let tarjetaActiva = null;
 
@@ -648,15 +584,11 @@ let animando = false;
 let bloquearClick = false;
 let punteroActivo = null;
 
-
-/* IMPEDIR EL ARRASTRE NATIVO DEL NAVEGADOR */
+/* IMPEDIR ARRASTRE NATIVO */
 
 contenedor.addEventListener('dragstart', evento => {
-
     evento.preventDefault();
-
 });
-
 
 /* COMENZAR A ARRASTRAR */
 
@@ -689,8 +621,7 @@ contenedor.addEventListener('pointerdown', evento => {
 
 });
 
-
-/* MOVER LA FOTOGRAFÍA CON EL DEDO O EL RATÓN */
+/* MOVER CON EL DEDO O EL RATÓN */
 
 window.addEventListener('pointermove', evento => {
 
@@ -710,9 +641,7 @@ window.addEventListener('pointermove', evento => {
             Math.abs(desplazamientoY) >
             Math.abs(desplazamientoX)
         ) {
-
             return;
-
         }
 
         arrastrando = true;
@@ -721,9 +650,7 @@ window.addEventListener('pointermove', evento => {
         tarjetaActiva.classList.add('arrastrando');
 
         try {
-
             tarjetaActiva.setPointerCapture(evento.pointerId);
-
         } catch (error) {}
 
     }
@@ -743,7 +670,6 @@ window.addEventListener('pointermove', evento => {
     `;
 
 });
-
 
 /* PASAR LA FOTOGRAFÍA AL FONDO */
 
@@ -778,8 +704,6 @@ function pasarAlFondo(tarjeta, direccion) {
 
     setTimeout(() => {
 
-        /* COLOCAR DETRÁS DE LAS OTRAS TRES */
-
         tarjeta.style.transition = 'none';
 
         contenedor.insertBefore(
@@ -789,8 +713,6 @@ function pasarAlFondo(tarjeta, direccion) {
 
         tarjeta.style.transform = '';
         tarjeta.style.opacity = '0';
-
-        /* MOSTRAR DE NUEVO EN EL FONDO */
 
         requestAnimationFrame(() => {
 
@@ -818,7 +740,6 @@ function pasarAlFondo(tarjeta, direccion) {
     }, duracion);
 
 }
-
 
 /* SOLTAR LA FOTOGRAFÍA */
 
@@ -864,16 +785,12 @@ function terminarArrastre(evento) {
 
     } else {
 
-        /* VOLVER A SU POSICIÓN SI NO SE DESLIZA SUFICIENTE */
-
         tarjeta.style.transform = '';
 
     }
 
     setTimeout(() => {
-
         bloquearClick = false;
-
     }, 350);
 
 }
@@ -882,8 +799,7 @@ window.addEventListener('pointerup', terminarArrastre);
 
 window.addEventListener('pointercancel', terminarArrastre);
 
-
-/* DIFERENCIAR UN CLICK DE UN ARRASTRE */
+/* DIFERENCIAR CLICK Y ARRASTRE */
 
 contenedor.addEventListener('click', evento => {
 
@@ -897,8 +813,7 @@ contenedor.addEventListener('click', evento => {
 
 }, true);
 
-
-/* CONTROL OPCIONAL CON LAS FLECHAS DEL TECLADO */
+/* CONTROL CON LAS FLECHAS DEL TECLADO */
 
 contenedor.addEventListener('keydown', evento => {
 
