@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Mahou Hunters | Isa Barahona</title>
+
 <link rel="icon" type="image/png" href="./favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@ body {
     padding: 28px 2.5% 40px;
 }
 
-/* CABECERA COMÚN — RALEWAY LIGHT */
+/* CABECERA COMÚN */
 
 header {
     font-weight: 300;
@@ -117,10 +117,14 @@ h1 {
     margin-bottom: 1.5%;
 }
 
-/* SEGUNDA FRASE */
-
 .description p + p {
     margin-top: 1.2%;
+}
+
+/* PREGUNTA SIN SALTO EN ORDENADOR */
+
+.pregunta-movil {
+    display: inline;
 }
 
 /* DESTACADOS EN ROJO */
@@ -264,6 +268,13 @@ h1 {
 
     .description p {
         text-wrap: pretty;
+    }
+
+    /* PREGUNTA EN UNA NUEVA LÍNEA */
+
+    .pregunta-movil {
+        display: block;
+        text-wrap: balance;
     }
 
     .intro {
@@ -423,7 +434,7 @@ h1 {
         </p>
 
         <p>
-            En sus bares, en sus calles y en esos pequeños detalles que hacen la ciudad única. ¿Y si salíamos a comprobarlo?
+            En sus bares, en sus calles y en esos pequeños detalles que hacen la ciudad única. <span class="pregunta-movil">¿Y si salíamos a comprobarlo?</span>
         </p>
 
         <p>
