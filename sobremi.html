@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -185,8 +184,7 @@ header {
     user-select: none;
 }
 
-/* RECORRIDO DE ORDENADOR */
-/* DOS PARADAS */
+/* RECORRIDO DE ORDENADOR: DOS PARADAS */
 
 @keyframes paseo {
 
@@ -195,21 +193,15 @@ header {
         transform: translateX(-100%);
     }
 
-    /* PRIMERA PARADA */
-
     16.5%, 32% {
         left: 30%;
         transform: translateX(-50%);
     }
 
-    /* SEGUNDA PARADA */
-
     66.5%, 82% {
         left: 70%;
         transform: translateX(-50%);
     }
-
-    /* SALIDA */
 
     100% {
         left: 100%;
@@ -252,14 +244,10 @@ header {
 
 @media (max-width: 600px) {
 
-    /* MÁRGENES COMUNES */
-
     .page {
         padding: 16px 5% 20px;
         min-height: 100svh;
     }
-
-    /* CONTENIDO MÁS CERCA DE LA CABECERA */
 
     .about-area {
         flex: 1;
@@ -268,8 +256,6 @@ header {
         padding: 16px 0 18px;
     }
 
-    /* FOTO ENCIMA DEL TEXTO */
-
     .about {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -277,8 +263,6 @@ header {
         width: 100%;
         align-items: start;
     }
-
-    /* FOTOGRAFÍA MÁS GRANDE */
 
     .portrait {
         width: clamp(180px, 65vw, 320px);
@@ -291,14 +275,10 @@ header {
         object-position: center;
     }
 
-    /* TEXTO A TODO EL ANCHO */
-
     .about-text {
         width: 100%;
         max-width: 100%;
     }
-
-    /* NOMBRE */
 
     .about-name {
         font-size: clamp(30px, 9vw, 54px);
@@ -306,8 +286,6 @@ header {
         letter-spacing: -.045em;
         margin-bottom: 18px;
     }
-
-    /* TEXTO DESCRIPTIVO */
 
     .description {
         font-size: 16px;
@@ -323,16 +301,11 @@ header {
         padding: 0 5px;
     }
 
-    /* ESPACIO PARA LA VACA */
-
     .paseo-vaca {
         width: 100%;
         height: 60px;
         margin-top: 8px;
     }
-
-    /* VACA EN MÓVIL */
-    /* DOS PARADAS */
 
     .vaca {
         width: 75px;
@@ -340,8 +313,6 @@ header {
         animation: paseo-movil 50s linear infinite;
         will-change: transform;
     }
-
-    /* TÍTULO INFERIOR */
 
     .section-title {
         min-height: 76px;
@@ -360,30 +331,21 @@ header {
 
 }
 
-/* RECORRIDO EXCLUSIVO DE MÓVIL */
-/* DOS PARADAS */
+/* RECORRIDO MÓVIL: DOS PARADAS */
 
 @keyframes paseo-movil {
-
-    /* ENTRADA POR LA IZQUIERDA */
 
     0% {
         transform: translateX(-100%);
     }
 
-    /* PRIMERA PARADA */
-
     16.5%, 32% {
         transform: translateX(calc(27vw - 50%));
     }
 
-    /* SEGUNDA PARADA */
-
     66.5%, 82% {
         transform: translateX(calc(63vw - 50%));
     }
-
-    /* SALIDA POR LA DERECHA */
 
     100% {
         transform: translateX(90vw);
@@ -534,13 +496,13 @@ header {
 
                 </div>
 
-                <!-- VACA ANIMADA -->
+                <!-- NUEVA VACA ANIMADA -->
 
                 <div class="paseo-vaca" aria-hidden="true">
 
                     <img
                         class="vaca"
-                        src="./vaca.svg"
+                        src="./vaca.svg?v=7"
                         alt=""
                         draggable="false"
                     >
