@@ -69,7 +69,7 @@ header {
     padding: 35px 0;
 }
 
-/* FOTOGRAFÍAS */
+/* BARAJA DE FOTOGRAFÍAS */
 
 .fotos {
     position: relative;
@@ -77,6 +77,9 @@ header {
     aspect-ratio: 4 / 5;
     flex-shrink: 0;
     isolation: isolate;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .foto {
@@ -87,7 +90,14 @@ header {
     height: 100%;
     aspect-ratio: 4 / 5;
     border: 1px solid #dddddd;
-    cursor: pointer;
+    cursor: grab;
+    background: #ffffff;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .35s ease, opacity .25s ease;
 }
 
 .foto img {
@@ -95,21 +105,46 @@ header {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
 }
+
+/* POSICIONES DE LAS CUATRO FOTOGRAFÍAS */
 
 .foto:nth-child(1) {
     z-index: 1;
-    transform: rotate(-8deg) translate(-12px, 4px);
+    transform: translate(-15px, -5px) rotate(-12deg);
 }
 
 .foto:nth-child(2) {
     z-index: 2;
-    transform: rotate(7deg) translate(12px, -4px);
+    transform: translate(-12px, 4px) rotate(-8deg);
 }
 
 .foto:nth-child(3) {
     z-index: 3;
+    transform: translate(12px, -4px) rotate(7deg);
+}
+
+.foto:nth-child(4) {
+    z-index: 4;
     transform: rotate(-2deg);
+}
+
+/* SOLO LA FOTOGRAFÍA SUPERIOR ES INTERACTIVA */
+
+.foto:not(:last-child) {
+    pointer-events: none;
+}
+
+/* FOTOGRAFÍA MIENTRAS SE ARRASTRA */
+
+.foto.arrastrando {
+    cursor: grabbing;
+    transition: none;
+    will-change: transform;
 }
 
 /* TEXTO PRINCIPAL */
@@ -284,7 +319,6 @@ footer div:nth-child(2) {
     }
 
     /* VACA EN MÓVIL */
-    /* ANIMACIÓN MÁS FLUIDA */
 
     .vaca {
         width: 75px;
@@ -327,19 +361,13 @@ footer div:nth-child(2) {
 
 @keyframes paseo-movil {
 
-    /* ENTRADA POR LA IZQUIERDA */
-
     0% {
         transform: translateX(-100%);
     }
 
-    /* PARADA EN EL CENTRO */
-
     33%, 64% {
         transform: translateX(calc(50vw - 37.5px));
     }
-
-    /* SALIDA POR LA DERECHA */
 
     100% {
         transform: translateX(100vw);
@@ -394,6 +422,10 @@ footer div:nth-child(2) {
         transform: translateX(-50%);
     }
 
+    .foto {
+        transition: none;
+    }
+
 }
 
 </style>
@@ -432,33 +464,63 @@ footer div:nth-child(2) {
 
     <section class="centro">
 
-        <!-- FOTOGRAFÍAS DE PROYECTOS -->
+        <!-- BARAJA INTERACTIVA DE PROYECTOS -->
 
-        <div class="fotos" id="fotos">
+        <div class="fotos" id="fotos"
+             aria-label="Fotografías de proyectos. Desliza para ver más.">
 
-            <a class="foto" href="./proyecto02.html">
+            <!-- PROYECTO 02 -->
+
+            <a class="foto"
+               href="./proyecto02.html"
+               draggable="false">
 
                 <img
                     src="./MAHOU_5285.png"
                     alt="Mahou Hunters"
+                    draggable="false"
                 >
 
             </a>
 
-            <a class="foto" href="./proyecto03.html">
+            <!-- PROYECTO 03 -->
+
+            <a class="foto"
+               href="./proyecto03.html"
+               draggable="false">
 
                 <img
                     src="./COPA_ESPUMA_2.png"
                     alt="Toolkit San Miguel"
+                    draggable="false"
                 >
 
             </a>
 
-            <a class="foto" href="./proyecto01.html">
+            <!-- PROYECTO 01 -->
+
+            <a class="foto"
+               href="./proyecto01.html"
+               draggable="false">
 
                 <img
                     src="./02-visual-parte-2-gif.jpg"
                     alt="Seeking the Spanish Sunshine"
+                    draggable="false"
+                >
+
+            </a>
+
+            <!-- PROYECTO 04 -->
+
+            <a class="foto"
+               href="./proyecto04.html"
+               draggable="false">
+
+                <img
+                    src="./PORTADA_BEER.png"
+                    alt="The Real Madrid Beer"
+                    draggable="false"
                 >
 
             </a>
@@ -507,22 +569,35 @@ footer div:nth-child(2) {
 
 </main>
 
-<!-- ORDEN ALEATORIO DE LAS FOTOGRAFÍAS -->
-
 <script>
+
+/* ================================= */
+/* ORDEN ALEATORIO DE LAS 4 FOTOS    */
+/* ================================= */
 
 const contenedor = document.getElementById('fotos');
 
 const fotografias = Array.from(contenedor.children);
 
-const combinaciones = [
-    [0, 1, 2],
-    [0, 2, 1],
-    [1, 0, 2],
-    [1, 2, 0],
-    [2, 0, 1],
-    [2, 1, 0]
-];
+const movimientoReducido = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+);
+
+function mezclarFotografias() {
+
+    const orden = [0, 1, 2, 3];
+
+    for (let i = orden.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [orden[i], orden[j]] = [orden[j], orden[i]];
+
+    }
+
+    return orden;
+
+}
 
 let anterior = null;
 
@@ -530,19 +605,15 @@ try {
 
     anterior = localStorage.getItem('ordenPortfolio');
 
-} catch (error) {
+} catch (error) {}
 
-    anterior = null;
+let nuevoOrden;
 
-}
+do {
 
-const disponibles = combinaciones.filter(
-    orden => orden.join(',') !== anterior
-);
+    nuevoOrden = mezclarFotografias();
 
-const nuevoOrden = disponibles[
-    Math.floor(Math.random() * disponibles.length)
-];
+} while (nuevoOrden.join(',') === anterior);
 
 nuevoOrden.forEach(indice => {
 
@@ -558,6 +629,296 @@ try {
     );
 
 } catch (error) {}
+
+
+/* ================================= */
+/* BARAJA INTERACTIVA                */
+/* ================================= */
+
+let tarjetaActiva = null;
+
+let inicioX = 0;
+let inicioY = 0;
+
+let desplazamientoX = 0;
+let desplazamientoY = 0;
+
+let arrastrando = false;
+let animando = false;
+let bloquearClick = false;
+let punteroActivo = null;
+
+
+/* IMPEDIR EL ARRASTRE NATIVO DEL NAVEGADOR */
+
+contenedor.addEventListener('dragstart', evento => {
+
+    evento.preventDefault();
+
+});
+
+
+/* COMENZAR A ARRASTRAR */
+
+contenedor.addEventListener('pointerdown', evento => {
+
+    if (animando || punteroActivo !== null) return;
+
+    if (evento.button !== 0) return;
+
+    if (!evento.isPrimary) return;
+
+    const tarjeta = evento.target.closest('.foto');
+
+    if (!tarjeta) return;
+
+    if (tarjeta !== contenedor.lastElementChild) return;
+
+    tarjetaActiva = tarjeta;
+
+    punteroActivo = evento.pointerId;
+
+    inicioX = evento.clientX;
+    inicioY = evento.clientY;
+
+    desplazamientoX = 0;
+    desplazamientoY = 0;
+
+    arrastrando = false;
+    bloquearClick = false;
+
+});
+
+
+/* MOVER LA FOTOGRAFÍA CON EL DEDO O EL RATÓN */
+
+window.addEventListener('pointermove', evento => {
+
+    if (!tarjetaActiva || animando) return;
+
+    if (evento.pointerId !== punteroActivo) return;
+
+    desplazamientoX = evento.clientX - inicioX;
+    desplazamientoY = evento.clientY - inicioY;
+
+    if (!arrastrando) {
+
+        if (Math.abs(desplazamientoX) < 8) return;
+
+        if (
+            evento.pointerType === 'touch' &&
+            Math.abs(desplazamientoY) >
+            Math.abs(desplazamientoX)
+        ) {
+
+            return;
+
+        }
+
+        arrastrando = true;
+        bloquearClick = true;
+
+        tarjetaActiva.classList.add('arrastrando');
+
+        try {
+
+            tarjetaActiva.setPointerCapture(evento.pointerId);
+
+        } catch (error) {}
+
+    }
+
+    const rotacion = Math.max(
+        -28,
+        Math.min(28, desplazamientoX * .09)
+    );
+
+    tarjetaActiva.style.transform = `
+        translate3d(
+            ${desplazamientoX}px,
+            ${desplazamientoY * .25}px,
+            0
+        )
+        rotate(${rotacion - 2}deg)
+    `;
+
+});
+
+
+/* PASAR LA FOTOGRAFÍA AL FONDO */
+
+function pasarAlFondo(tarjeta, direccion) {
+
+    animando = true;
+
+    tarjeta.classList.remove('arrastrando');
+
+    const distancia = Math.max(
+        contenedor.offsetWidth * 1.3,
+        220
+    );
+
+    const duracion = movimientoReducido.matches ? 0 : 240;
+
+    tarjeta.style.transition = `
+        transform ${duracion}ms ease-out,
+        opacity ${duracion}ms ease-out
+    `;
+
+    tarjeta.style.transform = `
+        translate3d(
+            ${direccion * distancia}px,
+            8px,
+            0
+        )
+        rotate(${direccion * 24}deg)
+    `;
+
+    tarjeta.style.opacity = '0';
+
+    setTimeout(() => {
+
+        /* COLOCAR DETRÁS DE LAS OTRAS TRES */
+
+        tarjeta.style.transition = 'none';
+
+        contenedor.insertBefore(
+            tarjeta,
+            contenedor.firstElementChild
+        );
+
+        tarjeta.style.transform = '';
+        tarjeta.style.opacity = '0';
+
+        /* MOSTRAR DE NUEVO EN EL FONDO */
+
+        requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+                tarjeta.style.transition = movimientoReducido.matches
+                    ? 'none'
+                    : 'opacity .25s ease';
+
+                tarjeta.style.opacity = '1';
+
+                setTimeout(() => {
+
+                    tarjeta.style.transition = '';
+                    tarjeta.style.opacity = '';
+
+                    animando = false;
+
+                }, movimientoReducido.matches ? 0 : 250);
+
+            });
+
+        });
+
+    }, duracion);
+
+}
+
+
+/* SOLTAR LA FOTOGRAFÍA */
+
+function terminarArrastre(evento) {
+
+    if (!tarjetaActiva) return;
+
+    if (evento.pointerId !== punteroActivo) return;
+
+    const tarjeta = tarjetaActiva;
+
+    const distancia = desplazamientoX;
+
+    const huboArrastre = arrastrando;
+
+    tarjetaActiva = null;
+    punteroActivo = null;
+    arrastrando = false;
+
+    tarjeta.classList.remove('arrastrando');
+
+    if (!huboArrastre) {
+
+        tarjeta.style.transform = '';
+
+        return;
+
+    }
+
+    const distanciaMinima = Math.max(
+        45,
+        contenedor.offsetWidth * .25
+    );
+
+    if (
+        Math.abs(distancia) >= distanciaMinima &&
+        evento.type !== 'pointercancel'
+    ) {
+
+        const direccion = distancia > 0 ? 1 : -1;
+
+        pasarAlFondo(tarjeta, direccion);
+
+    } else {
+
+        /* VOLVER A SU POSICIÓN SI NO SE DESLIZA SUFICIENTE */
+
+        tarjeta.style.transform = '';
+
+    }
+
+    setTimeout(() => {
+
+        bloquearClick = false;
+
+    }, 350);
+
+}
+
+window.addEventListener('pointerup', terminarArrastre);
+
+window.addEventListener('pointercancel', terminarArrastre);
+
+
+/* DIFERENCIAR UN CLICK DE UN ARRASTRE */
+
+contenedor.addEventListener('click', evento => {
+
+    if (bloquearClick || animando) {
+
+        evento.preventDefault();
+
+        evento.stopPropagation();
+
+    }
+
+}, true);
+
+
+/* CONTROL OPCIONAL CON LAS FLECHAS DEL TECLADO */
+
+contenedor.addEventListener('keydown', evento => {
+
+    if (animando || tarjetaActiva) return;
+
+    if (
+        evento.key !== 'ArrowLeft' &&
+        evento.key !== 'ArrowRight'
+    ) return;
+
+    evento.preventDefault();
+
+    const direccion = evento.key === 'ArrowRight' ? 1 : -1;
+
+    pasarAlFondo(
+        contenedor.lastElementChild,
+        direccion
+    );
+
+});
 
 </script>
 
