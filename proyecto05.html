@@ -1,580 +1,607 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>ICONIC BY SEAGRAM'S — Isa Barahona</title>
-  <link rel="icon" type="image/png" href="./favicon.png">
-
-  <link rel="stylesheet" href="cabecera.css">
-
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;800&display=swap" rel="stylesheet">
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    :root {
-      --naranja: #FFA500;
-      --fondo: #050505;
-      --separacion: 8px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--fondo);
-      color: #ffffff;
-      font-family: 'Raleway', sans-serif;
-      font-weight: 300;
-      overflow-x: hidden;
-    }
-
-    /* CABECERA */
-
-    .seagrams-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 28px 2.5% 40px;
-    }
-
-    .seagrams-header a {
-      color: white;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 300;
-    }
-
-    .seagrams-header nav {
-      display: flex;
-      gap: 30px;
-    }
-
-    .seagrams-header a:hover {
-      color: var(--naranja);
-    }
-
-    /* CONTENEDOR GENERAL */
-
-    .proyecto {
-      width: 95%;
-      margin: 0 auto;
-    }
-
-    /* TÍTULO DEL PROYECTO */
-
-    .project-title {
-      display: flex;
-      align-items: flex-end;
-      gap: 2vw;
-      min-height: 7.68vw;
-      margin-top: 32px;
-      padding-bottom: 18px;
-      margin-bottom: 2.7%;
-      border-bottom: 1px solid #454545;
-    }
-
-    .project-number {
-      font-size: 5.7vw;
-      font-weight: 300;
-      line-height: 1;
-    }
-
-    .project-title h1 {
-      font-size: 5.7vw;
-      font-weight: 300;
-      line-height: 1;
-      letter-spacing: -0.045em;
-      margin: 0;
-    }
-
-    /* PORTADA */
-
-    .portada {
-      display: block;
-      width: 100%;
-      aspect-ratio: 3.68 / 1;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    /* TEXTO DEL PROYECTO */
-
-    .descripcion {
-      max-width: 1000px;
-      width: 77%;
-      margin: 65px auto 75px;
-      font-size: clamp(17px, 1.65vw, 25px);
-      line-height: 1.6;
-    }
-
-    .descripcion p {
-      margin: 0 0 24px;
-      text-wrap: pretty;
-    }
-
-    .naranja {
-      color: var(--naranja);
-      font-weight: 800;
-    }
-
-    .subrayado {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .destacado {
-      background: var(--naranja);
-      color: white;
-      padding: 2px 6px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .descripcion .cierre {
-      margin-top: 35px;
-      text-align: center;
-      color: var(--naranja);
-      font-weight: 800;
-    }
-
-    /* GALERÍA 1 */
-
-    .galeria-teaser {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      isolation: isolate;
-    }
-
-    .fondo-galeria {
-      display: flex;
-      flex-direction: column;
-      gap: var(--separacion);
-      filter: brightness(0.52);
-    }
-
-    .fila {
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .carril {
-      display: flex;
-      width: max-content;
-      animation: desplazamiento 55s linear infinite;
-      will-change: transform;
-    }
-
-    .segmento {
-      display: flex;
-      gap: var(--separacion);
-      padding-right: var(--separacion);
-      flex-shrink: 0;
-    }
-
-    .fila:nth-child(2) .carril {
-      animation-duration: 65s;
-      animation-delay: -12s;
-    }
-
-    .fila:nth-child(3) .carril {
-      animation-duration: 58s;
-      animation-delay: -25s;
-    }
-
-    .fila:nth-child(4) .carril {
-      animation-duration: 70s;
-      animation-delay: -18s;
-    }
-
-    .segmento img {
-      display: block;
-      flex-shrink: 0;
-      width: 15vw;
-      height: 10vw;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    @keyframes desplazamiento {
-
-      from {
-        transform: translateX(-50%);
-      }
-
-      to {
-        transform: translateX(0);
-      }
-
-    }
-
-    .galeria-teaser::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(0, 0, 0, 0.02) 10%,
-        rgba(0, 0, 0, 0.32) 100%
-      );
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .teaser-central {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 21%;
-      max-height: 94%;
-      z-index: 2;
-      background: black;
-      box-shadow: 0 0 45px rgba(0, 0, 0, 0.7);
-    }
-
-    .teaser-central video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      object-fit: contain;
-    }
-
-    /* VÍDEO CASE */
-
-    .video-case {
-      width: 82%;
-      margin: 90px auto;
-    }
-
-    .video-case video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 2.03 / 1;
-      object-fit: contain;
-      background: black;
-    }
-
-    /* TÍTULO GALERÍA 2 */
-
-    .titulo-fiestas {
-      margin: 100px auto 45px;
-      text-align: center;
-      font-size: 5.7vw;
-      font-weight: 300;
-      letter-spacing: -0.045em;
-      line-height: 1.08;
-    }
-
-    .titulo-fiestas span {
-      color: var(--naranja);
-      font-weight: 800;
-    }
-
-    /* GALERÍA 2 */
-
-    .galeria-evento {
-      display: flex;
-      flex-direction: column;
-      gap: var(--separacion);
-      margin-bottom: 75px;
-    }
-
-    .galeria-evento img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .foto {
-      position: relative;
-      overflow: hidden;
-      background: #101010;
-    }
-
-    .fila-editorial {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--separacion);
-    }
-
-    .fila-editorial .foto {
-      aspect-ratio: 3 / 2;
-    }
-
-    /* VÍDEO CENTRAL Y FOTOGRAFÍAS LATERALES */
-
-    .bloque-central {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr 1fr;
-      gap: var(--separacion);
-      align-items: stretch;
-    }
-
-    .columna-lateral {
-      display: grid;
-      grid-template-rows: 2.1fr 1fr;
-      gap: var(--separacion);
-      min-width: 0;
-      min-height: 0;
-    }
-
-    .columna-lateral.derecha {
-      grid-template-rows: 1fr 2.1fr;
-    }
-
-    .columna-lateral .foto img {
-      position: absolute;
-      inset: 0;
-    }
-
-    .video-evento {
-      min-width: 0;
-      background: black;
-    }
-
-    .video-evento video {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: auto 9 / 16;
-      object-fit: contain;
-    }
-
-    /* ÚLTIMAS FOTOGRAFÍAS */
-
-    .fila-final {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: var(--separacion);
-    }
-
-    .fila-final .foto {
-      aspect-ratio: 3 / 2;
-    }
-
-    .fila-final .foto:last-child {
-      aspect-ratio: auto;
-    }
-
-    /* ADAPTACIÓN MÓVIL */
-
-    @media (max-width: 768px) {
-
-      :root {
-        --separacion: 4px;
-      }
-
-      .seagrams-header {
-        padding: 16px 5% 20px;
-      }
-
-      .seagrams-header a {
-        font-size: 11px;
-      }
-
-      .seagrams-header nav {
-        gap: 12px;
-      }
-
-      .proyecto {
-        width: 90%;
-      }
-
-      .project-title {
-        min-height: auto;
-        margin-top: 25px;
-        margin-bottom: 20px;
-        padding-bottom: 12px;
-        gap: 12px;
-      }
-
-      .project-number {
-        font-size: 32px;
-      }
-
-      .project-title h1 {
-        font-size: clamp(18px, 5.5vw, 33px);
-      }
-
-      .portada {
-        aspect-ratio: 2 / 1;
-      }
-
-      .descripcion {
-        width: 100%;
-        margin: 35px auto 45px;
-        font-size: 16px;
-        line-height: 1.6;
-        text-align: center;
-      }
-
-      .descripcion p {
-        margin-bottom: 20px;
-        text-wrap: pretty;
-      }
-
-      .segmento img {
-        width: 36vw;
-        height: 25vw;
-      }
-
-      .teaser-central {
-        width: 52%;
-        max-height: 94%;
-        box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
-      }
-
-      .video-case {
-        width: 100%;
-        margin: 50px auto;
-      }
-
-      .titulo-fiestas {
-        font-size: 8.5vw;
-        margin: 55px auto 25px;
-      }
-
-      .fila-editorial {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .fila-editorial .foto:last-child {
-        grid-column: span 2;
-      }
-
-      .bloque-central {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .video-evento {
-        grid-column: 1 / -1;
-        grid-row: 1;
-        width: 100%;
-        max-width: 420px;
-        margin: 0 auto;
-      }
-
-      .columna-lateral {
-        display: flex;
-        flex-direction: column;
-        gap: var(--separacion);
-      }
-
-      .columna-lateral.derecha {
-        flex-direction: column-reverse;
-      }
-
-      .columna-lateral .foto {
-        aspect-ratio: 2 / 3;
-      }
-
-      .columna-lateral .horizontal {
-        aspect-ratio: 3 / 2;
-      }
-
-      .fila-final {
-        grid-template-columns: 1fr;
-      }
-
-      .fila-final .foto:last-child {
-        aspect-ratio: 3 / 2;
-      }
-
-      .galeria-evento {
-        margin-bottom: 40px;
-      }
-
-    }
-
-    /* ACCESIBILIDAD */
-
-    @media (prefers-reduced-motion: reduce) {
-
-      .carril {
-        animation: none;
-      }
-
-    }
-
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ICONIC BY SEAGRAM'S | Isa Barahona</title>
+
+    <link rel="icon" type="image/png" href="./favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./cabecera.css">
+
+    <style>
+
+        /* CONFIGURACIÓN GENERAL */
+
+        :root {
+            --naranja: #FFA500;
+            --blanco: #f5f5f5;
+            --negro: #050505;
+            --separacion: 8px;
+            color-scheme: dark;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--negro);
+            color: var(--blanco);
+            font-family: 'Raleway', sans-serif;
+            font-weight: 300;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* MÁRGENES UNIFICADOS */
+
+        .page {
+            min-height: 100vh;
+            padding: 28px 2.5% 40px;
+        }
+
+        header {
+            font-weight: 300;
+        }
+
+        /* NÚMERO Y TÍTULO DEL PROYECTO */
+
+        .project-title {
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-end;
+            gap: 2vw;
+            margin-top: 32px;
+            min-height: 7.68vw;
+            padding-bottom: 18px;
+            margin-bottom: 2.7%;
+            border-bottom: 1px solid #454545;
+        }
+
+        .project-number {
+            font-size: clamp(28px, 3.5vw, 65px);
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -.04em;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: clamp(24px, 5.7vw, 110px);
+            font-weight: 300;
+            letter-spacing: -.035em;
+            line-height: .96;
+            text-align: left;
+        }
+
+        /* IMAGEN DE PORTADA */
+
+        .hero {
+            width: 98%;
+            margin: 0 auto;
+            aspect-ratio: 3.68 / 1;
+            overflow: hidden;
+        }
+
+        .hero img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* TEXTO DESCRIPTIVO */
+
+        .description {
+            margin: 3.5% 1.8% 0;
+            font-size: clamp(14px, 1.55vw, 28px);
+            font-weight: 300;
+            line-height: 1.2;
+            letter-spacing: -.025em;
+            text-align: left;
+        }
+
+        .description p {
+            margin-bottom: 2%;
+            text-wrap: pretty;
+        }
+
+        .description strong {
+            color: var(--naranja);
+            font-weight: 800;
+        }
+
+        .subrayado {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .highlight {
+            display: inline;
+            background: var(--naranja);
+            color: var(--blanco);
+            font-weight: 800;
+            padding: 1px 4px;
+            white-space: nowrap;
+        }
+
+        .description .cierre {
+            text-align: center;
+            color: var(--naranja);
+            font-weight: 800;
+            margin: 3% 0 0;
+            text-wrap: balance;
+        }
+
+        /* ================================= */
+        /* GALERÍA 1                         */
+        /* ================================= */
+
+        .galeria-teaser {
+            position: relative;
+            width: 98%;
+            margin: 4% auto 0;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .fondo-galeria {
+            display: flex;
+            flex-direction: column;
+            gap: var(--separacion);
+            filter: brightness(.55);
+        }
+
+        .fila {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .carril {
+            display: flex;
+            width: max-content;
+            animation: desplazamiento 48s linear infinite;
+            will-change: transform;
+        }
+
+        .segmento {
+            display: flex;
+            gap: var(--separacion);
+            padding-right: var(--separacion);
+            flex-shrink: 0;
+        }
+
+        .segmento img {
+            display: block;
+            width: 15vw;
+            height: 10vw;
+            flex-shrink: 0;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .fila:nth-child(2) .carril {
+            animation-duration: 55s;
+            animation-delay: -12s;
+        }
+
+        .fila:nth-child(3) .carril {
+            animation-duration: 50s;
+            animation-delay: -25s;
+        }
+
+        .fila:nth-child(4) .carril {
+            animation-duration: 58s;
+            animation-delay: -18s;
+        }
+
+        @keyframes desplazamiento {
+
+            from {
+                transform: translateX(-50%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+
+        }
+
+        .galeria-teaser::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(0, 0, 0, .02) 10%,
+                rgba(0, 0, 0, .25) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* VÍDEO TEASER FIJO */
+
+        .teaser-central {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 21%;
+            z-index: 2;
+            background: black;
+            box-shadow: 0 0 45px rgba(0, 0, 0, .65);
+        }
+
+        .teaser-central video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            object-fit: contain;
+        }
+
+        /* ================================= */
+        /* VÍDEO CASE                        */
+        /* ================================= */
+
+        .video-container {
+            width: 82%;
+            margin: 4% auto 4.5%;
+        }
+
+        .video-container video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: #000;
+        }
+
+        /* TÍTULO DE LA SEGUNDA GALERÍA */
+
+        .titulo-fiestas {
+            margin: 6% auto 3%;
+            text-align: center;
+            font-size: clamp(28px, 5.7vw, 110px);
+            font-weight: 300;
+            letter-spacing: -.035em;
+            line-height: .98;
+        }
+
+        .titulo-fiestas span {
+            color: var(--naranja);
+            font-weight: 800;
+        }
+
+        /* ================================= */
+        /* GALERÍA 2                         */
+        /* ================================= */
+
+        .galeria-evento {
+            width: 98%;
+            margin: 0 auto 2%;
+            display: flex;
+            flex-direction: column;
+            gap: var(--separacion);
+        }
+
+        /* FILAS DE 3 FOTOGRAFÍAS HORIZONTALES */
+
+        .fila-tres {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--separacion);
+        }
+
+        /* FILAS DE 2 FOTOGRAFÍAS HORIZONTALES */
+
+        .fila-dos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--separacion);
+        }
+
+        /* FOTOGRAFÍAS SIN DEFORMACIÓN */
+
+        .foto {
+            width: 100%;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .foto img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .horizontal {
+            aspect-ratio: 3 / 2;
+        }
+
+        .vertical {
+            aspect-ratio: 2 / 3;
+        }
+
+        .horizontal img,
+        .vertical img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* VÍDEO CENTRAL + DOS FOTOS VERTICALES */
+
+        .bloque-central {
+            display: grid;
+            grid-template-columns: 3fr 8fr 3fr;
+            align-items: stretch;
+            gap: var(--separacion);
+        }
+
+        .video-evento {
+            min-width: 0;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+
+        .video-evento video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ================================= */
+        /* VERSIÓN MÓVIL                     */
+        /* ================================= */
+
+        @media (max-width: 600px) {
+
+            :root {
+                --separacion: 5px;
+            }
+
+            /* MÁRGENES COMUNES */
+
+            .page {
+                padding: 16px 5% 20px;
+                min-height: 100svh;
+            }
+
+            /* NÚMERO Y TÍTULO */
+
+            .project-title {
+                margin-top: 28px;
+                min-height: auto;
+                padding-bottom: 14px;
+                margin-bottom: 22px;
+                gap: 12px;
+            }
+
+            .project-number {
+                font-size: 32px;
+                flex-shrink: 0;
+            }
+
+            h1 {
+                font-size: clamp(18px, 5.5vw, 33px);
+                line-height: 1;
+                letter-spacing: -.045em;
+                text-align: left;
+            }
+
+            /* PORTADA */
+
+            .hero {
+                width: 100%;
+                aspect-ratio: 2 / 1;
+            }
+
+            /* TEXTO DESCRIPTIVO */
+
+            .description {
+                margin: 26px 0 0;
+                font-size: 16px;
+                line-height: 1.4;
+                letter-spacing: -.02em;
+                text-align: center;
+            }
+
+            .description p {
+                text-align: center;
+                margin-bottom: 22px;
+                text-wrap: pretty;
+            }
+
+            .description .cierre {
+                text-align: center;
+                margin-top: 25px;
+            }
+
+            /* GALERÍA 1 */
+
+            .galeria-teaser {
+                width: 100%;
+                margin: 30px auto 0;
+            }
+
+            .segmento img {
+                width: 36vw;
+                height: 25vw;
+            }
+
+            .teaser-central {
+                width: 52%;
+                box-shadow: 0 0 25px rgba(0, 0, 0, .65);
+            }
+
+            /* VÍDEO CASE */
+
+            .video-container {
+                width: 100%;
+                margin: 30px auto;
+            }
+
+            /* TÍTULO FIESTAS */
+
+            .titulo-fiestas {
+                font-size: 8.5vw;
+                margin: 40px auto 25px;
+            }
+
+            /* GALERÍA 2 */
+
+            .galeria-evento {
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .fila-tres {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .fila-tres .foto:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .fila-dos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .bloque-central {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .video-evento {
+                grid-column: 1 / -1;
+                grid-row: 1;
+            }
+
+            .bloque-central .vertical {
+                grid-row: 2;
+            }
+
+        }
+
+        /* MÓVILES PEQUEÑOS */
+
+        @media (max-width: 380px) {
+
+            .project-number {
+                font-size: 28px;
+            }
+
+            h1 {
+                font-size: 5.3vw;
+            }
+
+            .description {
+                font-size: 15px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .carril {
+                animation: none;
+            }
+
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-  <!-- CABECERA -->
+<main class="page">
 
-  <header class="seagrams-header">
+    <!-- CABECERA UNIFICADA -->
 
-    <a href="index.html">ISA BARAHONA</a>
+    <header>
 
-    <nav>
-      <a href="index.html">INICIO</a>
-      <a href="proyectos.html">PROYECTOS</a>
-      <a href="sobremi.html">SOBRE MÍ</a>
-    </nav>
+        <a href="./index.html">ISA BARAHONA</a>
 
-  </header>
+        <nav>
 
-  <main class="proyecto">
+            <a href="./index.html">INICIO</a>
 
-    <!-- TÍTULO -->
+            <a href="./proyectos.html">PROYECTOS</a>
 
-    <div class="project-title">
+            <a href="./sobremi.html">SOBRE MÍ</a>
 
-      <span class="project-number">03</span>
+        </nav>
 
-      <h1>ICONIC BY SEAGRAM'S</h1>
+    </header>
 
-    </div>
+    <!-- TÍTULO DEL PROYECTO -->
 
-    <!-- PORTADA -->
+    <section class="project-title">
 
-    <img
-      class="portada"
-      src="PORTADA%20SEAGRAMS.png"
-      alt="ICONYC by Seagram’s"
-      fetchpriority="high"
-    >
+        <span class="project-number">03</span>
 
-    <!-- TEXTO -->
+        <h1>ICONIC BY SEAGRAM'S</h1>
 
-    <section class="descripcion">
+    </section>
 
-      <p>
+    <!-- IMAGEN DE PORTADA -->
 
-        En Nueva York, las mejores noches son aquellas en las que
-        <span class="naranja">nunca sabes cómo vas a acabar.</span>
-        ¿Y&nbsp;si traíamos un poquito de esa forma de vivir la noche a&nbsp;Madrid?
+    <section class="hero">
 
-      </p>
+        <img
+            src="./PORTADA%20SEAGRAMASpng.png"
+            alt="ICONYC by Seagram’s"
+            fetchpriority="high"
+        >
 
-      <p>
+    </section>
 
-        Así nació
-        <span class="subrayado">ICONYC by Seagram’s</span>,
-        una serie de experiencias inspiradas en el mítico
-        <span class="destacado">Studio 54</span>,
-        donde la música, la estética y la espontaneidad daban vida
-        al Porque sí de&nbsp;la&nbsp;marca.
+    <!-- TEXTO DESCRIPTIVO -->
 
-      </p>
+    <section class="description">
 
-      <p class="cierre">
+        <p>
 
-        Porque para vivir una noche en Nueva York no siempre
-        hace falta salir&nbsp;de&nbsp;Madrid.
+            En Nueva York, las mejores noches son aquellas en las que
+            <strong>nunca sabes cómo vas a acabar.</strong>
+            ¿Y&nbsp;si traíamos un poquito de esa forma de vivir la noche a&nbsp;Madrid?
 
-      </p>
+        </p>
+
+        <p>
+
+            Así nació
+            <span class="subrayado">ICONYC by Seagram’s</span>,
+            una serie de experiencias inspiradas en el mítico
+            <span class="highlight">Studio 54</span>,
+            donde la música, la estética y la espontaneidad daban vida al
+            Porque sí de&nbsp;la&nbsp;marca.
+
+        </p>
+
+        <p class="cierre">
+
+            Porque para vivir una noche en Nueva York no siempre
+            hace falta salir&nbsp;de&nbsp;Madrid.
+
+        </p>
 
     </section>
 
@@ -582,49 +609,49 @@
 
     <section class="galeria-teaser" aria-label="Teaser del evento">
 
-      <div
-        class="fondo-galeria"
-        id="fondoGaleria"
-        aria-hidden="true">
-      </div>
+        <div
+            class="fondo-galeria"
+            id="fondoGaleria"
+            aria-hidden="true">
+        </div>
 
-      <div class="teaser-central">
+        <div class="teaser-central">
 
-        <video controls playsinline preload="metadata">
+            <video controls playsinline preload="metadata">
 
-          <source
-            src="VI%CC%81DEO%20TEASER%202.mp4"
-            type="video/mp4"
-          >
+                <source
+                    src="./VI%CC%81DEO%20TEASER%202.mp4"
+                    type="video/mp4"
+                >
 
-        </video>
+            </video>
 
-      </div>
+        </div>
 
     </section>
 
     <!-- VÍDEO CASE -->
 
-    <section class="video-case">
+    <section class="video-container">
 
-      <video controls playsinline preload="metadata">
+        <video controls playsinline preload="metadata">
 
-        <source
-          src="hero-desktop-25MB.mp4"
-          type="video/mp4"
-        >
+            <source
+                src="./hero-desktop-25MB.mp4"
+                type="video/mp4"
+            >
 
-      </video>
+        </video>
 
     </section>
 
-    <!-- TÍTULO GALERÍA 2 -->
+    <!-- TÍTULO SEGUNDA GALERÍA -->
 
     <h2 class="titulo-fiestas">
 
-      Y <span>LAS FIESTAS</span> SE
-      <br>
-      VIERON ASÍ
+        Y <span>LAS FIESTAS</span> SE
+        <br>
+        VIERON ASÍ
 
     </h2>
 
@@ -632,273 +659,295 @@
 
     <section class="galeria-evento">
 
-      <!-- PRIMERA FILA -->
+        <!-- PRIMERA FILA -->
 
-      <div class="fila-editorial">
+        <div class="fila-tres">
 
-        <div class="foto">
+            <div class="foto horizontal">
 
-          <img
-            src="SEAGRAMS%20GISELLE_022.jpg"
-            alt="DJ y pantalla de Seagram’s"
-            loading="lazy"
-          >
+                <img
+                    src="./SEAGRAMS%20GISELLE_022.jpg"
+                    alt="DJ y pantalla de Seagram’s"
+                    loading="lazy"
+                >
 
-        </div>
+            </div>
 
-        <div class="foto">
+            <div class="foto horizontal">
 
-          <img
-            src="SEAGRAMS%20GISELLE_044.jpg"
-            alt="Invitados brindando"
-            loading="lazy"
-          >
+                <img
+                    src="./SEAGRAMS%20GISELLE_044.jpg"
+                    alt="Invitados brindando"
+                    loading="lazy"
+                >
 
-        </div>
+            </div>
 
-        <div class="foto">
+            <div class="foto horizontal">
 
-          <img
-            src="SEAGRAMS%20GISELLE_074.jpg"
-            alt="Identidad visual de Seagram’s"
-            loading="lazy"
-          >
+                <img
+                    src="./SEAGRAMS%20GISELLE_074.jpg"
+                    alt="Identidad visual de Seagram’s"
+                    loading="lazy"
+                >
 
-        </div>
-
-      </div>
-
-      <!-- BLOQUE CENTRAL -->
-
-      <div class="bloque-central">
-
-        <!-- LATERAL IZQUIERDO -->
-
-        <div class="columna-lateral">
-
-          <div class="foto">
-
-            <img
-              src="SEAGRAMS%20GISELLE_034.jpg"
-              alt="Actuación en directo"
-              loading="lazy"
-            >
-
-          </div>
-
-          <div class="foto horizontal">
-
-            <img
-              src="SEAGRAMS%20GISELLE_050.jpg"
-              alt="Espectáculo de coctelería"
-              loading="lazy"
-            >
-
-          </div>
+            </div>
 
         </div>
 
-        <!-- VÍDEO CENTRAL -->
+        <!-- BLOQUE CENTRAL -->
 
-        <div class="video-evento">
+        <div class="bloque-central">
 
-          <video controls playsinline preload="metadata">
+            <!-- FOTO VERTICAL IZQUIERDA -->
 
-            <source
-              src="SEAGRAMS_25MB.mp4"
-              type="video/mp4"
-            >
+            <div class="foto vertical">
 
-          </video>
+                <img
+                    src="./SEAGRAMS%20GISELLE_034.jpg"
+                    alt="Actuación en directo"
+                    loading="lazy"
+                >
 
-        </div>
+            </div>
 
-        <!-- LATERAL DERECHO -->
+            <!-- VÍDEO HORIZONTAL -->
 
-        <div class="columna-lateral derecha">
+            <div class="video-evento">
 
-          <div class="foto horizontal">
+                <video controls playsinline preload="metadata">
 
-            <img
-              src="SEAGRAMS%20GISELLE_083.jpg"
-              alt="DJ y cantante durante el evento"
-              loading="lazy"
-            >
+                    <source
+                        src="./SEAGRAMS_25MB.mp4"
+                        type="video/mp4"
+                    >
 
-          </div>
+                </video>
 
-          <div class="foto">
+            </div>
 
-            <img
-              src="SEAGRAMS%20GISELLE_063.jpg"
-              alt="Bartender en acción"
-              loading="lazy"
-            >
+            <!-- FOTO VERTICAL DERECHA -->
 
-          </div>
+            <div class="foto vertical">
 
-        </div>
+                <img
+                    src="./SEAGRAMS%20GISELLE_063.jpg"
+                    alt="Bartender en acción"
+                    loading="lazy"
+                >
 
-      </div>
-
-      <!-- SEGUNDA FILA -->
-
-      <div class="fila-editorial">
-
-        <div class="foto">
-
-          <img
-            src="SEAGRAMS%20GISELLE_046.jpg"
-            alt="Invitados bailando"
-            loading="lazy"
-          >
+            </div>
 
         </div>
 
-        <div class="foto">
+        <!-- TERCERA FILA -->
 
-          <img
-            src="SEAGRAMS%20GISELLE_075.jpg"
-            alt="Detalle del vaso de Seagram’s"
-            loading="lazy"
-          >
+        <div class="fila-tres">
 
-        </div>
+            <div class="foto horizontal">
 
-        <div class="foto">
+                <img
+                    src="./SEAGRAMS%20GISELLE_050.jpg"
+                    alt="Espectáculo de coctelería"
+                    loading="lazy"
+                >
 
-          <img
-            src="SEAGRAMS%20GISELLE_064.jpg"
-            alt="Preparación de cócteles"
-            loading="lazy"
-          >
+            </div>
 
-        </div>
+            <div class="foto horizontal">
 
-      </div>
+                <img
+                    src="./SEAGRAMS%20GISELLE_075.jpg"
+                    alt="Detalle del vaso de Seagram’s"
+                    loading="lazy"
+                >
 
-      <!-- FILA FINAL -->
+            </div>
 
-      <div class="fila-final">
+            <div class="foto horizontal">
 
-        <div class="foto">
+                <img
+                    src="./SEAGRAMS%20GISELLE_083.jpg"
+                    alt="DJ y cantante"
+                    loading="lazy"
+                >
 
-          <img
-            src="SEAGRAMS%20GISELLE_038.jpg"
-            alt="Ambiente de la pista de baile"
-            loading="lazy"
-          >
-
-        </div>
-
-        <div class="foto">
-
-          <img
-            src="SEAGRAMS%20GISELLE_098.jpg"
-            alt="Actuación final con el público"
-            loading="lazy"
-          >
+            </div>
 
         </div>
 
-      </div>
+        <!-- CUARTA FILA -->
+
+        <div class="fila-dos">
+
+            <div class="foto horizontal">
+
+                <img
+                    src="./SEAGRAMS%20GISELLE_046.jpg"
+                    alt="Invitados bailando"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="foto horizontal">
+
+                <img
+                    src="./SEAGRAMS%20GISELLE_064.jpg"
+                    alt="Preparación de cócteles"
+                    loading="lazy"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- ÚLTIMA FILA -->
+
+        <div class="fila-dos">
+
+            <div class="foto horizontal">
+
+                <img
+                    src="./SEAGRAMS%20GISELLE_038.jpg"
+                    alt="Ambiente de la pista de baile"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="foto horizontal">
+
+                <img
+                    src="./SEAGRAMS%20GISELLE_098.jpg"
+                    alt="Actuación con el público"
+                    loading="lazy"
+                >
+
+            </div>
+
+        </div>
 
     </section>
 
-  </main>
+</main>
 
-  <!-- ANIMACIÓN DE LA PRIMERA GALERÍA -->
+<!-- ANIMACIÓN DE LA PRIMERA GALERÍA -->
 
-  <script>
+<script>
+
+    const rutaRepositorio =
+        "https://raw.githubusercontent.com/isabarahona/portfolio/main/";
 
     const filasGaleria = [
 
-      [
-        "_72A4999.jpg",
-        "SEAGRAMS GISELLE_008.jpg",
-        "_72A5018.jpg",
-        "_72A5072.jpg",
-        "SEAGRAMS GISELLE_013.jpg",
-        "_72A5108.jpg",
-        "_72A5077.jpg"
-      ],
+        [
+            "_72A4999.jpg",
+            "SEAGRAMS GISELLE_008.jpg",
+            "_72A5018.jpg",
+            "_72A5072.jpg",
+            "SEAGRAMS GISELLE_013.jpg",
+            "_72A5108.jpg",
+            "_72A5077.jpg"
+        ],
 
-      [
-        "_72A5005.jpg",
-        "SEAGRAMS GISELLE_001.jpg",
-        "_72A5069.jpg",
-        "SEAGRAMS GISELLE_025.jpg",
-        "_72A5126.jpg",
-        "SEAGRAMS GISELLE_067.jpg",
-        "_72A5146_1.jpg"
-      ],
+        [
+            "_72A5005.jpg",
+            "SEAGRAMS GISELLE_001.jpg",
+            "_72A5069.jpg",
+            "SEAGRAMS GISELLE_025.jpg",
+            "_72A5126.jpg",
+            "SEAGRAMS GISELLE_067.jpg",
+            "_72A5146_1.jpg"
+        ],
 
-      [
-        "SEAGRAMS GISELLE_023.jpg",
-        "_72A5024.jpg",
-        "_72A5102.jpg",
-        "SEAGRAMS GISELLE_014.jpg",
-        "_72A5190_1.jpg",
-        "SEAGRAMS GISELLE_027.jpg"
-      ],
+        [
+            "SEAGRAMS GISELLE_023.jpg",
+            "_72A5024.jpg",
+            "_72A5102.jpg",
+            "SEAGRAMS GISELLE_014.jpg",
+            "_72A5190_1.jpg",
+            "SEAGRAMS GISELLE_027.jpg",
+            "_72A5014.jpg"
+        ],
 
-      [
-        "_72A5092.jpg",
-        "SEAGRAMS GISELLE_081.jpg",
-        "_72A5428.jpg",
-        "SEAGRAMS GISELLE_078.jpg",
-        "_72A5464.jpg",
-        "SEAGRAMS GISELLE_086.jpg",
-        "_72A5470.jpg"
-      ]
+        [
+            "_72A5092.jpg",
+            "SEAGRAMS GISELLE_081.jpg",
+            "_72A5428.jpg",
+            "SEAGRAMS GISELLE_078.jpg",
+            "_72A5464.jpg",
+            "SEAGRAMS GISELLE_086.jpg",
+            "_72A5470.jpg"
+        ]
 
     ];
 
     const fondoGaleria =
-      document.getElementById("fondoGaleria");
+        document.getElementById("fondoGaleria");
 
     filasGaleria.forEach((fotos) => {
 
-      const fila = document.createElement("div");
+        const fila = document.createElement("div");
 
-      fila.className = "fila";
+        fila.className = "fila";
 
-      const carril = document.createElement("div");
+        const carril = document.createElement("div");
 
-      carril.className = "carril";
+        carril.className = "carril";
 
-      function crearSegmento() {
+        function crearSegmento() {
 
-        const segmento = document.createElement("div");
+            const segmento = document.createElement("div");
 
-        segmento.className = "segmento";
+            segmento.className = "segmento";
 
-        fotos.forEach((archivo) => {
+            fotos.forEach((archivo) => {
 
-          const imagen = document.createElement("img");
+                const imagen = document.createElement("img");
 
-          imagen.src = encodeURIComponent(archivo);
-          imagen.alt = "";
-          imagen.decoding = "async";
+                const nombre = encodeURIComponent(archivo);
 
-          segmento.appendChild(imagen);
+                if (archivo.startsWith("_")) {
 
-        });
+                    imagen.src = rutaRepositorio + nombre;
 
-        return segmento;
+                } else {
 
-      }
+                    imagen.src = "./" + nombre;
 
-      carril.appendChild(crearSegmento());
-      carril.appendChild(crearSegmento());
+                    imagen.onerror = function () {
 
-      fila.appendChild(carril);
+                        this.onerror = null;
 
-      fondoGaleria.appendChild(fila);
+                        this.src = rutaRepositorio + nombre;
+
+                    };
+
+                }
+
+                imagen.alt = "";
+                imagen.decoding = "async";
+
+                segmento.appendChild(imagen);
+
+            });
+
+            return segmento;
+
+        }
+
+        carril.appendChild(crearSegmento());
+
+        carril.appendChild(crearSegmento());
+
+        fila.appendChild(carril);
+
+        fondoGaleria.appendChild(fila);
 
     });
 
-  </script>
+</script>
 
 </body>
 </html>
