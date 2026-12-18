@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRANQUILIDAD ACTIVA | ISA BARAHONA</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,800;1,300;1,800&display=swap">
+  <link rel="stylesheet" href="cabecera.css">
+  <style>
+    :root{--o2:#0067c8;--ink:#111;--space:clamp(28px,5vw,76px);--gap:clamp(5px,1vw,14px)}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:#fff;font-family:Raleway,Arial,sans-serif;font-weight:300}
+    .o2-header{padding:20px 2.5%;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:12px}
+    .o2-header a{text-decoration:none;color:inherit}
+    .o2-header nav{display:flex;align-items:center;gap:24px}
+    .o2-page{width:100%;padding:28px 2.5% 70px}
+    .o2-page h1,.o2-page h2,.o2-page p,.o2-page figure{margin:0}
+    .o2-page img{display:block;width:100%;height:auto}
+    .o2-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid currentColor;padding-bottom:10px;margin-bottom:20px}
+    .o2-number{font-size:clamp(23px,3.8vw,54px);line-height:1;font-weight:300}
+    .o2-title h1{font-size:clamp(26px,5.7vw,85px);font-weight:300;line-height:1;text-align:right;letter-spacing:-.045em}
+    .o2-hero img{aspect-ratio:3.6/1;object-fit:cover;object-position:center 25%}
+    .o2-intro{font-size:clamp(16px,1.65vw,23px);line-height:1.55;padding:var(--space) 1.8%;text-align:left}
+    .o2-intro p+p{margin-top:14px}
+    .o2-intro .closing{font-weight:800;color:var(--o2);text-align:center;margin-top:22px}
+    .blue,.o2-intro strong{color:var(--o2)}
+    .o2-section{margin-top:var(--space)}
+    .o2-section h2{font-size:clamp(24px,4vw,58px);letter-spacing:-.035em;font-weight:300;line-height:1.12;text-align:center;margin-bottom:clamp(16px,2.4vw,30px)}
+    .o2-grid{display:grid;gap:var(--gap);align-items:start}
+    .o2-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .o2-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .o2-grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .o2-portrait img{aspect-ratio:2/3;object-fit:cover}
+    .o2-landscape img{aspect-ratio:3/2;object-fit:cover}
+    .o2-grid+.o2-grid{margin-top:var(--gap)}
+    .o2-motion{position:relative;overflow:hidden;background:#d9ecfc;aspect-ratio:16/9}
+    .o2-motion img,.o2-motion video{width:100%;height:100%;object-fit:cover}
+    .o2-motion .motion-label{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(0,20,45,.75));color:white;padding:45px 18px 18px;text-align:center;font-size:clamp(13px,1.5vw,20px)}
+    .o2-motion video{display:block}
+    .o2-web{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}
+    .o2-web img{width:100%;height:auto;object-fit:contain}
+    .o2-match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);width:min(72%,850px);margin:auto}
+    .o2-match img{aspect-ratio:2/3;object-fit:cover}
+    .o2-bear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+    .o2-bear-grid img{aspect-ratio:2/3;object-fit:cover}
+    .o2-bear-feature{grid-column:span 2}
+    .o2-bear-feature img{aspect-ratio:4/3;object-position:center 48%}
+    .o2-digital{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);width:min(80%,850px);margin:auto;align-items:start}
+    .o2-digital img{height:auto;object-fit:contain}
+    @media(max-width:700px){
+      .o2-header{padding:16px 5%;font-size:10px}
+      .o2-header nav{gap:12px}
+      .o2-page{padding:16px 5% 42px}
+      .o2-title{margin-bottom:14px}
+      .o2-title h1{font-size:clamp(22px,6.1vw,42px)}
+      .o2-hero img{aspect-ratio:2/1;object-position:center 20%}
+      .o2-intro{padding:28px 0;text-align:center}
+      .o2-grid-three,.o2-grid-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .o2-grid-three>figure:last-child:nth-child(odd){grid-column:1/-1}
+      .o2-grid-three>figure:last-child:nth-child(odd) img{aspect-ratio:3/2}
+      .o2-web{grid-template-columns:1fr;gap:18px}
+      .o2-match,.o2-digital{width:100%}
+      .o2-bear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .o2-bear-feature{grid-column:1/-1}
+      .o2-motion .motion-label{padding:24px 12px 12px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabecera: sustituir por el bloque común exacto si tu HTML utiliza otras clases o enlaces. -->
+  <header class="o2-header">
+    <a href="index.html">ISA BARAHONA</a>
+    <nav aria-label="Navegación principal">
+      <a href="index.html">INICIO</a>
+      <a href="proyectos.html">PROYECTOS</a>
+      <a href="sobre-mi.html">SOBRE MÍ</a>
+    </nav>
+  </header>
+  <main class="o2-page">
+    <div class="o2-title">
+      <span class="o2-number">05</span>
+      <h1>TRANQUILIDAD ACTIVA</h1>
+    </div>
+
+    <figure class="o2-hero">
+      <img src="magnific_misma-escena-de-la-imagen_xSZIZOqjfW.png" alt="Oso azul corriendo en el campo" fetchpriority="high">
+    </figure>
+
+    <section class="o2-intro" aria-label="Concepto">
+      <p>¿Y si la tranquilidad no significase quedarse quieto?</p>
+      <p>Para la nueva identidad visual de O2, trasladamos el concepto de <strong>tranquilidad activa</strong> a una forma de mirar el mundo. Perspectivas poco convencionales, luz natural, movimiento y pequeños momentos cotidianos construyen un universo visual en el que el azul es el hilo conductor.</p>
+      <p class="closing">La vida en movimiento, pero sin prisa.</p>
+    </section>
+
+    <section aria-label="Universo fotográfico">
+      <div class="o2-grid o2-grid-three o2-portrait">
+        <figure><img src="magnific_abrigo-azul_s7AaAjOl8e.png" alt="Mujer con los ojos cerrados al sol" loading="lazy"></figure>
+        <figure><img src="magnific_agrega-motion-blur-y-haz-_8axh8QXIrU.png" alt="Mujer con los brazos abiertos" loading="lazy"></figure>
+        <figure><img src="magnific_cambia-el-color-rojo-en-t_yiMNwGYPW9.png" alt="Personas corriendo al aire libre" loading="lazy"></figure>
+      </div>
+      <div class="o2-grid o2-grid-two o2-landscape">
+        <figure><img src="magnific_de-la-imagen-img1-cambia-_bx4d4OE5Y2.png" alt="Dos amigas compartiendo un momento" loading="lazy"></figure>
+        <figure><img src="magnific_en-img1-agrega-movimiento_nVagNU9YQD.png" alt="Amigas de picnic" loading="lazy"></figure>
+      </div>
+      <div class="o2-grid o2-grid-two o2-landscape">
+        <figure><img src="magnific_plano-mas-abierto.-cambia_1lio01wr4r.png" alt="Dos amigas riendo" loading="lazy"></figure>
+        <figure><img src="magnific_plano-mas-abierto.-cambia_O6TFXDJynm.png" alt="Dos personas disfrutando del aire libre" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- ANIMACIÓN 1: cuando exista el MP4, sustituye el contenido de figure por:
+         <video src="NOMBRE-REAL.mp4" autoplay muted loop playsinline controls></video> -->
+    <section class="o2-section" aria-label="Animación del universo visual">
+      <figure class="o2-motion">
+        <img src="magnific_en-la-imagen-img2-cambia-_xSZmONvjfW.png" alt="Fotograma provisional de la animación" loading="lazy">
+        <figcaption class="motion-label">Animación · próximamente</figcaption>
+      </figure>
+    </section>
+
+    <section class="o2-section" aria-label="Aplicación web">
+      <h2>Una nueva forma de <span class="blue">ver O2.</span></h2>
+      <div class="o2-web">
+        <img src="WEB.png" alt="Propuestas de aplicación visual a la web de O2" loading="lazy">
+        <img src="WEB_1.png" alt="Propuesta de aplicación visual a O2 Cloud" loading="lazy">
+      </div>
+    </section>
+
+    <section class="o2-section" aria-label="Introducción del oso">
+      <h2>¿Y si la tranquilidad <span class="blue">tuviera forma?</span></h2>
+      <div class="o2-match">
+        <img src="magnific_elimina-el-movil-de-la-ma_Bh1tlktoQR.png" alt="Hombre con teléfono en el campo" loading="lazy">
+        <img src="magnific_3d-a-blue-bear-taking-a-s_SyYbZxCUb8.png" alt="Oso azul en una escena equivalente" loading="lazy">
+      </div>
+    </section>
+
+    <section class="o2-section" aria-label="Universo visual con el oso">
+      <div class="o2-grid o2-grid-three o2-portrait">
+        <figure><img src="magnific_convierte-al-oso-img2-en-_lJzfeVxgv9.png" alt="Oso azul con los brazos abiertos" loading="lazy"></figure>
+        <figure><img src="magnific_elimina-al-chic-con-camis_ksi8aBK16B.png" alt="Oso corriendo junto a un grupo de amigos" loading="lazy"></figure>
+        <figure><img src="magnific_misma-escena-de-la-imagen_xSZIZOqjfW.png" alt="Oso azul corriendo en el campo" loading="lazy"></figure>
+      </div>
+      <div class="o2-grid o2-grid-two o2-portrait">
+        <figure><img src="magnific_en-la-imagen-img1-cambia-_ksio92J16B.png" alt="Oso jugando con una joven sobre la hierba" loading="lazy"></figure>
+        <figure><img src="sin garra.png" alt="Oso azul mirando su móvil" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- ANIMACIÓN 2: sustituye figure por el vídeo cuando esté terminado. -->
+    <section class="o2-section" aria-label="Animación del oso">
+      <figure class="o2-motion">
+        <img src="magnific_agrega-motion-blur_DoqzX5Lpcl.png" alt="Fotograma provisional del oso en movimiento" loading="lazy" style="object-position: center 42%;">
+        <figcaption class="motion-label">Animación · próximamente</figcaption>
+      </figure>
+    </section>
+
+    <section class="o2-section" aria-label="Aplicaciones digitales con oso">
+      <h2>Del universo visual <span class="blue">a la marca.</span></h2>
+      <div class="o2-digital">
+        <img src="DIGITAL_OSO_1.png" alt="Pieza digital de fibra" loading="lazy">
+        <img src="DIGITAL_OSO_2.png" alt="Pieza digital de dos líneas móviles" loading="lazy">
+        <img src="DIGITAL_OSO_3.png" alt="Pieza digital de precio final" loading="lazy">
+      </div>
+    </section>
+  </main>
+</body>
+</html>
