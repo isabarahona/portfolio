@@ -2,12 +2,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>ICONIC BY SEAGRAM'S — Isa Barahona</title>
 
   <link rel="stylesheet" href="cabecera.css">
+
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;800&display=swap" rel="stylesheet">
 
   <style>
@@ -90,7 +92,7 @@
       margin: 0;
     }
 
-    /* IMAGEN DE CABECERA */
+    /* PORTADA */
 
     .portada {
       display: block;
@@ -196,15 +198,19 @@
       width: 15vw;
       height: 10vw;
       object-fit: cover;
+      object-position: center;
     }
 
     @keyframes desplazamiento {
+
       from {
         transform: translateX(-50%);
       }
+
       to {
         transform: translateX(0);
       }
+
     }
 
     .galeria-teaser::after {
@@ -254,7 +260,7 @@
       background: black;
     }
 
-    /* TÍTULO DE LA SEGUNDA GALERÍA */
+    /* TÍTULO GALERÍA 2 */
 
     .titulo-fiestas {
       margin: 100px auto 45px;
@@ -270,7 +276,7 @@
       font-weight: 800;
     }
 
-    /* GALERÍA 2 - COMPOSICIÓN EDITORIAL */
+    /* GALERÍA 2 */
 
     .galeria-evento {
       display: flex;
@@ -284,6 +290,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
 
     .foto {
@@ -487,25 +494,34 @@
 
     }
 
+    /* ACCESIBILIDAD */
+
     @media (prefers-reduced-motion: reduce) {
+
       .carril {
         animation: none;
       }
+
     }
 
   </style>
+
 </head>
 
 <body>
 
+  <!-- CABECERA -->
+
   <header class="seagrams-header">
+
     <a href="index.html">ISA BARAHONA</a>
 
     <nav>
       <a href="index.html">INICIO</a>
       <a href="proyectos.html">PROYECTOS</a>
-      <a href="sobre-mi.html">SOBRE MÍ</a>
+      <a href="sobremi.html">SOBRE MÍ</a>
     </nav>
+
   </header>
 
   <main class="proyecto">
@@ -513,15 +529,18 @@
     <!-- TÍTULO -->
 
     <div class="project-title">
+
       <span class="project-number">03</span>
+
       <h1>ICONIC BY SEAGRAM'S</h1>
+
     </div>
 
     <!-- PORTADA -->
 
     <img
       class="portada"
-      src="PORTADA SEAGRAMS.png"
+      src="PORTADA%20SEAGRAMS.png"
       alt="ICONYC by Seagram’s"
       fetchpriority="high"
     >
@@ -531,23 +550,29 @@
     <section class="descripcion">
 
       <p>
+
         En Nueva York, las mejores noches son aquellas en las que
         <span class="naranja">nunca sabes cómo vas a acabar.</span>
         ¿Y&nbsp;si traíamos un poquito de esa forma de vivir la noche a&nbsp;Madrid?
+
       </p>
 
       <p>
+
         Así nació
         <span class="subrayado">ICONYC by Seagram’s</span>,
         una serie de experiencias inspiradas en el mítico
         <span class="destacado">Studio 54</span>,
         donde la música, la estética y la espontaneidad daban vida
         al Porque sí de&nbsp;la&nbsp;marca.
+
       </p>
 
       <p class="cierre">
+
         Porque para vivir una noche en Nueva York no siempre
         hace falta salir&nbsp;de&nbsp;Madrid.
+
       </p>
 
     </section>
@@ -556,14 +581,23 @@
 
     <section class="galeria-teaser" aria-label="Teaser del evento">
 
-      <div class="fondo-galeria" id="fondoGaleria" aria-hidden="true">
+      <div
+        class="fondo-galeria"
+        id="fondoGaleria"
+        aria-hidden="true">
       </div>
 
       <div class="teaser-central">
+
         <video controls playsinline preload="metadata">
-          <source src="VÍDEO TEASER 2.mp4" type="video/mp4">
-          <source src="VÍDEO TEASER 2.mp4" type="video/mp4">
+
+          <source
+            src="VI%CC%81DEO%20TEASER%202.mp4"
+            type="video/mp4"
+          >
+
         </video>
+
       </div>
 
     </section>
@@ -571,17 +605,26 @@
     <!-- VÍDEO CASE -->
 
     <section class="video-case">
+
       <video controls playsinline preload="metadata">
-        <source src="hero-desktop-25MB.mp4" type="video/mp4">
+
+        <source
+          src="hero-desktop-25MB.mp4"
+          type="video/mp4"
+        >
+
       </video>
+
     </section>
 
     <!-- TÍTULO GALERÍA 2 -->
 
     <h2 class="titulo-fiestas">
+
       Y <span>LAS FIESTAS</span> SE
       <br>
       VIERON ASÍ
+
     </h2>
 
     <!-- GALERÍA 2 -->
@@ -593,27 +636,33 @@
       <div class="fila-editorial">
 
         <div class="foto">
+
           <img
-            src="SEAGRAMS GISELLE_022.webp"
+            src="SEAGRAMS%20GISELLE_022.jpg"
             alt="DJ y pantalla de Seagram’s"
             loading="lazy"
           >
+
         </div>
 
         <div class="foto">
+
           <img
-            src="SEAGRAMS GISELLE_044.webp"
+            src="SEAGRAMS%20GISELLE_044.jpg"
             alt="Invitados brindando"
             loading="lazy"
           >
+
         </div>
 
         <div class="foto">
+
           <img
-            src="SEAGRAMS GISELLE_074.webp"
+            src="SEAGRAMS%20GISELLE_074.jpg"
             alt="Identidad visual de Seagram’s"
             loading="lazy"
           >
+
         </div>
 
       </div>
@@ -627,19 +676,23 @@
         <div class="columna-lateral">
 
           <div class="foto">
+
             <img
-              src="SEAGRAMS GISELLE_034.webp"
+              src="SEAGRAMS%20GISELLE_034.jpg"
               alt="Actuación en directo"
               loading="lazy"
             >
+
           </div>
 
           <div class="foto horizontal">
+
             <img
-              src="SEAGRAMS GISELLE_050.webp"
+              src="SEAGRAMS%20GISELLE_050.jpg"
               alt="Espectáculo de coctelería"
               loading="lazy"
             >
+
           </div>
 
         </div>
@@ -649,7 +702,12 @@
         <div class="video-evento">
 
           <video controls playsinline preload="metadata">
-            <source src="SEAGRAMS_25MB.mp4" type="video/mp4">
+
+            <source
+              src="SEAGRAMS_25MB.mp4"
+              type="video/mp4"
+            >
+
           </video>
 
         </div>
@@ -659,20 +717,23 @@
         <div class="columna-lateral derecha">
 
           <div class="foto horizontal">
+
             <img
-              src="SEAGRAMS GISELLE_083.webp"
+              src="SEAGRAMS%20GISELLE_083.jpg"
               alt="DJ y cantante durante el evento"
               loading="lazy"
             >
+
           </div>
 
           <div class="foto">
+
             <img
-              src="SEAGRAMS GISELLE_063.webp"
-              data-alternativa="SEAGRAMS GISELLE_063(1).webp"
+              src="SEAGRAMS%20GISELLE_063.jpg"
               alt="Bartender en acción"
               loading="lazy"
             >
+
           </div>
 
         </div>
@@ -684,50 +745,59 @@
       <div class="fila-editorial">
 
         <div class="foto">
+
           <img
-            src="SEAGRAMS GISELLE_046.webp"
+            src="SEAGRAMS%20GISELLE_046.jpg"
             alt="Invitados bailando"
             loading="lazy"
           >
+
         </div>
 
         <div class="foto">
+
           <img
-            src="SEAGRAMS GISELLE_075.webp"
-            data-alternativa="SEAGRAMS GISELLE_075(1).webp"
+            src="SEAGRAMS%20GISELLE_075.jpg"
             alt="Detalle del vaso de Seagram’s"
             loading="lazy"
           >
+
         </div>
 
         <div class="foto">
+
           <img
-            src="SEAGRAMS GISELLE_064.webp"
+            src="SEAGRAMS%20GISELLE_064.jpg"
             alt="Preparación de cócteles"
             loading="lazy"
           >
+
         </div>
 
       </div>
 
-      <!-- CIERRE FOTOGRÁFICO -->
+      <!-- FILA FINAL -->
 
       <div class="fila-final">
 
         <div class="foto">
+
           <img
-            src="SEAGRAMS GISELLE_038.webp"
+            src="SEAGRAMS%20GISELLE_038.jpg"
             alt="Ambiente de la pista de baile"
             loading="lazy"
           >
+
         </div>
 
         <div class="foto">
+
           <img
-            src="SEAGRAMS GISELLE_098.webp"
+            src="SEAGRAMS%20GISELLE_098.jpg"
             alt="Actuación final con el público"
             loading="lazy"
           >
+
         </div>
 
       </div>
@@ -736,82 +806,79 @@
 
   </main>
 
-  <script>
+  <!-- ANIMACIÓN DE LA PRIMERA GALERÍA -->
 
-    /* SELECCIÓN Y ORDEN DE LA GALERÍA 1 */
+  <script>
 
     const filasGaleria = [
 
       [
-        "_72A4999.webp",
-        "SEAGRAMS GISELLE_008.webp",
-        "_72A5018.webp",
-        "_72A5072.webp",
-        "SEAGRAMS GISELLE_013.webp",
-        "_72A5108.webp",
-        "_72A5077.webp"
+        "_72A4999.jpg",
+        "SEAGRAMS GISELLE_008.jpg",
+        "_72A5018.jpg",
+        "_72A5072.jpg",
+        "SEAGRAMS GISELLE_013.jpg",
+        "_72A5108.jpg",
+        "_72A5077.jpg"
       ],
 
       [
-        "_72A5005.webp",
-        "SEAGRAMS GISELLE_001.webp",
-        "_72A5069.webp",
-        "SEAGRAMS GISELLE_025.webp",
-        "_72A5126.webp",
-        "SEAGRAMS GISELLE_067.webp",
-        "_72A5146_1.webp"
+        "_72A5005.jpg",
+        "SEAGRAMS GISELLE_001.jpg",
+        "_72A5069.jpg",
+        "SEAGRAMS GISELLE_025.jpg",
+        "_72A5126.jpg",
+        "SEAGRAMS GISELLE_067.jpg",
+        "_72A5146_1.jpg"
       ],
 
       [
-        "SEAGRAMS GISELLE_023.webp",
-        "_72A5024.webp",
-        "_72A5102.webp",
-        "SEAGRAMS GISELLE_014.webp",
-        "_72A5190_1.webp",
-        "SEAGRAMS GISELLE_027.webp"
+        "SEAGRAMS GISELLE_023.jpg",
+        "_72A5024.jpg",
+        "_72A5102.jpg",
+        "SEAGRAMS GISELLE_014.jpg",
+        "_72A5190_1.jpg",
+        "SEAGRAMS GISELLE_027.jpg"
       ],
 
       [
-        "_72A5092.webp",
-        "SEAGRAMS GISELLE_081.webp",
-        "_72A5428.webp",
-        "SEAGRAMS GISELLE_078.webp",
-        "_72A5464.webp",
-        "SEAGRAMS GISELLE_086.webp",
-        "_72A5470.webp"
+        "_72A5092.jpg",
+        "SEAGRAMS GISELLE_081.jpg",
+        "_72A5428.jpg",
+        "SEAGRAMS GISELLE_078.jpg",
+        "_72A5464.jpg",
+        "SEAGRAMS GISELLE_086.jpg",
+        "_72A5470.jpg"
       ]
 
     ];
 
-    const fondoGaleria = document.getElementById("fondoGaleria");
+    const fondoGaleria =
+      document.getElementById("fondoGaleria");
 
     filasGaleria.forEach((fotos) => {
 
       const fila = document.createElement("div");
+
       fila.className = "fila";
 
       const carril = document.createElement("div");
+
       carril.className = "carril";
 
       function crearSegmento() {
 
         const segmento = document.createElement("div");
+
         segmento.className = "segmento";
 
         fotos.forEach((archivo) => {
 
           const imagen = document.createElement("img");
 
-          imagen.src = archivo;
+          imagen.src = encodeURIComponent(archivo);
           imagen.alt = "";
           imagen.decoding = "async";
-
-          if (archivo === "SEAGRAMS GISELLE_078.webp") {
-            imagen.onerror = function () {
-              this.onerror = null;
-              this.src = "SEAGRAMS GISELLE_078(1).webp";
-            };
-          }
 
           segmento.appendChild(imagen);
 
@@ -825,24 +892,8 @@
       carril.appendChild(crearSegmento());
 
       fila.appendChild(carril);
+
       fondoGaleria.appendChild(fila);
-
-    });
-
-    /* ARCHIVOS CON NOMBRES ALTERNATIVOS */
-
-    document.querySelectorAll("img[data-alternativa]").forEach((img) => {
-
-      function cargarAlternativa() {
-        img.removeEventListener("error", cargarAlternativa);
-        img.src = img.dataset.alternativa;
-      }
-
-      img.addEventListener("error", cargarAlternativa);
-
-      if (img.complete && img.naturalWidth === 0) {
-        cargarAlternativa();
-      }
 
     });
 
