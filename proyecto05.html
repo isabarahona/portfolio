@@ -56,7 +56,7 @@
             font-weight: 300;
         }
 
-        /* NÚMERO Y TÍTULO DEL PROYECTO */
+        /* TÍTULO DEL PROYECTO */
 
         .project-title {
             display: flex;
@@ -86,7 +86,7 @@
             text-align: left;
         }
 
-        /* IMAGEN DE PORTADA */
+        /* PORTADA */
 
         .hero {
             width: 98%;
@@ -146,9 +146,7 @@
             text-wrap: balance;
         }
 
-        /* ================================= */
-        /* GALERÍA 1                         */
-        /* ================================= */
+        /* GALERÍA 1 */
 
         .galeria-teaser {
             position: relative;
@@ -253,9 +251,7 @@
             object-fit: contain;
         }
 
-        /* ================================= */
-        /* VÍDEO CASE                        */
-        /* ================================= */
+        /* VÍDEO CASE */
 
         .video-container {
             width: 82%;
@@ -271,15 +267,36 @@
             background: #000;
         }
 
+        /* ================================= */
+        /* NUEVA GALERÍA DE CARTELES          */
+        /* ================================= */
+
+        .galeria-carteles {
+            width: 98%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: var(--separacion);
+            align-items: start;
+        }
+
+        .galeria-carteles img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            object-fit: contain;
+        }
+
         /* TÍTULO DE LA SEGUNDA GALERÍA */
 
         .titulo-fiestas {
             margin: 6% auto 3%;
             text-align: center;
-            font-size: clamp(28px, 5.7vw, 110px);
+            font-size: clamp(24px, 4.3vw, 83px);
             font-weight: 300;
             letter-spacing: -.035em;
-            line-height: .98;
+            line-height: 1.05;
         }
 
         .titulo-fiestas span {
@@ -287,9 +304,7 @@
             font-weight: 800;
         }
 
-        /* ================================= */
-        /* GALERÍA 2                         */
-        /* ================================= */
+        /* GALERÍA 2 */
 
         .galeria-evento {
             width: 98%;
@@ -299,23 +314,17 @@
             gap: var(--separacion);
         }
 
-        /* FILAS DE 3 FOTOGRAFÍAS HORIZONTALES */
-
         .fila-tres {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: var(--separacion);
         }
 
-        /* FILAS DE 2 FOTOGRAFÍAS HORIZONTALES */
-
         .fila-dos {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: var(--separacion);
         }
-
-        /* FOTOGRAFÍAS SIN DEFORMACIÓN */
 
         .foto {
             width: 100%;
@@ -345,7 +354,7 @@
             object-fit: contain;
         }
 
-        /* VÍDEO CENTRAL + DOS FOTOS VERTICALES */
+        /* VÍDEO CENTRAL + FOTOS VERTICALES */
 
         .bloque-central {
             display: grid;
@@ -377,14 +386,10 @@
                 --separacion: 5px;
             }
 
-            /* MÁRGENES COMUNES */
-
             .page {
                 padding: 16px 5% 20px;
                 min-height: 100svh;
             }
-
-            /* NÚMERO Y TÍTULO */
 
             .project-title {
                 margin-top: 28px;
@@ -406,14 +411,10 @@
                 text-align: left;
             }
 
-            /* PORTADA */
-
             .hero {
                 width: 100%;
                 aspect-ratio: 2 / 1;
             }
-
-            /* TEXTO DESCRIPTIVO */
 
             .description {
                 margin: 26px 0 0;
@@ -458,10 +459,18 @@
                 margin: 30px auto;
             }
 
+            /* CARTELES */
+
+            .galeria-carteles {
+                width: 100%;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 3px;
+            }
+
             /* TÍTULO FIESTAS */
 
             .titulo-fiestas {
-                font-size: 8.5vw;
+                font-size: 6.4vw;
                 margin: 40px auto 25px;
             }
 
@@ -551,7 +560,7 @@
 
     </header>
 
-    <!-- TÍTULO DEL PROYECTO -->
+    <!-- TÍTULO -->
 
     <section class="project-title">
 
@@ -561,7 +570,7 @@
 
     </section>
 
-    <!-- IMAGEN DE PORTADA -->
+    <!-- PORTADA -->
 
     <section class="hero">
 
@@ -645,6 +654,42 @@
 
     </section>
 
+    <!-- NUEVA GALERÍA DE CARTELES -->
+
+    <section class="galeria-carteles" aria-label="Carteles de la campaña ICONYC">
+
+        <img
+            data-cartel="4"
+            alt="Cartel de la campaña ICONYC"
+            loading="lazy"
+        >
+
+        <img
+            data-cartel="5"
+            alt="Cartel de la campaña ICONYC"
+            loading="lazy"
+        >
+
+        <img
+            data-cartel="6"
+            alt="Cartel de la campaña ICONYC"
+            loading="lazy"
+        >
+
+        <img
+            data-cartel="7"
+            alt="Cartel de la campaña ICONYC"
+            loading="lazy"
+        >
+
+        <img
+            data-cartel="8"
+            alt="Cartel de la campaña ICONYC"
+            loading="lazy"
+        >
+
+    </section>
+
     <!-- TÍTULO SEGUNDA GALERÍA -->
 
     <h2 class="titulo-fiestas">
@@ -699,8 +744,6 @@
 
         <div class="bloque-central">
 
-            <!-- FOTO VERTICAL IZQUIERDA -->
-
             <div class="foto vertical">
 
                 <img
@@ -710,8 +753,6 @@
                 >
 
             </div>
-
-            <!-- VÍDEO HORIZONTAL -->
 
             <div class="video-evento">
 
@@ -725,8 +766,6 @@
                 </video>
 
             </div>
-
-            <!-- FOTO VERTICAL DERECHA -->
 
             <div class="foto vertical">
 
@@ -832,9 +871,70 @@
 
 </main>
 
-<!-- ANIMACIÓN DE LA PRIMERA GALERÍA -->
-
 <script>
+
+    /* CARGA DE LOS CARTELES */
+
+    document.querySelectorAll("[data-cartel]").forEach((imagen) => {
+
+        const numero = imagen.dataset.cartel;
+
+        const nombre = `ICÓNICA_CARTELES_CARTEL ${numero}`;
+
+        const nombres = [
+
+            nombre.normalize("NFD"),
+
+            nombre.normalize("NFC")
+
+        ];
+
+        const extensiones = [
+            ".webp",
+            ".jpg",
+            ".png",
+            ".jpeg",
+            ".JPG",
+            ".PNG"
+        ];
+
+        const rutas = [];
+
+        extensiones.forEach((extension) => {
+
+            nombres.forEach((base) => {
+
+                rutas.push(
+                    "./" + encodeURIComponent(base + extension)
+                );
+
+            });
+
+        });
+
+        let intento = 0;
+
+        imagen.onerror = function () {
+
+            intento++;
+
+            if (intento < rutas.length) {
+
+                imagen.src = rutas[intento];
+
+            } else {
+
+                imagen.onerror = null;
+
+            }
+
+        };
+
+        imagen.src = rutas[0];
+
+    });
+
+    /* ANIMACIÓN PRIMERA GALERÍA */
 
     const rutaRepositorio =
         "https://raw.githubusercontent.com/isabarahona/portfolio/main/";
