@@ -23,6 +23,7 @@
 
         :root {
             --naranja: #FFA500;
+            --amarillo: #FFD400;
             --blanco: #f5f5f5;
             --negro: #050505;
             --separacion: 8px;
@@ -123,6 +124,8 @@
 
         .subrayado {
             text-decoration: underline;
+            text-decoration-color: var(--amarillo);
+            text-decoration-thickness: 2px;
             text-underline-offset: 3px;
         }
 
@@ -143,9 +146,7 @@
             text-wrap: balance;
         }
 
-        /* ================================= */
-        /* GALERÍA 1 - FONDO EN MOVIMIENTO   */
-        /* ================================= */
+        /* GALERÍA 1 - FONDO EN MOVIMIENTO */
 
         .galeria-teaser {
             position: relative;
@@ -279,9 +280,9 @@
 
         .texto-prints {
             position: absolute;
-            left: 46%;
+            left: 50%;
             top: 64%;
-            width: 18%;
+            width: 14.5%;
             font-size: clamp(15px, 2.45vw, 48px);
             font-weight: 300;
             line-height: 1;
@@ -313,9 +314,7 @@
             background: #000;
         }
 
-        /* ================================= */
-        /* TÍTULO DE LAS FIESTAS              */
-        /* ================================= */
+        /* TÍTULO DE LAS FIESTAS */
 
         .titulo-fiestas {
             width: 98%;
@@ -332,9 +331,7 @@
             font-weight: 300;
         }
 
-        /* ================================= */
-        /* GALERÍA 2                          */
-        /* ================================= */
+        /* GALERÍA 2 */
 
         .galeria-evento {
             width: 98%;
@@ -406,9 +403,7 @@
             object-fit: contain;
         }
 
-        /* ================================= */
-        /* TEXTO DE RESULTADOS               */
-        /* ================================= */
+        /* TEXTO DE RESULTADOS */
 
         .titulo-resultados {
             width: 98%;
@@ -422,14 +417,12 @@
 
         .titulo-resultados span {
             text-decoration: underline;
-            text-decoration-color: var(--naranja);
+            text-decoration-color: var(--amarillo);
             text-decoration-thickness: 2px;
             text-underline-offset: 5px;
         }
 
-        /* ================================= */
-        /* VÍDEO CASE                         */
-        /* ================================= */
+        /* VÍDEO CASE */
 
         .video-container {
             width: 82%;
@@ -532,8 +525,6 @@
                 object-fit: cover;
             }
 
-            /* CONTENIDO EN MÓVIL */
-
             .contenido-teaser {
                 position: relative;
                 display: grid;
@@ -599,6 +590,22 @@
 
             .fila-dos {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            /* FOTO DJ Y CANTANTE A ANCHO COMPLETO */
+
+            .foto-dj-cantante {
+                width: 100%;
+                height: auto;
+                aspect-ratio: auto;
+                grid-column: 1 / -1;
+            }
+
+            .foto-dj-cantante img {
+                display: block;
+                width: 100%;
+                height: auto;
+                object-fit: contain;
             }
 
             .bloque-central {
@@ -742,15 +749,11 @@
 
     <section class="galeria-teaser" aria-label="Teaser y carteles de la campaña">
 
-        <!-- FONDO ANIMADO -->
-
         <div
             class="fondo-galeria"
             id="fondoGaleria"
             aria-hidden="true">
         </div>
-
-        <!-- CONTENIDO FIJO -->
 
         <div class="contenido-teaser">
 
@@ -758,7 +761,7 @@
 
                 Todo empezó<br>
                 con un <span>teaser</span><br>
-                en RRSS
+                en RRSS,
 
             </p>
 
@@ -780,7 +783,7 @@
             <p class="texto-prints">
 
                 siguió con<br>
-                unos <span>prints</span>
+                unos <span>prints</span>,
 
             </p>
 
@@ -925,7 +928,7 @@
 
             </div>
 
-            <div class="foto horizontal">
+            <div class="foto horizontal foto-dj-cantante">
 
                 <img
                     src="./SEAGRAMS%20GISELLE_083.jpg"
