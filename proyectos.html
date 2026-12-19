@@ -1,34 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Proyectos | Isa Barahona</title>
 <link rel="icon" type="image/png" href="./favicon.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="./cabecera.css">
 
 <style>
-
 /* CONFIGURACIÓN GENERAL */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    color-scheme: dark;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { color-scheme: dark; }
 body {
     background: #050505;
     color: #f5f5f5;
@@ -37,24 +22,15 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
 }
-
 /* MÁRGENES UNIFICADOS */
-
 .page {
     min-height: 100vh;
     padding: 28px 2.5% 22px;
     display: flex;
     flex-direction: column;
 }
-
-/* CABECERA */
-
-header {
-    font-weight: 300;
-}
-
+header { font-weight: 300; }
 /* ZONA DE PROYECTOS */
-
 .gallery-area {
     margin-top: 30px;
     position: relative;
@@ -63,9 +39,7 @@ header {
     display: flex;
     flex-direction: column;
 }
-
 /* CARRUSEL */
-
 .projects-track {
     display: flex;
     gap: 16px;
@@ -74,28 +48,20 @@ header {
     scrollbar-width: none;
     padding-bottom: 4px;
 }
-
-.projects-track::-webkit-scrollbar {
-    display: none;
-}
-
+.projects-track::-webkit-scrollbar { display: none; }
 /* PROYECTOS */
-
 .project {
     flex: 0 0 25.5vw;
     min-width: 0;
     text-align: center;
 }
-
 .project-link {
     display: block;
     color: inherit;
     text-decoration: none;
     cursor: pointer;
 }
-
 /* IMÁGENES */
-
 .project-image {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -104,13 +70,8 @@ header {
     background: #202020;
     transition: opacity .25s ease;
 }
-
-.project:hover .project-image {
-    opacity: .8;
-}
-
+.project:hover .project-image { opacity: .8; }
 /* NOMBRES DE PROYECTOS */
-
 .project-name {
     margin-top: 12px;
     font-family: 'Raleway', sans-serif;
@@ -119,9 +80,7 @@ header {
     line-height: 1.4;
     text-transform: uppercase;
 }
-
 /* CONTROLES DEL CARRUSEL */
-
 .gallery-controls {
     display: flex;
     justify-content: flex-end;
@@ -129,9 +88,7 @@ header {
     margin-top: auto;
     padding: 18px 1px 14px 0;
 }
-
 /* FLECHAS */
-
 .arrow {
     width: 34px;
     height: 34px;
@@ -144,14 +101,8 @@ header {
     cursor: pointer;
     transition: background .2s, color .2s;
 }
-
-.arrow:hover {
-    background: #f5f5f5;
-    color: #050505;
-}
-
+.arrow:hover { background: #f5f5f5; color: #050505; }
 /* TÍTULO INFERIOR */
-
 .section-title {
     border-top: 1px solid #454545;
     margin-top: auto;
@@ -161,14 +112,12 @@ header {
     align-items: flex-end;
     min-height: 112px;
 }
-
 .section-number {
     font-size: clamp(48px, 8vw, 76px);
     line-height: .85;
     font-weight: 300;
     letter-spacing: -.06em;
 }
-
 .section-name {
     font-size: clamp(48px, 9.5vw, 100px);
     line-height: .8;
@@ -176,51 +125,23 @@ header {
     letter-spacing: -.075em;
     text-transform: uppercase;
 }
-
 /* PANTALLAS GRANDES */
-
 @media (min-width: 1100px) {
-
-    .project {
-        flex-basis: 25.5vw;
-    }
-
+    .project { flex-basis: 25.5vw; }
 }
-
 /* TABLETS */
-
 @media (max-width: 900px) {
-
-    .project {
-        flex-basis: 34vw;
-    }
-
+    .project { flex-basis: 34vw; }
 }
-
-/* ================================= */
-/* VERSIÓN MÓVIL                     */
-/* ================================= */
-
+/* VERSIÓN MÓVIL */
 @media (max-width: 600px) {
-
-    /* MÁRGENES COMUNES */
-
-    .page {
-        min-height: 100svh;
-        padding: 16px 5% 20px;
-    }
-
-    /* ZONA CENTRAL */
-
+    .page { min-height: 100svh; padding: 16px 5% 20px; }
     .gallery-area {
         margin-top: 0;
         flex: 1;
         justify-content: center;
         padding: 25px 0 0;
     }
-
-    /* CARRUSEL DESLIZABLE */
-
     .projects-track {
         gap: 12px;
         margin-right: -5vw;
@@ -230,35 +151,15 @@ header {
         overscroll-behavior-x: contain;
         margin-top: auto;
     }
-
-    /* TAMAÑO DE LOS PROYECTOS */
-
-    .project {
-        flex: 0 0 76vw;
-        scroll-snap-align: start;
-    }
-
-    .project-image {
-        aspect-ratio: 1 / 1;
-    }
-
-    .project-name {
-        font-size: 10px;
-        margin-top: 14px;
-        line-height: 1.4;
-    }
-
-    /* FLECHAS JUSTO ENCIMA DE LA LÍNEA */
-
+    .project { flex: 0 0 76vw; scroll-snap-align: start; }
+    .project-image { aspect-ratio: 1 / 1; }
+    .project-name { font-size: 10px; margin-top: 14px; line-height: 1.4; }
     .gallery-controls {
         margin-top: auto;
         padding: 18px 0 10px;
         gap: 8px;
         flex-shrink: 0;
     }
-
-    /* FLECHAS MÁS PEQUEÑAS */
-
     .arrow {
         width: 34px;
         height: 34px;
@@ -267,288 +168,150 @@ header {
         align-items: center;
         justify-content: center;
     }
-
-    /* TÍTULO INFERIOR */
-
-    .section-title {
-        min-height: 76px;
-        padding-top: 12px;
-        flex-shrink: 0;
-    }
-
-    .section-number {
-        font-size: 42px;
-    }
-
-    .section-name {
-        font-size: clamp(32px, 11vw, 66px);
-        white-space: nowrap;
-    }
-
+    .section-title { min-height: 76px; padding-top: 12px; flex-shrink: 0; }
+    .section-number { font-size: 42px; }
+    .section-name { font-size: clamp(32px, 11vw, 66px); white-space: nowrap; }
 }
-
 /* MÓVILES PEQUEÑOS */
-
 @media (max-width: 380px) {
-
-    .project {
-        flex-basis: 74vw;
-    }
-
-    .project-name {
-        font-size: 9px;
-    }
-
-    .section-number {
-        font-size: 38px;
-    }
-
-    .section-name {
-        font-size: 10.8vw;
-    }
-
+    .project { flex-basis: 74vw; }
+    .project-name { font-size: 9px; }
+    .section-number { font-size: 38px; }
+    .section-name { font-size: 10.8vw; }
 }
-
 /* PANTALLAS DE POCA ALTURA */
-
 @media (max-width: 600px) and (max-height: 700px) {
-
-    .gallery-area {
-        padding: 15px 0 0;
-    }
-
-    .project {
-        flex-basis: min(76vw, 42svh);
-    }
-
-    .gallery-controls {
-        margin-top: auto;
-        padding: 12px 0 10px;
-    }
-
-    .section-title {
-        min-height: 65px;
-    }
-
+    .gallery-area { padding: 15px 0 0; }
+    .project { flex-basis: min(76vw, 42svh); }
+    .gallery-controls { margin-top: auto; padding: 12px 0 10px; }
+    .section-title { min-height: 65px; }
 }
-
 /* ACCESIBILIDAD */
-
 @media (prefers-reduced-motion: reduce) {
-
-    .projects-track {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        transition-duration: .01ms !important;
-    }
-
+    .projects-track { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
 }
-
 </style>
-
 </head>
-
 <body>
-
 <main class="page">
-
     <!-- CABECERA UNIFICADA -->
-
     <header>
-
         <a href="./index.html">ISA BARAHONA</a>
-
         <nav>
-
             <a href="./index.html">INICIO</a>
-
-            <a href="./proyectos.html" aria-current="page">
-                PROYECTOS
-            </a>
-
+            <a href="./proyectos.html" aria-current="page">PROYECTOS</a>
             <a href="./sobremi.html">SOBRE MÍ</a>
-
         </nav>
-
     </header>
-
     <!-- GALERÍA DE PROYECTOS -->
-
     <section class="gallery-area">
-
         <div class="projects-track" id="projectsTrack">
 
-            <!-- PROYECTO 01 -->
-
+            <!-- POSICIÓN 01 · proyecto01.html -->
             <article class="project">
-
                 <a class="project-link" href="./proyecto01.html">
-
                     <img
                         class="project-image"
                         src="./PORTADA_PREMIO.png"
                         alt="Seeking the Spanish Sunshine"
                     >
-
-                    <h2 class="project-name">
-                        SEEKING THE SPANISH SUNSHINE
-                    </h2>
-
+                    <h2 class="project-name">SEEKING THE SPANISH SUNSHINE</h2>
                 </a>
-
             </article>
 
-            <!-- PROYECTO 02 -->
-
+            <!-- POSICIÓN 02 · proyecto03.html -->
             <article class="project">
-
-                <a class="project-link" href="./proyecto02.html">
-
-                    <img
-                        class="project-image"
-                        src="./MAHOU_5285.png"
-                        alt="Mahou Hunters"
-                    >
-
-                    <h2 class="project-name">
-                        MAHOU HUNTERS
-                    </h2>
-
-                </a>
-
-            </article>
-
-            <!-- PROYECTO 03 -->
-
-            <article class="project">
-
                 <a class="project-link" href="./proyecto03.html">
-
                     <img
                         class="project-image"
                         src="./COPA_ESPUMA_2.png"
                         alt="Toolkit San Miguel"
                     >
-
-                    <h2 class="project-name">
-                        TOOLKIT
-                    </h2>
-
+                    <h2 class="project-name">TOOLKIT</h2>
                 </a>
-
             </article>
 
-            <!-- PROYECTO 04 -->
-
+            <!-- POSICIÓN 03 · proyecto05.html -->
             <article class="project">
+                <a class="project-link" href="./proyecto05.html">
+                    <img
+                        class="project-image"
+                        src="./PORTADA_SEAGRAMS.png"
+                        alt="Iconic by Seagram's"
+                    >
+                    <h2 class="project-name">ICONIC BY SEAGRAM'S</h2>
+                </a>
+            </article>
 
+            <!-- POSICIÓN 04 · proyecto02.html -->
+            <article class="project">
+                <a class="project-link" href="./proyecto02.html">
+                    <img
+                        class="project-image"
+                        src="./MAHOU_5285.png"
+                        alt="Mahou Hunters"
+                    >
+                    <h2 class="project-name">MAHOU HUNTERS</h2>
+                </a>
+            </article>
+
+            <!-- POSICIÓN 05 · proyecto06.html -->
+            <article class="project">
+                <a class="project-link" href="./proyecto06.html">
+                    <img
+                        class="project-image"
+                        src="./PORTADA_O2.png"
+                        alt="Tranquilidad activa"
+                    >
+                    <h2 class="project-name">TRANQUILIDAD ACTIVA</h2>
+                </a>
+            </article>
+
+            <!-- POSICIÓN 06 · proyecto04.html -->
+            <article class="project">
                 <a class="project-link" href="./proyecto04.html">
-
                     <img
                         class="project-image"
                         src="./PORTADA_BEER.png"
                         alt="The Real Madrid Beer"
                     >
-
-                    <h2 class="project-name">
-                        THE REAL MADRID BEER
-                    </h2>
-
+                    <h2 class="project-name">THE REAL MADRID BEER</h2>
                 </a>
-
             </article>
-
         </div>
-
         <!-- FLECHAS DEL CARRUSEL -->
-
         <div class="gallery-controls">
-
-            <button
-                class="arrow"
-                id="previousProject"
-                type="button"
-                aria-label="Proyecto anterior"
-            >
-                &#8592;
-            </button>
-
-            <button
-                class="arrow"
-                id="nextProject"
-                type="button"
-                aria-label="Proyecto siguiente"
-            >
-                &#8594;
-            </button>
-
+            <button class="arrow" id="previousProject" type="button" aria-label="Proyecto anterior">&#8592;</button>
+            <button class="arrow" id="nextProject" type="button" aria-label="Proyecto siguiente">&#8594;</button>
         </div>
-
     </section>
-
     <!-- TÍTULO INFERIOR -->
-
     <footer class="section-title">
-
         <span class="section-number">01</span>
-
         <h1 class="section-name">PROYECTOS</h1>
-
     </footer>
-
 </main>
-
 <!-- FUNCIONAMIENTO DEL CARRUSEL -->
-
 <script>
-
 const track = document.getElementById('projectsTrack');
-
 const previousButton = document.getElementById('previousProject');
-
 const nextButton = document.getElementById('nextProject');
 
 function getScrollDistance() {
-
     if (window.innerWidth <= 600) {
-
         const project = track.querySelector('.project');
-
-        const gap = parseFloat(
-            getComputedStyle(track).columnGap
-        ) || 0;
-
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
         return project.getBoundingClientRect().width + gap;
-
     }
-
     return track.clientWidth * .75;
-
 }
-
 previousButton.addEventListener('click', () => {
-
-    track.scrollBy({
-        left: -getScrollDistance(),
-        behavior: 'smooth'
-    });
-
+    track.scrollBy({ left: -getScrollDistance(), behavior: 'smooth' });
 });
-
 nextButton.addEventListener('click', () => {
-
-    track.scrollBy({
-        left: getScrollDistance(),
-        behavior: 'smooth'
-    });
-
+    track.scrollBy({ left: getScrollDistance(), behavior: 'smooth' });
 });
-
 </script>
-
 </body>
 </html>
