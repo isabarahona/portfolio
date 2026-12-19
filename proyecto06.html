@@ -25,10 +25,10 @@
     .o2-intro p+p{margin-top:14px}
     .o2-intro .closing{font-weight:800;color:var(--o2);text-align:center;margin-top:22px}
     .blue,.o2-intro strong{color:var(--o2)}
-    .o2-intro strong,.o2-web-section h2 .blue{font-weight:800}
+    .o2-intro strong,.o2-web-section h2 .blue,.o2-section h2 strong.blue{font-weight:800}
     .o2-intro .opening{text-align:center}
     .o2-underline{text-decoration:underline;text-decoration-color:var(--o2);text-underline-offset:.18em;text-decoration-thickness:2px}
-    .o2-highlight{color:#fff;background:var(--o2);font-weight:800;padding:.05em .24em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+    .o2-highlight{display:inline-block;color:#fff;background:var(--o2);font-weight:800;line-height:1.15;padding:.16em .70em;clip-path:polygon(21% 0,100% 0,79% 100%,0 100%);white-space:nowrap;vertical-align:baseline}
     .o2-section .o2-subtitle{font-size:clamp(16px,1.9vw,26px);line-height:1.45;text-align:center;margin:10px 0 clamp(20px,3vw,40px)}
     .o2-bear-section h2{margin-bottom:0}
     .o2-section{margin-top:var(--space)}
@@ -41,14 +41,27 @@
     .o2-landscape img{aspect-ratio:3/2;object-fit:cover}
     .o2-grid+.o2-grid{margin-top:var(--gap)}
     .o2-still{overflow:hidden;aspect-ratio:16/9}
-    .o2-still img{width:100%;height:100%;object-fit:cover}
-    .o2-web{width:min(86%,1200px);margin:auto;aspect-ratio:16/10;overflow-y:auto;overflow-x:hidden;border:1px solid #d5dce1;background:#fff;scrollbar-color:#0067c8 #f0f3f5;scrollbar-width:thin;touch-action:pan-y}
-    .o2-web:focus-visible{outline:2px solid var(--o2);outline-offset:3px}
+    .o2-still img,.o2-still video{display:block;width:100%;height:100%;object-fit:cover}
+    .o2-still{background:#e8eef3}
+    .o2-browser{width:min(86%,1200px);margin:auto;border:1px solid #d5dce1;border-radius:12px;overflow:hidden;background:#f4f4f4}
+    .o2-browser-bar{display:flex;align-items:center;gap:clamp(8px,1.4vw,20px);padding:clamp(8px,1vw,13px) clamp(10px,1.4vw,20px);border-bottom:1px solid #d5dce1;background:#f0f1f2;color:#697078}
+    .o2-browser-dots{display:flex;gap:5px;flex-shrink:0}
+    .o2-browser-dots i{width:clamp(7px,.8vw,11px);aspect-ratio:1;border-radius:50%;background:#df665d}
+    .o2-browser-dots i:nth-child(2){background:#e9bf50}
+    .o2-browser-dots i:nth-child(3){background:#65b97d}
+    .o2-browser-arrows{font:400 20px/1 Arial,sans-serif;letter-spacing:4px;white-space:nowrap;flex-shrink:0}
+    .o2-browser-address{flex:1;min-width:0;background:#fff;border:1px solid #dedfe1;border-radius:5px;height:23px;display:grid;place-items:center;font-size:11px;letter-spacing:.03em}
+    .o2-web{width:100%;aspect-ratio:16/10;overflow-y:auto;overflow-x:hidden;background:#fff;scrollbar-color:#0067c8 #f0f3f5;scrollbar-width:thin;touch-action:pan-y}
+    .o2-web:focus-visible{outline:2px solid var(--o2);outline-offset:-2px}
     .o2-web img{width:100%;height:auto;max-height:none;object-fit:contain}
     .o2-new img{aspect-ratio:3/2;object-fit:cover}
+    .o2-new .o2-faces{object-position:center top}
     .o2-grid+.o2-still{margin-top:var(--gap)}
     .o2-digital{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);width:100%;margin:auto;align-items:start}
-    .o2-digital img{height:auto;object-fit:contain}
+    .o2-phone{min-width:0;padding:clamp(4px,.65vw,9px);border:1px solid #cdd2d7;border-radius:clamp(15px,2.4vw,32px);background:#f0f1f2;overflow:hidden}
+    .o2-phone::before{content:"";display:block;width:21%;height:4px;background:#a5a9ae;border-radius:10px;margin:2px auto 7px}
+    .o2-phone::after{content:"";display:block;width:30%;height:3px;background:#a5a9ae;border-radius:10px;margin:8px auto 2px}
+    .o2-phone img{height:auto;object-fit:contain;border-radius:clamp(9px,1.6vw,22px);background:#fff}
     @media(max-width:700px){
       .o2-header{padding:16px 5%;font-size:10px}
       .o2-header nav{gap:12px}
@@ -60,7 +73,8 @@
       .o2-grid-three,.o2-grid-four{grid-template-columns:repeat(2,minmax(0,1fr))}
       .o2-grid-three>figure:last-child:nth-child(odd){grid-column:1/-1}
       .o2-grid-three>figure:last-child:nth-child(odd) img{aspect-ratio:3/2}
-      .o2-web{width:100%;aspect-ratio:4/5}
+      .o2-browser{width:100%}
+      .o2-web{aspect-ratio:4/5}
       .o2-digital{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
       .o2-grid-three.o2-new{grid-template-columns:repeat(3,minmax(0,1fr))}
       .o2-grid-three.o2-new>figure:last-child:nth-child(odd){grid-column:auto}
@@ -110,26 +124,32 @@
         <figure><img src="magnific_plano-mas-abierto.-cambia_O6TFXDJynm.png" alt="Dos personas disfrutando del aire libre" loading="lazy"></figure>
       </div>
       <div class="o2-grid o2-grid-three o2-new">
-        <figure><img src="Imagen 3.png" alt="Fotografía de la identidad visual de O2" loading="lazy"></figure>
+        <figure><img class="o2-faces" src="Imagen 3.png" alt="Fotografía de la identidad visual de O2" loading="lazy"></figure>
         <figure><img src="Imagen 2.png" alt="Fotografía de la identidad visual de O2" loading="lazy"></figure>
         <figure><img src="Imagen 1.png" alt="Fotografía de la identidad visual de O2" loading="lazy"></figure>
       </div>
-      <!-- Imagen estática, preparada para sustituirse por vídeo más adelante. -->
       <figure class="o2-still">
-        <img src="magnific_en-la-imagen-img2-cambia-_xSZmONvjfW.png" alt="Mujer al aire libre con el pelo al viento" loading="lazy">
+        <video src="VIDEO_CHICA.mov" autoplay muted loop playsinline preload="auto" poster="magnific_en-la-imagen-img2-cambia-_xSZmONvjfW.png" aria-label="Mujer al aire libre con el pelo al viento"></video>
       </figure>
     </section>
 
     <section class="o2-section o2-web-section" aria-label="Aplicación web">
       <h2>Una nueva forma de <span class="blue">ver O2.</span></h2>
-      <div class="o2-web" tabindex="0" role="region" aria-label="Diseño web de O2, desplázate verticalmente para recorrerlo">
-        <img src="WEB_.png" alt="Diseño completo de la web de O2" loading="lazy">
+      <div class="o2-browser">
+        <div class="o2-browser-bar" aria-hidden="true">
+          <span class="o2-browser-dots"><i></i><i></i><i></i></span>
+          <span class="o2-browser-arrows">‹ ›</span>
+          <span class="o2-browser-address">O2</span>
+        </div>
+        <div class="o2-web" tabindex="0" role="region" aria-label="Diseño web de O2, desplázate verticalmente para recorrerlo">
+          <img src="WEB_.png" alt="Diseño completo de la web de O2" loading="lazy">
+        </div>
       </div>
     </section>
 
     <section class="o2-section o2-bear-section" aria-label="Universo visual con el oso">
       <h2>¿Y si la tranquilidad <span class="blue">tuviera forma?</span></h2>
-      <p class="o2-subtitle">Integramos a <span class="o2-highlight">Oso</span> en la nueva identidad visual.</p>
+      <p class="o2-subtitle">Y <span class="o2-highlight">Oso</span> también tenía que encontrar su lugar.</p>
       <div class="o2-grid o2-grid-three o2-portrait">
         <figure><img src="magnific_convierte-al-oso-img2-en-_lJzfeVxgv9.png" alt="Oso azul con los brazos abiertos" loading="lazy"></figure>
         <figure><img src="magnific_elimina-al-chic-con-camis_ksi8aBK16B.png" alt="Oso corriendo junto a un grupo de amigos" loading="lazy"></figure>
@@ -140,19 +160,18 @@
         <figure><img src="magnific_en-la-imagen-img1-cambia-_ksio92J16B.png" alt="Oso jugando con una joven sobre la hierba" loading="lazy"></figure>
         <figure><img src="sin garra.png" alt="Oso azul mirando su móvil" loading="lazy"></figure>
       </div>
-      <!-- Imagen estática, preparada para sustituirse por vídeo más adelante. -->
       <figure class="o2-still">
-        <img src="magnific_agrega-motion-blur_DoqzX5Lpcl.png" alt="Oso corriendo junto a dos amigos" loading="lazy" style="object-position: center 42%;">
+        <video src="VIDEO_OSO.mov" autoplay muted loop playsinline preload="auto" poster="magnific_agrega-motion-blur_DoqzX5Lpcl.png" aria-label="Oso corriendo junto a dos amigos" style="object-position:center 42%"></video>
       </figure>
     </section>
 
     <section class="o2-section" aria-label="Aplicaciones digitales">
-      <h2>Con aplicaciones <span class="blue">digitales</span></h2>
+      <h2>Con aplicaciones <strong class="blue">digitales</strong></h2>
       <div class="o2-digital">
-        <img src="FRAME 2.png" alt="Aplicación digital de O2" loading="lazy">
-        <img src="FRAME 3.png" alt="Aplicación digital de O2" loading="lazy">
-        <img src="FRAME 4.png" alt="Aplicación digital de O2" loading="lazy">
-        <img src="FRAME 5.png" alt="Aplicación digital de O2" loading="lazy">
+        <figure class="o2-phone"><img src="FRAME 2.png" alt="Aplicación digital de O2" loading="lazy"></figure>
+        <figure class="o2-phone"><img src="FRAME 3.png" alt="Aplicación digital de O2" loading="lazy"></figure>
+        <figure class="o2-phone"><img src="FRAME 4.png" alt="Aplicación digital de O2" loading="lazy"></figure>
+        <figure class="o2-phone"><img src="FRAME 5.png" alt="Aplicación digital de O2" loading="lazy"></figure>
       </div>
     </section>
   </main>
