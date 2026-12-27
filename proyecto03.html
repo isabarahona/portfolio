@@ -365,11 +365,26 @@ h1 {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    /* FILA 4: LUMINOSO Y CUBITERA */
+    /* FILA 4: LUMINOSO Y JARDÍN JUNTOS; CUBITERA A ANCHO COMPLETO */
 
     .gallery-row:nth-child(4) {
         display: grid;
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, .670410fr) minmax(0, 0.805176fr);
+    }
+
+    .gallery-row:nth-child(4) .gallery-item:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .gallery-row:nth-child(4) .gallery-item:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .gallery-row:nth-child(4) .gallery-item:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
     }
 
     /* FILA 5: CUBITERAS Y CUBRETUMBONAS */
@@ -377,6 +392,28 @@ h1 {
     .gallery-row:nth-child(5) {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* FILA 6: RÓTULO Y ESPEJO JUNTOS; SOMBRILLA A ANCHO COMPLETO */
+
+    .gallery-row:nth-child(6) {
+        display: grid;
+        grid-template-columns: minmax(0, 0.751953fr) minmax(0, 0.746582fr);
+    }
+
+    .gallery-row:nth-child(6) .gallery-item:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .gallery-row:nth-child(6) .gallery-item:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .gallery-row:nth-child(6) .gallery-item:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
     }
 
 }
@@ -688,7 +725,7 @@ h1 {
                     <div class="flip-face flip-back">
 
                         <img
-                            src="./COPA_ESPUMA_3.png"
+                            src="./COPA_ESPUMA_3.webp"
                             alt="Copa San Miguel en terraza"
                             loading="lazy"
                         >
@@ -708,7 +745,7 @@ h1 {
                     <div class="flip-face flip-front">
 
                         <img
-                            src="./DELANTAL_1.png"
+                            src="./DELANTAL_1.webp"
                             alt="Delantal San Miguel"
                             loading="lazy"
                         >
@@ -795,6 +832,36 @@ h1 {
 
             </div>
 
+            <!-- JARDÍN VERTICAL -->
+
+            <div class="gallery-item" style="--ratio: 0.805176">
+
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./JARDIN.webp"
+                            alt="Jardín vertical San Miguel en un bar"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./JARDIN_2.webp"
+                            alt="Detalle del luminoso en el jardín vertical San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
         <!-- FILA 5 -->
@@ -863,6 +930,102 @@ h1 {
 
         </div>
 
+        <!-- FILA 6 -->
+
+        <div class="gallery-row">
+
+            <!-- RÓTULO DE CONVIVENCIA -->
+
+            <div class="gallery-item" style="--ratio: 0.751953">
+
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./ROTULO_CONVIVENCIA_.webp"
+                            alt="Rótulo San Miguel en fachada de Grill Bar"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./ROTULO_CONVIVENCIA_2.webp"
+                            alt="Detalle del rótulo y toldo de Grill Bar"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SOMBRILLA -->
+
+            <div class="gallery-item" style="--ratio: 1.339438">
+
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./SOMBRILLA_1.2.webp"
+                            alt="Sombrilla San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./SOMBRILLA_1.webp"
+                            alt="Vista superior de la sombrilla San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ESPEJO -->
+
+            <div class="gallery-item" style="--ratio: 0.746582">
+
+                <div class="flip-inner">
+
+                    <div class="flip-face flip-front">
+
+                        <img
+                            src="./ESPEJO_1.webp"
+                            alt="Espejo San Miguel en un bar"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="flip-face flip-back">
+
+                        <img
+                            src="./ESPEJO.webp"
+                            alt="Detalle del espejo San Miguel"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </section>
 
 </main>
@@ -912,7 +1075,7 @@ function actualizarGiros() {
 
     const finalPagina = distanciaAlFinal <= 24;
 
-    tarjetas.forEach((tarjeta, indice) => {
+    tarjetas.forEach(tarjeta => {
 
         const posicion = tarjeta.getBoundingClientRect();
 
@@ -926,10 +1089,10 @@ function actualizarGiros() {
             imagenTrasera.complete &&
             imagenTrasera.naturalWidth > 0;
 
-        /* IDENTIFICAR LAS DOS ÚLTIMAS FOTOGRAFÍAS */
+        /* IDENTIFICAR LAS TARJETAS DE LA ÚLTIMA FILA */
 
         const ultimaFila =
-            indice >= tarjetas.length - 2;
+            tarjeta.parentElement === tarjeta.closest('.gallery').lastElementChild;
 
         /* GIRO NORMAL O GIRO AL LLEGAR AL FINAL */
 
