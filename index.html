@@ -25,6 +25,18 @@ header { font-weight: 300; }
     align-items: center; justify-content: center;
     gap: clamp(28px, 4vh, 48px); padding: 35px 0;
 }
+/* Estrellas del buscador: pequeñas piezas 3D en el espacio negativo. */
+.foto-stage{position:relative;display:flex;justify-content:center;align-items:center;width:min(100%,1000px);flex-shrink:0;isolation:isolate}
+.insight-orbit{position:absolute;display:block;aspect-ratio:1;text-decoration:none;color:#181818;z-index:2;transition:opacity .2s ease;pointer-events:auto}
+.insight-orbit canvas{display:block;width:100%;height:100%;pointer-events:none}
+.insight-orbit:hover{opacity:.72}
+.insight-orbit:focus-visible{outline:1px solid #222;outline-offset:3px;border-radius:50%}
+.orbit-one{width:clamp(58px,6.6vw,91px);left:20%;top:19%;transform:rotate(-12deg)}
+.orbit-two{width:clamp(40px,4.7vw,65px);right:18%;top:63%;transform:rotate(12deg)}
+.orbit-three{width:clamp(23px,2.8vw,40px);right:26%;top:0%;transform:rotate(8deg)}
+@media(max-width:700px){.orbit-one{left:7%;width:44px;top:15%}.orbit-two{right:7%;width:33px;top:69%}.orbit-three{display:none}}
+@media(max-width:420px){.orbit-one{left:0%;width:35px}.orbit-two{right:0%;width:28px}}
+.foto-stage .fotos{z-index:3}
 /* BARAJA DE FOTOGRAFÍAS */
 .fotos {
     position: relative; width: clamp(145px, 17vw, 220px); aspect-ratio: 4 / 5;
@@ -145,11 +157,13 @@ footer div:nth-child(2) { text-align: center; }
         <nav>
             <a href="./index.html" aria-current="page">INICIO</a>
             <a href="./proyectos.html">PROYECTOS</a>
+            <a class="insight-nav" href="./insight.html"><svg class="insight-nav-star" viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><path d="M47 0 58 34 82 13 72 43 100 51 70 59 86 87 56 72 46 100 38 69 9 85 27 57 0 46 31 37 19 10 42 31Z M61.5 50 A11.5 11.5 0 1 0 38.5 50 A11.5 11.5 0 1 0 61.5 50Z" fill="currentColor" fill-rule="evenodd" transform="rotate(-9 50 50)"/></svg><span>INSIGHT</span></a>
             <a href="./sobremi.html">SOBRE MÍ</a>
         </nav>
     </header>
     <section class="centro">
         <!-- BARAJA INTERACTIVA -->
+        <div class="foto-stage">
         <div class="fotos" id="fotos" aria-label="Fotografías de proyectos. Desliza para ver más.">
             <a class="foto" href="./proyecto02.html" draggable="false">
                 <img src="./MAHOU_5285.webp" alt="Mahou Hunters" draggable="false">
@@ -169,6 +183,10 @@ footer div:nth-child(2) { text-align: center; }
             <a class="foto" href="./proyecto06.html" draggable="false">
                 <img src="./PORTADA_O2.webp" alt="Tranquilidad activa" draggable="false">
             </a>
+        </div>
+        <a class="insight-orbit orbit-one" href="./insight.html" aria-label="Descubrir Insight"><canvas width="180" height="180" aria-hidden="true"></canvas></a>
+        <a class="insight-orbit orbit-two" href="./insight.html" aria-label="Descubrir Insight" tabindex="-1"><canvas width="140" height="140" aria-hidden="true"></canvas></a>
+        <a class="insight-orbit orbit-three" href="./insight.html" aria-label="Descubrir Insight" tabindex="-1"><canvas width="90" height="90" aria-hidden="true"></canvas></a>
         </div>
         <h1>
             <span class="linea1">HOLA, SOY</span>
@@ -320,5 +338,6 @@ contenedor.addEventListener('keydown', evento => {
     pasarAlFondo(contenedor.lastElementChild, direccion);
 });
 </script>
+<script src="./insight-stars.js" defer></script>
 </body>
 </html>

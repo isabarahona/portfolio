@@ -64,7 +64,7 @@
     .o2-phone img{height:auto;object-fit:contain;border-radius:clamp(9px,1.6vw,22px);background:#fff}
     @media(max-width:700px){
       .o2-header{padding:16px 5%;font-size:10px}
-      .o2-header nav{gap:12px}
+      .o2-header nav{gap:clamp(7px,2.1vw,12px)}
       .o2-page{padding:16px 5% 42px}
       .o2-title{margin-bottom:14px}
       .o2-title h1{font-size:clamp(22px,6.1vw,42px)}
@@ -89,7 +89,8 @@
     <nav aria-label="Navegación principal">
       <a href="index.html">INICIO</a>
       <a href="proyectos.html">PROYECTOS</a>
-      <a href="sobre-mi.html">SOBRE MÍ</a>
+      <a class="insight-nav" href="./insight.html"><svg class="insight-nav-star" viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><path d="M47 0 58 34 82 13 72 43 100 51 70 59 86 87 56 72 46 100 38 69 9 85 27 57 0 46 31 37 19 10 42 31Z M61.5 50 A11.5 11.5 0 1 0 38.5 50 A11.5 11.5 0 1 0 61.5 50Z" fill="currentColor" fill-rule="evenodd" transform="rotate(-9 50 50)"/></svg><span>INSIGHT</span></a>
+            <a href="sobremi.html">SOBRE MÍ</a>
     </nav>
   </header>
   <main class="o2-page">

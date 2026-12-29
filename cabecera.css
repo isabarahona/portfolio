@@ -72,3 +72,10 @@ header a:hover {
     }
 
 }
+
+/* Acceso a Insight: un símbolo del proyecto, no una nueva jerarquía. */
+header nav .insight-nav{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+header nav .insight-nav-star{display:block;width:13px;height:13px;flex-shrink:0}
+header nav .insight-nav[aria-current="page"]{font-weight:400}
+@media(max-width:600px){header nav{gap:clamp(7px,2.3vw,12px)}header nav .insight-nav{gap:3px}header nav .insight-nav-star{width:11px;height:11px}}
+@media(max-width:380px){header{gap:5px}header nav{gap:6px}}
