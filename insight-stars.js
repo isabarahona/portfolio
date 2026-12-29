@@ -13,7 +13,7 @@
   strip(outerMidF,outerF,1);strip(outerMidB,outerB,1,true);
   strip(outerMidB,outerMidF,2);strip(holeF,holeMidF,1);strip(holeB,holeMidB,1,true);strip(holeMidF,holeMidB,2);
   const norm=(a,b,c)=>{const u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]);const w=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const q=Math.hypot(...w)||1;return w.map(x=>x/q)};
-  const canvases=[...document.querySelectorAll('.insight-orbit canvas')].map((c,i)=>({c,ctx:c.getContext('2d'),i,turn:[13,17,21][i],phase:[.6,2.1,4.0][i],width:0}));
+  const canvases=[...document.querySelectorAll('.insight-orbit canvas')].map((c,i)=>({c,ctx:c.getContext('2d'),i,turn:[10.5,13.7,17][i],phase:[.6,2.1,4.0][i],width:0}));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function render(star,t){
     const {c,ctx,i,turn,phase}=star;if(!ctx||!c.getBoundingClientRect().width)return;
