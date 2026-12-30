@@ -75,7 +75,7 @@ header a:hover {
 
 /* Acceso a Insight: un símbolo del proyecto, no una nueva jerarquía. */
 header nav .insight-nav{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap;line-height:inherit}
-header nav .insight-nav-star{display:block;width:.82em;height:.82em;flex:0 0 .82em;transform:translateY(-.035em)}
+header nav .insight-nav-star{display:block;width:1.16em;height:1.16em;flex:0 0 1.16em;transform:translateY(-.035em)}
 header nav .insight-nav[aria-current="page"]{font-weight:400}
 @media(max-width:600px){header nav{gap:clamp(7px,2.3vw,12px)}}
 @media(max-width:380px){header{gap:5px}header nav{gap:6px}}
